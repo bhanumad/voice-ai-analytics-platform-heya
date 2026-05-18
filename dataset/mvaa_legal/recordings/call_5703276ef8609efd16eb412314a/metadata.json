@@ -1,0 +1,294 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_5703276ef8609efd16eb412314a",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 22,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "[PERSON_REDACTED]",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA11780ec729de05f4487895c7f6866955"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "[PERSON_REDACTED]",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA11780ec729de05f4487895c7f6866955"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1765249930113,
+    "end_timestamp": 1765249934685,
+    "duration_ms": 4572,
+    "transcript": "Agent: Hello, this is [PERSON_REDACTED] the A I assistant for [OTHER_ID_REDACTED], how can \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A I assistant for [OTHER_ID_REDACTED], how can ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.387115478515625,
+            "end": 0.85634619140625
+          },
+          {
+            "word": "this ",
+            "start": 0.85634619140625,
+            "end": 1.045769287109375
+          },
+          {
+            "word": "is ",
+            "start": 1.045769287109375,
+            "end": 1.180384521484375
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.180384521484375,
+            "end": 1.3025
+          },
+          {
+            "word": "the ",
+            "start": 1.3025,
+            "end": 1.7823076171875
+          },
+          {
+            "word": "A ",
+            "start": 1.7823076171875,
+            "end": 1.9726923828125
+          },
+          {
+            "word": "I ",
+            "start": 1.9726923828125,
+            "end": 2.195769287109375
+          },
+          {
+            "word": "assistant ",
+            "start": 2.195769287109375,
+            "end": 2.31884619140625
+          },
+          {
+            "word": "for ",
+            "start": 2.31884619140625,
+            "end": 2.8323076171875
+          },
+          {
+            "word": "M ",
+            "start": 2.8323076171875,
+            "end": 3.021730712890625
+          },
+          {
+            "word": "V ",
+            "start": 3.021730712890625,
+            "end": 3.200576904296875
+          },
+          {
+            "word": "A ",
+            "start": 3.200576904296875,
+            "end": 3.42365380859375
+          },
+          {
+            "word": "A ",
+            "start": 3.42365380859375,
+            "end": 3.680384521484375
+          },
+          {
+            "word": "Legal, ",
+            "start": 3.680384521484375,
+            "end": 3.8698076171875
+          },
+          {
+            "word": "how ",
+            "start": 3.8698076171875,
+            "end": 4.33903857421875
+          },
+          {
+            "word": "can ",
+            "start": 4.33903857421875,
+            "end": 4.54
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A I assistant for [OTHER_ID_REDACTED], how can ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.387115478515625,
+            "end": 0.85634619140625
+          },
+          {
+            "word": "this ",
+            "start": 0.85634619140625,
+            "end": 1.045769287109375
+          },
+          {
+            "word": "is ",
+            "start": 1.045769287109375,
+            "end": 1.180384521484375
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.180384521484375,
+            "end": 1.3025
+          },
+          {
+            "word": "the ",
+            "start": 1.3025,
+            "end": 1.7823076171875
+          },
+          {
+            "word": "A ",
+            "start": 1.7823076171875,
+            "end": 1.9726923828125
+          },
+          {
+            "word": "I ",
+            "start": 1.9726923828125,
+            "end": 2.195769287109375
+          },
+          {
+            "word": "assistant ",
+            "start": 2.195769287109375,
+            "end": 2.31884619140625
+          },
+          {
+            "word": "for ",
+            "start": 2.31884619140625,
+            "end": 2.8323076171875
+          },
+          {
+            "word": "M ",
+            "start": 2.8323076171875,
+            "end": 3.021730712890625
+          },
+          {
+            "word": "V ",
+            "start": 3.021730712890625,
+            "end": 3.200576904296875
+          },
+          {
+            "word": "A ",
+            "start": 3.200576904296875,
+            "end": 3.42365380859375
+          },
+          {
+            "word": "A ",
+            "start": 3.42365380859375,
+            "end": 3.680384521484375
+          },
+          {
+            "word": "Legal, ",
+            "start": 3.680384521484375,
+            "end": 3.8698076171875
+          },
+          {
+            "word": "how ",
+            "start": 3.8698076171875,
+            "end": 4.33903857421875
+          },
+          {
+            "word": "can ",
+            "start": 4.33903857421875,
+            "end": 4.54
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 2,
+        "p90": 2,
+        "p95": 2,
+        "p99": 2,
+        "min": 2,
+        "max": 2,
+        "num": 1,
+        "values": [
+          2
+        ]
+      },
+      "tts": {
+        "p50": 325,
+        "p90": 325,
+        "p95": 325,
+        "p99": 325,
+        "min": 325,
+        "max": 325,
+        "num": 1,
+        "values": [
+          325
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.5833333
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 0.3333333
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.0416667
+        }
+      ],
+      "total_duration_seconds": 5,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 0.9583333
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated with the AI assistant [PERSON_REDACTED] from [OTHER_ID_REDACTED], but the transcript is incomplete and does not provide further details about the user's inquiry or the call outcome.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA11780ec729de05f4487895c7f6866955"
+    }
+  }
+}

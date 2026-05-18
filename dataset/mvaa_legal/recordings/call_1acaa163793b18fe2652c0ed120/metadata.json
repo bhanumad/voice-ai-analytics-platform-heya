@@ -1,0 +1,95 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_1acaa163793b18fe2652c0ed120",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 22,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY0ENYoGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CAa9834f9fa484541c31230c6d4a8ff303"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY0ENYoGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CAa9834f9fa484541c31230c6d4a8ff303"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1765326908826,
+    "end_timestamp": 1765326908891,
+    "duration_ms": 65,
+    "transcript": "",
+    "transcript_object": [],
+    "transcript_with_tool_calls": [],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[OTHER_ID_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 2,
+        "p90": 2,
+        "p95": 2,
+        "p99": 2,
+        "min": 2,
+        "max": 2,
+        "num": 1,
+        "values": [
+          2
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.1166667
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 0.0666667
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.0083333
+        }
+      ],
+      "total_duration_seconds": 1,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 0.1916667
+    },
+    "call_analysis": {
+      "call_summary": "No conversation happened.",
+      "in_voicemail": false,
+      "user_sentiment": "Unknown",
+      "call_successful": false,
+      "custom_analysis_data": {}
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAa9834f9fa484541c31230c6d4a8ff303"
+    }
+  }
+}

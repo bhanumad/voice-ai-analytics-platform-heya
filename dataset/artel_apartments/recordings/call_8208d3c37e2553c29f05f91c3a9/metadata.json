@@ -1,0 +1,3299 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_8208d3c37e2553c29f05f91c3a9",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 44,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"4:00 PM\", \"default_check_out_time\": \"11:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA7c772176e386c261343da7cf5360714c",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjAQxCcYAQ==",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp",
+      "user_number": "{{ $('Retell Inbound')[URL_REDACTED]ll_[URL_REDACTED]om_number }}"
+    },
+    "collected_dynamic_variables": {
+      "previous_agent_state": "main",
+      "current_agent_state": "call_transfers"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA7c772176e386c261343da7cf5360714c",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjAQxCcYAQ=="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769302068755,
+    "end_timestamp": 1769302178152,
+    "duration_ms": 109397,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: Hi, [PERSON_REDACTED]. I can't use my Dish dishwasher. How do I use my dishwasher?\nAgent: Are you trying to start a wash cycle, or is the dishwasher not turning on at all? The dishwasher is built in, usually under the oven area, add dishwasher powder, load your dishes, choose a program, then press start, and the detailed instructions are in the bottom drawer of the kitchen cabinets. If it still will not run, I can connect you with reception to help right away.\nUser: Yeah. There is a red light flashing there. So nothing is working. I can't press anything.\nAgent: Is the fridge still on, or is everything in the apartment off? If everything is off, check the master switch near your apartment entrance and turn it on, then check the circuit board for any switch that has flipped down, reset it after unplugging any hair dryer, straightener, or charger. If the fridge has power but the dishwasher will not respond and the red light keeps flashing, I will connect you with reception now.\nUser: I s p\nAgent: I did not catch that, could you please say it again a bit more slowly?\nUser: Can I talk to one of the staff, please?\nUser: It's a red light flashing, and I can't use dishwasher.\nAgent: One moment please.Let me connect you with one of our team members.\nAgent: Hello.\nTransfer Target: Hi. [PERSON_REDACTED]. How can I help you?\nAgent: Hello, I have a guest on the line who is unable to use their built-in dishwasher because a red light is flashing and the appliance is not responding. They need assistance troubleshooting this issue.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.882958251953125,
+            "end": 1.124625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.124625,
+            "end": 1.475666748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.475666748046875,
+            "end": 1.609
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.609,
+            "end": 1.911083251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.911083251953125,
+            "end": 2.031916748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.031916748046875,
+            "end": 2.273583251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.086083251953125,
+            "end": 3.254833251953125
+          },
+          {
+            "word": "name ",
+            "start": 3.254833251953125,
+            "end": 3.448583251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.448583251953125,
+            "end": 3.556916748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.556916748046875,
+            "end": 3.931916748046875
+          },
+          {
+            "word": "- ",
+            "start": 3.931916748046875,
+            "end": 4.343375
+          },
+          {
+            "word": "how ",
+            "start": 4.343375,
+            "end": 4.500666748046875
+          },
+          {
+            "word": "can ",
+            "start": 4.500666748046875,
+            "end": 4.561083251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.561083251953125,
+            "end": 4.718375
+          },
+          {
+            "word": "help ",
+            "start": 4.718375,
+            "end": 4.839208251953125
+          },
+          {
+            "word": "you ",
+            "start": 4.839208251953125,
+            "end": 5.395458251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.382041748046875,
+            "end": 5.382041748046875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi, [PERSON_REDACTED]. I can't use my Dish dishwasher. How do I use my dishwasher?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 6.456,
+            "end": 6.8560004
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 6.8560004,
+            "end": 7.416
+          },
+          {
+            "word": "I ",
+            "start": 7.416,
+            "end": 7.8160004
+          },
+          {
+            "word": "can't ",
+            "start": 7.8160004,
+            "end": 8.136000000000001
+          },
+          {
+            "word": "use ",
+            "start": 8.136000000000001,
+            "end": 8.456001
+          },
+          {
+            "word": "my ",
+            "start": 8.456001,
+            "end": 8.776
+          },
+          {
+            "word": "Dish ",
+            "start": 8.776,
+            "end": 8.936
+          },
+          {
+            "word": "dishwasher. ",
+            "start": 8.966000000000001,
+            "end": 9.366
+          },
+          {
+            "word": "How ",
+            "start": 9.996,
+            "end": 10.316
+          },
+          {
+            "word": "do ",
+            "start": 10.316,
+            "end": 10.476
+          },
+          {
+            "word": "I ",
+            "start": 10.476,
+            "end": 10.636000000000001
+          },
+          {
+            "word": "use ",
+            "start": 10.636000000000001,
+            "end": 10.796
+          },
+          {
+            "word": "my ",
+            "start": 10.796,
+            "end": 11.036
+          },
+          {
+            "word": "dishwasher?",
+            "start": 11.036,
+            "end": 11.436
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you trying to start a wash cycle, or is the dishwasher not turning on at all? The dishwasher is built in, usually under the oven area, add dishwasher powder, load your dishes, choose a program, then press start, and the detailed instructions are in the bottom drawer of the kitchen cabinets. If it still will not run, I can connect you with reception to help right away.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 12.858958251953124,
+            "end": 13.004791748046875
+          },
+          {
+            "word": "you ",
+            "start": 13.004791748046875,
+            "end": 13.125625
+          },
+          {
+            "word": "trying ",
+            "start": 13.125625,
+            "end": 13.37875
+          },
+          {
+            "word": "to ",
+            "start": 13.37875,
+            "end": 13.488125
+          },
+          {
+            "word": "start ",
+            "start": 13.488125,
+            "end": 13.656875
+          },
+          {
+            "word": "a ",
+            "start": 13.656875,
+            "end": 13.801666748046875
+          },
+          {
+            "word": "wash ",
+            "start": 13.801666748046875,
+            "end": 13.887083251953126
+          },
+          {
+            "word": "cycle, ",
+            "start": 13.887083251953126,
+            "end": 14.11625
+          },
+          {
+            "word": "or ",
+            "start": 14.11625,
+            "end": 14.974583251953124
+          },
+          {
+            "word": "is ",
+            "start": 14.974583251953124,
+            "end": 15.144375
+          },
+          {
+            "word": "the ",
+            "start": 15.144375,
+            "end": 15.301666748046875
+          },
+          {
+            "word": "dishwasher ",
+            "start": 15.301666748046875,
+            "end": 15.41
+          },
+          {
+            "word": "not ",
+            "start": 15.41,
+            "end": 15.967291748046875
+          },
+          {
+            "word": "turning ",
+            "start": 15.967291748046875,
+            "end": 16.148541748046874
+          },
+          {
+            "word": "on ",
+            "start": 16.148541748046874,
+            "end": 16.498541748046875
+          },
+          {
+            "word": "at ",
+            "start": 16.498541748046875,
+            "end": 16.631875
+          },
+          {
+            "word": "all?",
+            "start": 16.631875,
+            "end": 16.74125
+          },
+          {
+            "word": " The ",
+            "start": 17.2205,
+            "end": 17.377791748046874
+          },
+          {
+            "word": "dishwasher ",
+            "start": 17.377791748046874,
+            "end": 18.043416748046877
+          },
+          {
+            "word": "is ",
+            "start": 18.043416748046877,
+            "end": 18.224666748046875
+          },
+          {
+            "word": "built ",
+            "start": 18.224666748046875,
+            "end": 18.53925
+          },
+          {
+            "word": "in, ",
+            "start": 18.53925,
+            "end": 18.841333251953124
+          },
+          {
+            "word": "usually ",
+            "start": 18.841333251953124,
+            "end": 19.28925
+          },
+          {
+            "word": "under ",
+            "start": 19.28925,
+            "end": 19.494458251953127
+          },
+          {
+            "word": "the ",
+            "start": 19.494458251953127,
+            "end": 19.615291748046875
+          },
+          {
+            "word": "oven ",
+            "start": 19.615291748046875,
+            "end": 19.893416748046874
+          },
+          {
+            "word": "area, ",
+            "start": 19.893416748046874,
+            "end": 20.413208251953126
+          },
+          {
+            "word": "add ",
+            "start": 20.413208251953126,
+            "end": 20.655916748046874
+          },
+          {
+            "word": "dishwasher ",
+            "start": 20.655916748046874,
+            "end": 21.102791748046876
+          },
+          {
+            "word": "powder, ",
+            "start": 21.102791748046876,
+            "end": 21.211125
+          },
+          {
+            "word": "load ",
+            "start": 21.211125,
+            "end": 21.635083251953127
+          },
+          {
+            "word": "your ",
+            "start": 21.635083251953127,
+            "end": 21.900708251953127
+          },
+          {
+            "word": "dishes, ",
+            "start": 21.900708251953127,
+            "end": 22.058
+          },
+          {
+            "word": "choose ",
+            "start": 22.058,
+            "end": 22.481958251953124
+          },
+          {
+            "word": "a ",
+            "start": 22.481958251953124,
+            "end": 22.735083251953125
+          },
+          {
+            "word": "program, ",
+            "start": 22.735083251953125,
+            "end": 22.808
+          },
+          {
+            "word": "then ",
+            "start": 22.808,
+            "end": 23.388208251953124
+          },
+          {
+            "word": "press ",
+            "start": 23.388208251953124,
+            "end": 23.618416748046876
+          },
+          {
+            "word": "start, ",
+            "start": 23.618416748046876,
+            "end": 23.872583251953124
+          },
+          {
+            "word": "and ",
+            "start": 23.872583251953124,
+            "end": 24.827791748046874
+          },
+          {
+            "word": "the ",
+            "start": 24.827791748046874,
+            "end": 25.033
+          },
+          {
+            "word": "detailed ",
+            "start": 25.033,
+            "end": 25.166333251953127
+          },
+          {
+            "word": "instructions ",
+            "start": 25.166333251953127,
+            "end": 25.662166748046875
+          },
+          {
+            "word": "are ",
+            "start": 25.662166748046875,
+            "end": 26.302791748046875
+          },
+          {
+            "word": "in ",
+            "start": 26.302791748046875,
+            "end": 26.460083251953126
+          },
+          {
+            "word": "the ",
+            "start": 26.460083251953126,
+            "end": 26.556958251953127
+          },
+          {
+            "word": "bottom ",
+            "start": 26.556958251953127,
+            "end": 26.677791748046875
+          },
+          {
+            "word": "drawer ",
+            "start": 26.677791748046875,
+            "end": 26.992375
+          },
+          {
+            "word": "of ",
+            "start": 26.992375,
+            "end": 27.343416748046874
+          },
+          {
+            "word": "the ",
+            "start": 27.343416748046874,
+            "end": 27.488208251953125
+          },
+          {
+            "word": "kitchen ",
+            "start": 27.488208251953125,
+            "end": 27.609041748046874
+          },
+          {
+            "word": "cabinets.",
+            "start": 27.609041748046874,
+            "end": 27.947583251953127
+          },
+          {
+            "word": " If ",
+            "start": 28.71775,
+            "end": 28.900041748046874
+          },
+          {
+            "word": "it ",
+            "start": 28.900041748046874,
+            "end": 29.081291748046876
+          },
+          {
+            "word": "still ",
+            "start": 29.081291748046876,
+            "end": 29.370875
+          },
+          {
+            "word": "will ",
+            "start": 29.370875,
+            "end": 29.540666748046874
+          },
+          {
+            "word": "not ",
+            "start": 29.540666748046874,
+            "end": 29.734416748046876
+          },
+          {
+            "word": "run, ",
+            "start": 29.734416748046876,
+            "end": 30.024
+          },
+          {
+            "word": "I ",
+            "start": 30.024,
+            "end": 30.144833251953123
+          },
+          {
+            "word": "can ",
+            "start": 30.144833251953123,
+            "end": 30.314625
+          },
+          {
+            "word": "connect ",
+            "start": 30.314625,
+            "end": 30.616708251953124
+          },
+          {
+            "word": "you ",
+            "start": 30.616708251953124,
+            "end": 30.7865
+          },
+          {
+            "word": "with ",
+            "start": 30.7865,
+            "end": 30.991708251953124
+          },
+          {
+            "word": "reception ",
+            "start": 30.991708251953124,
+            "end": 31.476083251953124
+          },
+          {
+            "word": "to ",
+            "start": 31.476083251953124,
+            "end": 31.584416748046873
+          },
+          {
+            "word": "help ",
+            "start": 31.584416748046873,
+            "end": 31.814625
+          },
+          {
+            "word": "right ",
+            "start": 31.814625,
+            "end": 32.01983325195312
+          },
+          {
+            "word": "away.",
+            "start": 32.01983325195312,
+            "end": 32.6365
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Yeah. There is a red light flashing there. So nothing is working. I can't press anything.",
+        "words": [
+          {
+            "word": "Yeah. ",
+            "start": 33.916,
+            "end": 34.396
+          },
+          {
+            "word": "There ",
+            "start": 34.396,
+            "end": 34.716
+          },
+          {
+            "word": "is ",
+            "start": 34.716,
+            "end": 34.876
+          },
+          {
+            "word": "a ",
+            "start": 34.876,
+            "end": 35.036
+          },
+          {
+            "word": "red ",
+            "start": 35.036,
+            "end": 35.276
+          },
+          {
+            "word": "light ",
+            "start": 35.276,
+            "end": 35.516002
+          },
+          {
+            "word": "flashing ",
+            "start": 35.516002,
+            "end": 35.996
+          },
+          {
+            "word": "there. ",
+            "start": 35.996,
+            "end": 36.396
+          },
+          {
+            "word": "So ",
+            "start": 36.396,
+            "end": 36.636
+          },
+          {
+            "word": "nothing ",
+            "start": 36.816,
+            "end": 37.296
+          },
+          {
+            "word": "is ",
+            "start": 37.296,
+            "end": 37.536003
+          },
+          {
+            "word": "working. ",
+            "start": 37.536003,
+            "end": 37.936
+          },
+          {
+            "word": "I ",
+            "start": 37.936,
+            "end": 38.016002
+          },
+          {
+            "word": "can't ",
+            "start": 38.016002,
+            "end": 38.256
+          },
+          {
+            "word": "press ",
+            "start": 38.256,
+            "end": 38.496
+          },
+          {
+            "word": "anything.",
+            "start": 38.496,
+            "end": 38.816
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Is the fridge still on, or is everything in the apartment off? If everything is off, check the master switch near your apartment entrance and turn it on, then check the circuit board for any switch that has flipped down, reset it after unplugging any hair dryer, straightener, or charger. If the fridge has power but the dishwasher will not respond and the red light keeps flashing, I will connect you with reception now.",
+        "words": [
+          {
+            "word": "Is ",
+            "start": 40.79995825195312,
+            "end": 40.95725
+          },
+          {
+            "word": "the ",
+            "start": 40.95725,
+            "end": 41.066625
+          },
+          {
+            "word": "fridge ",
+            "start": 41.066625,
+            "end": 41.35620825195313
+          },
+          {
+            "word": "still ",
+            "start": 41.35620825195313,
+            "end": 41.670791748046874
+          },
+          {
+            "word": "on, ",
+            "start": 41.670791748046874,
+            "end": 41.74370825195312
+          },
+          {
+            "word": "or ",
+            "start": 41.74370825195312,
+            "end": 41.87704174804688
+          },
+          {
+            "word": "is ",
+            "start": 41.87704174804688,
+            "end": 42.03433325195312
+          },
+          {
+            "word": "everything ",
+            "start": 42.03433325195312,
+            "end": 42.166625
+          },
+          {
+            "word": "in ",
+            "start": 42.166625,
+            "end": 42.51766674804688
+          },
+          {
+            "word": "the ",
+            "start": 42.51766674804688,
+            "end": 42.614541748046875
+          },
+          {
+            "word": "apartment ",
+            "start": 42.614541748046875,
+            "end": 42.722875
+          },
+          {
+            "word": "off?",
+            "start": 42.722875,
+            "end": 43.26766674804688
+          },
+          {
+            "word": " If ",
+            "start": 43.857458251953126,
+            "end": 44.06370825195312
+          },
+          {
+            "word": "everything ",
+            "start": 44.06370825195312,
+            "end": 44.499125
+          },
+          {
+            "word": "is ",
+            "start": 44.499125,
+            "end": 44.65641674804687
+          },
+          {
+            "word": "off, ",
+            "start": 44.65641674804687,
+            "end": 44.874125
+          },
+          {
+            "word": "check ",
+            "start": 44.874125,
+            "end": 45.15225
+          },
+          {
+            "word": "the ",
+            "start": 45.15225,
+            "end": 45.273083251953125
+          },
+          {
+            "word": "master ",
+            "start": 45.273083251953125,
+            "end": 45.648083251953125
+          },
+          {
+            "word": "switch ",
+            "start": 45.648083251953125,
+            "end": 46.01058325195312
+          },
+          {
+            "word": "near ",
+            "start": 46.01058325195312,
+            "end": 46.19183325195313
+          },
+          {
+            "word": "your ",
+            "start": 46.19183325195313,
+            "end": 46.373083251953126
+          },
+          {
+            "word": "apartment ",
+            "start": 46.373083251953126,
+            "end": 46.84495825195312
+          },
+          {
+            "word": "entrance ",
+            "start": 46.84495825195312,
+            "end": 47.38975
+          },
+          {
+            "word": "and ",
+            "start": 47.38975,
+            "end": 47.461625
+          },
+          {
+            "word": "turn ",
+            "start": 47.461625,
+            "end": 47.546
+          },
+          {
+            "word": "it ",
+            "start": 47.546,
+            "end": 47.787666748046874
+          },
+          {
+            "word": "on, ",
+            "start": 47.787666748046874,
+            "end": 47.90954174804688
+          },
+          {
+            "word": "then ",
+            "start": 47.90954174804688,
+            "end": 48.054333251953125
+          },
+          {
+            "word": "check ",
+            "start": 48.054333251953125,
+            "end": 48.23558325195312
+          },
+          {
+            "word": "the ",
+            "start": 48.23558325195312,
+            "end": 48.47725
+          },
+          {
+            "word": "circuit ",
+            "start": 48.47725,
+            "end": 48.59808325195313
+          },
+          {
+            "word": "board ",
+            "start": 48.59808325195313,
+            "end": 48.961625
+          },
+          {
+            "word": "for ",
+            "start": 48.961625,
+            "end": 49.20329174804687
+          },
+          {
+            "word": "any ",
+            "start": 49.20329174804687,
+            "end": 49.336625
+          },
+          {
+            "word": "switch ",
+            "start": 49.336625,
+            "end": 49.54183325195312
+          },
+          {
+            "word": "that ",
+            "start": 49.54183325195312,
+            "end": 49.904333251953126
+          },
+          {
+            "word": "has ",
+            "start": 49.904333251953126,
+            "end": 50.09808325195313
+          },
+          {
+            "word": "flipped ",
+            "start": 50.09808325195313,
+            "end": 50.267875
+          },
+          {
+            "word": "down, ",
+            "start": 50.267875,
+            "end": 50.569958251953125
+          },
+          {
+            "word": "reset ",
+            "start": 50.569958251953125,
+            "end": 51.34391674804687
+          },
+          {
+            "word": "it ",
+            "start": 51.34391674804687,
+            "end": 51.79079174804688
+          },
+          {
+            "word": "after ",
+            "start": 51.79079174804688,
+            "end": 51.90016674804688
+          },
+          {
+            "word": "unplugging ",
+            "start": 51.90016674804688,
+            "end": 52.19079174804688
+          },
+          {
+            "word": "any ",
+            "start": 52.19079174804688,
+            "end": 52.72204174804688
+          },
+          {
+            "word": "hair ",
+            "start": 52.72204174804688,
+            "end": 52.976208251953125
+          },
+          {
+            "word": "dryer, ",
+            "start": 52.976208251953125,
+            "end": 53.18245825195312
+          },
+          {
+            "word": "straightener, ",
+            "start": 53.18245825195312,
+            "end": 53.678291748046874
+          },
+          {
+            "word": "or ",
+            "start": 53.678291748046874,
+            "end": 54.28245825195312
+          },
+          {
+            "word": "charger.",
+            "start": 54.28245825195312,
+            "end": 54.48766674804688
+          },
+          {
+            "word": " If ",
+            "start": 55.256041748046876,
+            "end": 55.44979174804688
+          },
+          {
+            "word": "the ",
+            "start": 55.44979174804688,
+            "end": 55.55916674804688
+          },
+          {
+            "word": "fridge ",
+            "start": 55.55916674804688,
+            "end": 55.80083325195312
+          },
+          {
+            "word": "has ",
+            "start": 55.80083325195312,
+            "end": 56.01854174804687
+          },
+          {
+            "word": "power ",
+            "start": 56.01854174804687,
+            "end": 56.514375
+          },
+          {
+            "word": "but ",
+            "start": 56.514375,
+            "end": 56.683125
+          },
+          {
+            "word": "the ",
+            "start": 56.683125,
+            "end": 56.7925
+          },
+          {
+            "word": "dishwasher ",
+            "start": 56.7925,
+            "end": 57.37270825195313
+          },
+          {
+            "word": "will ",
+            "start": 57.37270825195313,
+            "end": 57.59041674804688
+          },
+          {
+            "word": "not ",
+            "start": 57.59041674804688,
+            "end": 57.74770825195313
+          },
+          {
+            "word": "respond ",
+            "start": 57.74770825195313,
+            "end": 58.219583251953125
+          },
+          {
+            "word": "and ",
+            "start": 58.219583251953125,
+            "end": 58.364375
+          },
+          {
+            "word": "the ",
+            "start": 58.364375,
+            "end": 58.485208251953125
+          },
+          {
+            "word": "red ",
+            "start": 58.485208251953125,
+            "end": 58.69145825195312
+          },
+          {
+            "word": "light ",
+            "start": 58.69145825195312,
+            "end": 58.933125
+          },
+          {
+            "word": "keeps ",
+            "start": 58.933125,
+            "end": 59.235208251953125
+          },
+          {
+            "word": "flashing, ",
+            "start": 59.235208251953125,
+            "end": 59.88833325195313
+          },
+          {
+            "word": "I ",
+            "start": 59.88833325195313,
+            "end": 60.00916674804687
+          },
+          {
+            "word": "will ",
+            "start": 60.00916674804687,
+            "end": 60.19041674804687
+          },
+          {
+            "word": "connect ",
+            "start": 60.19041674804687,
+            "end": 60.505
+          },
+          {
+            "word": "you ",
+            "start": 60.505,
+            "end": 60.662291748046876
+          },
+          {
+            "word": "with ",
+            "start": 60.662291748046876,
+            "end": 60.843541748046874
+          },
+          {
+            "word": "reception ",
+            "start": 60.843541748046874,
+            "end": 61.38833325195313
+          },
+          {
+            "word": "now.",
+            "start": 61.38833325195313,
+            "end": 61.932083251953124
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "I s p",
+        "words": [
+          {
+            "word": "I ",
+            "start": 63.126003,
+            "end": 63.446002
+          },
+          {
+            "word": "s ",
+            "start": 63.446002,
+            "end": 63.606002000000004
+          },
+          {
+            "word": "p",
+            "start": 63.606002000000004,
+            "end": 63.846000000000004
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "I did not catch that, could you please say it again a bit more slowly?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 67.59195825195313,
+            "end": 67.67633325195312
+          },
+          {
+            "word": "did ",
+            "start": 67.67633325195312,
+            "end": 67.82216674804687
+          },
+          {
+            "word": "not ",
+            "start": 67.82216674804687,
+            "end": 67.96695825195313
+          },
+          {
+            "word": "catch ",
+            "start": 67.96695825195313,
+            "end": 68.208625
+          },
+          {
+            "word": "that, ",
+            "start": 68.208625,
+            "end": 68.43883325195313
+          },
+          {
+            "word": "could ",
+            "start": 68.43883325195313,
+            "end": 68.47529174804687
+          },
+          {
+            "word": "you ",
+            "start": 68.47529174804687,
+            "end": 68.65654174804688
+          },
+          {
+            "word": "please ",
+            "start": 68.65654174804688,
+            "end": 68.777375
+          },
+          {
+            "word": "say ",
+            "start": 68.777375,
+            "end": 69.10445825195312
+          },
+          {
+            "word": "it ",
+            "start": 69.10445825195312,
+            "end": 69.346125
+          },
+          {
+            "word": "again ",
+            "start": 69.346125,
+            "end": 69.4305
+          },
+          {
+            "word": "a ",
+            "start": 69.4305,
+            "end": 69.66070825195312
+          },
+          {
+            "word": "bit ",
+            "start": 69.66070825195312,
+            "end": 69.721125
+          },
+          {
+            "word": "more ",
+            "start": 69.721125,
+            "end": 69.87841674804687
+          },
+          {
+            "word": "slowly?",
+            "start": 69.87841674804687,
+            "end": 70.071125
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      },
+      {
+        "role": "user",
+        "content": "Can I talk to one of the staff, please?",
+        "words": [
+          {
+            "word": "Can ",
+            "start": 71.956005,
+            "end": 72.516
+          },
+          {
+            "word": "I ",
+            "start": 72.516,
+            "end": 72.756
+          },
+          {
+            "word": "talk ",
+            "start": 72.756,
+            "end": 73.076
+          },
+          {
+            "word": "to ",
+            "start": 73.076,
+            "end": 73.236
+          },
+          {
+            "word": "one ",
+            "start": 73.236,
+            "end": 73.396
+          },
+          {
+            "word": "of ",
+            "start": 73.396,
+            "end": 73.476
+          },
+          {
+            "word": "the ",
+            "start": 73.476,
+            "end": 73.636005
+          },
+          {
+            "word": "staff, ",
+            "start": 73.636005,
+            "end": 74.036
+          },
+          {
+            "word": "please?",
+            "start": 74.036,
+            "end": 74.196
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "It's a red light flashing, and I can't use dishwasher.",
+        "words": [
+          {
+            "word": "It's ",
+            "start": 74.826,
+            "end": 75.146
+          },
+          {
+            "word": "a ",
+            "start": 75.146,
+            "end": 75.226
+          },
+          {
+            "word": "red ",
+            "start": 75.226,
+            "end": 75.386
+          },
+          {
+            "word": "light ",
+            "start": 75.386,
+            "end": 75.626
+          },
+          {
+            "word": "flashing, ",
+            "start": 75.626,
+            "end": 76.266
+          },
+          {
+            "word": "and ",
+            "start": 76.266,
+            "end": 76.346
+          },
+          {
+            "word": "I ",
+            "start": 76.656,
+            "end": 76.816005
+          },
+          {
+            "word": "can't ",
+            "start": 76.816005,
+            "end": 77.056
+          },
+          {
+            "word": "use ",
+            "start": 77.056,
+            "end": 77.376
+          },
+          {
+            "word": "dishwasher.",
+            "start": 77.376,
+            "end": 77.776004
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment please.Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 79.56045825195312,
+            "end": 79.74170825195313
+          },
+          {
+            "word": "moment ",
+            "start": 79.74170825195313,
+            "end": 80.06775
+          },
+          {
+            "word": "please.",
+            "start": 80.06775,
+            "end": 80.68545825195312
+          },
+          {
+            "word": "Let ",
+            "start": 80.72279174804687,
+            "end": 80.89258325195313
+          },
+          {
+            "word": "me ",
+            "start": 80.89258325195313,
+            "end": 81.01341674804688
+          },
+          {
+            "word": "connect ",
+            "start": 81.01341674804688,
+            "end": 81.328
+          },
+          {
+            "word": "you ",
+            "start": 81.328,
+            "end": 81.47279174804687
+          },
+          {
+            "word": "with ",
+            "start": 81.47279174804687,
+            "end": 81.65404174804688
+          },
+          {
+            "word": "one ",
+            "start": 81.65404174804688,
+            "end": 81.787375
+          },
+          {
+            "word": "of ",
+            "start": 81.787375,
+            "end": 81.88425
+          },
+          {
+            "word": "our ",
+            "start": 81.88425,
+            "end": 82.01758325195313
+          },
+          {
+            "word": "team ",
+            "start": 82.01758325195313,
+            "end": 82.24675
+          },
+          {
+            "word": "members.",
+            "start": 82.24675,
+            "end": 82.94883325195312
+          }
+        ],
+        "metadata": {
+          "response_id": 9
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 92.80645825195313,
+            "end": 93.49604174804688
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi. [PERSON_REDACTED]. How can I help you?",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 95.321,
+            "end": 95.8009998
+          },
+          {
+            "word": "Archer ",
+            "start": 95.8009998,
+            "end": 96.201
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 96.201,
+            "end": 96.5209998
+          },
+          {
+            "word": "How ",
+            "start": 96.5209998,
+            "end": 96.601
+          },
+          {
+            "word": "can ",
+            "start": 96.601,
+            "end": 96.761
+          },
+          {
+            "word": "I ",
+            "start": 96.761,
+            "end": 96.841
+          },
+          {
+            "word": "help ",
+            "start": 96.841,
+            "end": 96.9209997
+          },
+          {
+            "word": "you?",
+            "start": 96.9209997,
+            "end": 97.081
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a guest on the line who is unable to use their built-in dishwasher because a red light is flashing and the appliance is not responding. They need assistance troubleshooting this issue.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 98.40795825195312,
+            "end": 98.87983325195313
+          },
+          {
+            "word": "I ",
+            "start": 98.87983325195313,
+            "end": 99.00066674804688
+          },
+          {
+            "word": "have ",
+            "start": 99.00066674804688,
+            "end": 99.15795825195312
+          },
+          {
+            "word": "a ",
+            "start": 99.15795825195312,
+            "end": 99.230875
+          },
+          {
+            "word": "guest ",
+            "start": 99.230875,
+            "end": 99.42358325195312
+          },
+          {
+            "word": "on ",
+            "start": 99.42358325195312,
+            "end": 99.568375
+          },
+          {
+            "word": "the ",
+            "start": 99.568375,
+            "end": 99.71420825195312
+          },
+          {
+            "word": "line ",
+            "start": 99.71420825195312,
+            "end": 99.83504174804688
+          },
+          {
+            "word": "who ",
+            "start": 99.83504174804688,
+            "end": 100.137125
+          },
+          {
+            "word": "is ",
+            "start": 100.137125,
+            "end": 100.30691674804687
+          },
+          {
+            "word": "unable ",
+            "start": 100.30691674804687,
+            "end": 100.48816674804688
+          },
+          {
+            "word": "to ",
+            "start": 100.48816674804688,
+            "end": 100.92358325195312
+          },
+          {
+            "word": "use ",
+            "start": 100.92358325195312,
+            "end": 101.09233325195312
+          },
+          {
+            "word": "their ",
+            "start": 101.09233325195312,
+            "end": 101.359
+          },
+          {
+            "word": "built-in ",
+            "start": 101.359,
+            "end": 101.74545825195312
+          },
+          {
+            "word": "dishwasher ",
+            "start": 101.74545825195312,
+            "end": 102.15691674804688
+          },
+          {
+            "word": "because ",
+            "start": 102.15691674804688,
+            "end": 103.23295825195312
+          },
+          {
+            "word": "a ",
+            "start": 103.23295825195312,
+            "end": 103.5715
+          },
+          {
+            "word": "red ",
+            "start": 103.5715,
+            "end": 103.655875
+          },
+          {
+            "word": "light ",
+            "start": 103.655875,
+            "end": 103.70483325195312
+          },
+          {
+            "word": "is ",
+            "start": 103.70483325195312,
+            "end": 103.862125
+          },
+          {
+            "word": "flashing ",
+            "start": 103.862125,
+            "end": 104.12775
+          },
+          {
+            "word": "and ",
+            "start": 104.12775,
+            "end": 104.27358325195313
+          },
+          {
+            "word": "the ",
+            "start": 104.27358325195313,
+            "end": 104.805875
+          },
+          {
+            "word": "appliance ",
+            "start": 104.805875,
+            "end": 104.92670825195313
+          },
+          {
+            "word": "is ",
+            "start": 104.92670825195313,
+            "end": 105.03504174804688
+          },
+          {
+            "word": "not ",
+            "start": 105.03504174804688,
+            "end": 105.530875
+          },
+          {
+            "word": "responding.",
+            "start": 105.530875,
+            "end": 105.70066674804687
+          },
+          {
+            "word": " They ",
+            "start": 106.78745825195313,
+            "end": 106.94475
+          },
+          {
+            "word": "need ",
+            "start": 106.94475,
+            "end": 107.12704174804688
+          },
+          {
+            "word": "assistance ",
+            "start": 107.12704174804688,
+            "end": 107.64683325195313
+          },
+          {
+            "word": "troubleshooting ",
+            "start": 107.64683325195313,
+            "end": 108.2635
+          },
+          {
+            "word": "this ",
+            "start": 108.2635,
+            "end": 108.46870825195313
+          },
+          {
+            "word": "issue.",
+            "start": 108.46870825195313,
+            "end": 109.06141674804688
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.882958251953125,
+            "end": 1.124625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.124625,
+            "end": 1.475666748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.475666748046875,
+            "end": 1.609
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.609,
+            "end": 1.911083251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.911083251953125,
+            "end": 2.031916748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.031916748046875,
+            "end": 2.273583251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.086083251953125,
+            "end": 3.254833251953125
+          },
+          {
+            "word": "name ",
+            "start": 3.254833251953125,
+            "end": 3.448583251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.448583251953125,
+            "end": 3.556916748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.556916748046875,
+            "end": 3.931916748046875
+          },
+          {
+            "word": "- ",
+            "start": 3.931916748046875,
+            "end": 4.343375
+          },
+          {
+            "word": "how ",
+            "start": 4.343375,
+            "end": 4.500666748046875
+          },
+          {
+            "word": "can ",
+            "start": 4.500666748046875,
+            "end": 4.561083251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.561083251953125,
+            "end": 4.718375
+          },
+          {
+            "word": "help ",
+            "start": 4.718375,
+            "end": 4.839208251953125
+          },
+          {
+            "word": "you ",
+            "start": 4.839208251953125,
+            "end": 5.395458251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.382041748046875,
+            "end": 5.382041748046875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi, [PERSON_REDACTED]. I can't use my Dish dishwasher. How do I use my dishwasher?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 6.456,
+            "end": 6.8560004
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 6.8560004,
+            "end": 7.416
+          },
+          {
+            "word": "I ",
+            "start": 7.416,
+            "end": 7.8160004
+          },
+          {
+            "word": "can't ",
+            "start": 7.8160004,
+            "end": 8.136000000000001
+          },
+          {
+            "word": "use ",
+            "start": 8.136000000000001,
+            "end": 8.456001
+          },
+          {
+            "word": "my ",
+            "start": 8.456001,
+            "end": 8.776
+          },
+          {
+            "word": "Dish ",
+            "start": 8.776,
+            "end": 8.936
+          },
+          {
+            "word": "dishwasher. ",
+            "start": 8.966000000000001,
+            "end": 9.366
+          },
+          {
+            "word": "How ",
+            "start": 9.996,
+            "end": 10.316
+          },
+          {
+            "word": "do ",
+            "start": 10.316,
+            "end": 10.476
+          },
+          {
+            "word": "I ",
+            "start": 10.476,
+            "end": 10.636000000000001
+          },
+          {
+            "word": "use ",
+            "start": 10.636000000000001,
+            "end": 10.796
+          },
+          {
+            "word": "my ",
+            "start": 10.796,
+            "end": 11.036
+          },
+          {
+            "word": "dishwasher?",
+            "start": 11.036,
+            "end": 11.436
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you trying to start a wash cycle, or is the dishwasher not turning on at all? The dishwasher is built in, usually under the oven area, add dishwasher powder, load your dishes, choose a program, then press start, and the detailed instructions are in the bottom drawer of the kitchen cabinets. If it still will not run, I can connect you with reception to help right away.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 12.858958251953124,
+            "end": 13.004791748046875
+          },
+          {
+            "word": "you ",
+            "start": 13.004791748046875,
+            "end": 13.125625
+          },
+          {
+            "word": "trying ",
+            "start": 13.125625,
+            "end": 13.37875
+          },
+          {
+            "word": "to ",
+            "start": 13.37875,
+            "end": 13.488125
+          },
+          {
+            "word": "start ",
+            "start": 13.488125,
+            "end": 13.656875
+          },
+          {
+            "word": "a ",
+            "start": 13.656875,
+            "end": 13.801666748046875
+          },
+          {
+            "word": "wash ",
+            "start": 13.801666748046875,
+            "end": 13.887083251953126
+          },
+          {
+            "word": "cycle, ",
+            "start": 13.887083251953126,
+            "end": 14.11625
+          },
+          {
+            "word": "or ",
+            "start": 14.11625,
+            "end": 14.974583251953124
+          },
+          {
+            "word": "is ",
+            "start": 14.974583251953124,
+            "end": 15.144375
+          },
+          {
+            "word": "the ",
+            "start": 15.144375,
+            "end": 15.301666748046875
+          },
+          {
+            "word": "dishwasher ",
+            "start": 15.301666748046875,
+            "end": 15.41
+          },
+          {
+            "word": "not ",
+            "start": 15.41,
+            "end": 15.967291748046875
+          },
+          {
+            "word": "turning ",
+            "start": 15.967291748046875,
+            "end": 16.148541748046874
+          },
+          {
+            "word": "on ",
+            "start": 16.148541748046874,
+            "end": 16.498541748046875
+          },
+          {
+            "word": "at ",
+            "start": 16.498541748046875,
+            "end": 16.631875
+          },
+          {
+            "word": "all?",
+            "start": 16.631875,
+            "end": 16.74125
+          },
+          {
+            "word": " The ",
+            "start": 17.2205,
+            "end": 17.377791748046874
+          },
+          {
+            "word": "dishwasher ",
+            "start": 17.377791748046874,
+            "end": 18.043416748046877
+          },
+          {
+            "word": "is ",
+            "start": 18.043416748046877,
+            "end": 18.224666748046875
+          },
+          {
+            "word": "built ",
+            "start": 18.224666748046875,
+            "end": 18.53925
+          },
+          {
+            "word": "in, ",
+            "start": 18.53925,
+            "end": 18.841333251953124
+          },
+          {
+            "word": "usually ",
+            "start": 18.841333251953124,
+            "end": 19.28925
+          },
+          {
+            "word": "under ",
+            "start": 19.28925,
+            "end": 19.494458251953127
+          },
+          {
+            "word": "the ",
+            "start": 19.494458251953127,
+            "end": 19.615291748046875
+          },
+          {
+            "word": "oven ",
+            "start": 19.615291748046875,
+            "end": 19.893416748046874
+          },
+          {
+            "word": "area, ",
+            "start": 19.893416748046874,
+            "end": 20.413208251953126
+          },
+          {
+            "word": "add ",
+            "start": 20.413208251953126,
+            "end": 20.655916748046874
+          },
+          {
+            "word": "dishwasher ",
+            "start": 20.655916748046874,
+            "end": 21.102791748046876
+          },
+          {
+            "word": "powder, ",
+            "start": 21.102791748046876,
+            "end": 21.211125
+          },
+          {
+            "word": "load ",
+            "start": 21.211125,
+            "end": 21.635083251953127
+          },
+          {
+            "word": "your ",
+            "start": 21.635083251953127,
+            "end": 21.900708251953127
+          },
+          {
+            "word": "dishes, ",
+            "start": 21.900708251953127,
+            "end": 22.058
+          },
+          {
+            "word": "choose ",
+            "start": 22.058,
+            "end": 22.481958251953124
+          },
+          {
+            "word": "a ",
+            "start": 22.481958251953124,
+            "end": 22.735083251953125
+          },
+          {
+            "word": "program, ",
+            "start": 22.735083251953125,
+            "end": 22.808
+          },
+          {
+            "word": "then ",
+            "start": 22.808,
+            "end": 23.388208251953124
+          },
+          {
+            "word": "press ",
+            "start": 23.388208251953124,
+            "end": 23.618416748046876
+          },
+          {
+            "word": "start, ",
+            "start": 23.618416748046876,
+            "end": 23.872583251953124
+          },
+          {
+            "word": "and ",
+            "start": 23.872583251953124,
+            "end": 24.827791748046874
+          },
+          {
+            "word": "the ",
+            "start": 24.827791748046874,
+            "end": 25.033
+          },
+          {
+            "word": "detailed ",
+            "start": 25.033,
+            "end": 25.166333251953127
+          },
+          {
+            "word": "instructions ",
+            "start": 25.166333251953127,
+            "end": 25.662166748046875
+          },
+          {
+            "word": "are ",
+            "start": 25.662166748046875,
+            "end": 26.302791748046875
+          },
+          {
+            "word": "in ",
+            "start": 26.302791748046875,
+            "end": 26.460083251953126
+          },
+          {
+            "word": "the ",
+            "start": 26.460083251953126,
+            "end": 26.556958251953127
+          },
+          {
+            "word": "bottom ",
+            "start": 26.556958251953127,
+            "end": 26.677791748046875
+          },
+          {
+            "word": "drawer ",
+            "start": 26.677791748046875,
+            "end": 26.992375
+          },
+          {
+            "word": "of ",
+            "start": 26.992375,
+            "end": 27.343416748046874
+          },
+          {
+            "word": "the ",
+            "start": 27.343416748046874,
+            "end": 27.488208251953125
+          },
+          {
+            "word": "kitchen ",
+            "start": 27.488208251953125,
+            "end": 27.609041748046874
+          },
+          {
+            "word": "cabinets.",
+            "start": 27.609041748046874,
+            "end": 27.947583251953127
+          },
+          {
+            "word": " If ",
+            "start": 28.71775,
+            "end": 28.900041748046874
+          },
+          {
+            "word": "it ",
+            "start": 28.900041748046874,
+            "end": 29.081291748046876
+          },
+          {
+            "word": "still ",
+            "start": 29.081291748046876,
+            "end": 29.370875
+          },
+          {
+            "word": "will ",
+            "start": 29.370875,
+            "end": 29.540666748046874
+          },
+          {
+            "word": "not ",
+            "start": 29.540666748046874,
+            "end": 29.734416748046876
+          },
+          {
+            "word": "run, ",
+            "start": 29.734416748046876,
+            "end": 30.024
+          },
+          {
+            "word": "I ",
+            "start": 30.024,
+            "end": 30.144833251953123
+          },
+          {
+            "word": "can ",
+            "start": 30.144833251953123,
+            "end": 30.314625
+          },
+          {
+            "word": "connect ",
+            "start": 30.314625,
+            "end": 30.616708251953124
+          },
+          {
+            "word": "you ",
+            "start": 30.616708251953124,
+            "end": 30.7865
+          },
+          {
+            "word": "with ",
+            "start": 30.7865,
+            "end": 30.991708251953124
+          },
+          {
+            "word": "reception ",
+            "start": 30.991708251953124,
+            "end": 31.476083251953124
+          },
+          {
+            "word": "to ",
+            "start": 31.476083251953124,
+            "end": 31.584416748046873
+          },
+          {
+            "word": "help ",
+            "start": 31.584416748046873,
+            "end": 31.814625
+          },
+          {
+            "word": "right ",
+            "start": 31.814625,
+            "end": 32.01983325195312
+          },
+          {
+            "word": "away.",
+            "start": 32.01983325195312,
+            "end": 32.6365
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Yeah. There is a red light flashing there. So nothing is working. I can't press anything.",
+        "words": [
+          {
+            "word": "Yeah. ",
+            "start": 33.916,
+            "end": 34.396
+          },
+          {
+            "word": "There ",
+            "start": 34.396,
+            "end": 34.716
+          },
+          {
+            "word": "is ",
+            "start": 34.716,
+            "end": 34.876
+          },
+          {
+            "word": "a ",
+            "start": 34.876,
+            "end": 35.036
+          },
+          {
+            "word": "red ",
+            "start": 35.036,
+            "end": 35.276
+          },
+          {
+            "word": "light ",
+            "start": 35.276,
+            "end": 35.516002
+          },
+          {
+            "word": "flashing ",
+            "start": 35.516002,
+            "end": 35.996
+          },
+          {
+            "word": "there. ",
+            "start": 35.996,
+            "end": 36.396
+          },
+          {
+            "word": "So ",
+            "start": 36.396,
+            "end": 36.636
+          },
+          {
+            "word": "nothing ",
+            "start": 36.816,
+            "end": 37.296
+          },
+          {
+            "word": "is ",
+            "start": 37.296,
+            "end": 37.536003
+          },
+          {
+            "word": "working. ",
+            "start": 37.536003,
+            "end": 37.936
+          },
+          {
+            "word": "I ",
+            "start": 37.936,
+            "end": 38.016002
+          },
+          {
+            "word": "can't ",
+            "start": 38.016002,
+            "end": 38.256
+          },
+          {
+            "word": "press ",
+            "start": 38.256,
+            "end": 38.496
+          },
+          {
+            "word": "anything.",
+            "start": 38.496,
+            "end": 38.816
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Is the fridge still on, or is everything in the apartment off? If everything is off, check the master switch near your apartment entrance and turn it on, then check the circuit board for any switch that has flipped down, reset it after unplugging any hair dryer, straightener, or charger. If the fridge has power but the dishwasher will not respond and the red light keeps flashing, I will connect you with reception now.",
+        "words": [
+          {
+            "word": "Is ",
+            "start": 40.79995825195312,
+            "end": 40.95725
+          },
+          {
+            "word": "the ",
+            "start": 40.95725,
+            "end": 41.066625
+          },
+          {
+            "word": "fridge ",
+            "start": 41.066625,
+            "end": 41.35620825195313
+          },
+          {
+            "word": "still ",
+            "start": 41.35620825195313,
+            "end": 41.670791748046874
+          },
+          {
+            "word": "on, ",
+            "start": 41.670791748046874,
+            "end": 41.74370825195312
+          },
+          {
+            "word": "or ",
+            "start": 41.74370825195312,
+            "end": 41.87704174804688
+          },
+          {
+            "word": "is ",
+            "start": 41.87704174804688,
+            "end": 42.03433325195312
+          },
+          {
+            "word": "everything ",
+            "start": 42.03433325195312,
+            "end": 42.166625
+          },
+          {
+            "word": "in ",
+            "start": 42.166625,
+            "end": 42.51766674804688
+          },
+          {
+            "word": "the ",
+            "start": 42.51766674804688,
+            "end": 42.614541748046875
+          },
+          {
+            "word": "apartment ",
+            "start": 42.614541748046875,
+            "end": 42.722875
+          },
+          {
+            "word": "off?",
+            "start": 42.722875,
+            "end": 43.26766674804688
+          },
+          {
+            "word": " If ",
+            "start": 43.857458251953126,
+            "end": 44.06370825195312
+          },
+          {
+            "word": "everything ",
+            "start": 44.06370825195312,
+            "end": 44.499125
+          },
+          {
+            "word": "is ",
+            "start": 44.499125,
+            "end": 44.65641674804687
+          },
+          {
+            "word": "off, ",
+            "start": 44.65641674804687,
+            "end": 44.874125
+          },
+          {
+            "word": "check ",
+            "start": 44.874125,
+            "end": 45.15225
+          },
+          {
+            "word": "the ",
+            "start": 45.15225,
+            "end": 45.273083251953125
+          },
+          {
+            "word": "master ",
+            "start": 45.273083251953125,
+            "end": 45.648083251953125
+          },
+          {
+            "word": "switch ",
+            "start": 45.648083251953125,
+            "end": 46.01058325195312
+          },
+          {
+            "word": "near ",
+            "start": 46.01058325195312,
+            "end": 46.19183325195313
+          },
+          {
+            "word": "your ",
+            "start": 46.19183325195313,
+            "end": 46.373083251953126
+          },
+          {
+            "word": "apartment ",
+            "start": 46.373083251953126,
+            "end": 46.84495825195312
+          },
+          {
+            "word": "entrance ",
+            "start": 46.84495825195312,
+            "end": 47.38975
+          },
+          {
+            "word": "and ",
+            "start": 47.38975,
+            "end": 47.461625
+          },
+          {
+            "word": "turn ",
+            "start": 47.461625,
+            "end": 47.546
+          },
+          {
+            "word": "it ",
+            "start": 47.546,
+            "end": 47.787666748046874
+          },
+          {
+            "word": "on, ",
+            "start": 47.787666748046874,
+            "end": 47.90954174804688
+          },
+          {
+            "word": "then ",
+            "start": 47.90954174804688,
+            "end": 48.054333251953125
+          },
+          {
+            "word": "check ",
+            "start": 48.054333251953125,
+            "end": 48.23558325195312
+          },
+          {
+            "word": "the ",
+            "start": 48.23558325195312,
+            "end": 48.47725
+          },
+          {
+            "word": "circuit ",
+            "start": 48.47725,
+            "end": 48.59808325195313
+          },
+          {
+            "word": "board ",
+            "start": 48.59808325195313,
+            "end": 48.961625
+          },
+          {
+            "word": "for ",
+            "start": 48.961625,
+            "end": 49.20329174804687
+          },
+          {
+            "word": "any ",
+            "start": 49.20329174804687,
+            "end": 49.336625
+          },
+          {
+            "word": "switch ",
+            "start": 49.336625,
+            "end": 49.54183325195312
+          },
+          {
+            "word": "that ",
+            "start": 49.54183325195312,
+            "end": 49.904333251953126
+          },
+          {
+            "word": "has ",
+            "start": 49.904333251953126,
+            "end": 50.09808325195313
+          },
+          {
+            "word": "flipped ",
+            "start": 50.09808325195313,
+            "end": 50.267875
+          },
+          {
+            "word": "down, ",
+            "start": 50.267875,
+            "end": 50.569958251953125
+          },
+          {
+            "word": "reset ",
+            "start": 50.569958251953125,
+            "end": 51.34391674804687
+          },
+          {
+            "word": "it ",
+            "start": 51.34391674804687,
+            "end": 51.79079174804688
+          },
+          {
+            "word": "after ",
+            "start": 51.79079174804688,
+            "end": 51.90016674804688
+          },
+          {
+            "word": "unplugging ",
+            "start": 51.90016674804688,
+            "end": 52.19079174804688
+          },
+          {
+            "word": "any ",
+            "start": 52.19079174804688,
+            "end": 52.72204174804688
+          },
+          {
+            "word": "hair ",
+            "start": 52.72204174804688,
+            "end": 52.976208251953125
+          },
+          {
+            "word": "dryer, ",
+            "start": 52.976208251953125,
+            "end": 53.18245825195312
+          },
+          {
+            "word": "straightener, ",
+            "start": 53.18245825195312,
+            "end": 53.678291748046874
+          },
+          {
+            "word": "or ",
+            "start": 53.678291748046874,
+            "end": 54.28245825195312
+          },
+          {
+            "word": "charger.",
+            "start": 54.28245825195312,
+            "end": 54.48766674804688
+          },
+          {
+            "word": " If ",
+            "start": 55.256041748046876,
+            "end": 55.44979174804688
+          },
+          {
+            "word": "the ",
+            "start": 55.44979174804688,
+            "end": 55.55916674804688
+          },
+          {
+            "word": "fridge ",
+            "start": 55.55916674804688,
+            "end": 55.80083325195312
+          },
+          {
+            "word": "has ",
+            "start": 55.80083325195312,
+            "end": 56.01854174804687
+          },
+          {
+            "word": "power ",
+            "start": 56.01854174804687,
+            "end": 56.514375
+          },
+          {
+            "word": "but ",
+            "start": 56.514375,
+            "end": 56.683125
+          },
+          {
+            "word": "the ",
+            "start": 56.683125,
+            "end": 56.7925
+          },
+          {
+            "word": "dishwasher ",
+            "start": 56.7925,
+            "end": 57.37270825195313
+          },
+          {
+            "word": "will ",
+            "start": 57.37270825195313,
+            "end": 57.59041674804688
+          },
+          {
+            "word": "not ",
+            "start": 57.59041674804688,
+            "end": 57.74770825195313
+          },
+          {
+            "word": "respond ",
+            "start": 57.74770825195313,
+            "end": 58.219583251953125
+          },
+          {
+            "word": "and ",
+            "start": 58.219583251953125,
+            "end": 58.364375
+          },
+          {
+            "word": "the ",
+            "start": 58.364375,
+            "end": 58.485208251953125
+          },
+          {
+            "word": "red ",
+            "start": 58.485208251953125,
+            "end": 58.69145825195312
+          },
+          {
+            "word": "light ",
+            "start": 58.69145825195312,
+            "end": 58.933125
+          },
+          {
+            "word": "keeps ",
+            "start": 58.933125,
+            "end": 59.235208251953125
+          },
+          {
+            "word": "flashing, ",
+            "start": 59.235208251953125,
+            "end": 59.88833325195313
+          },
+          {
+            "word": "I ",
+            "start": 59.88833325195313,
+            "end": 60.00916674804687
+          },
+          {
+            "word": "will ",
+            "start": 60.00916674804687,
+            "end": 60.19041674804687
+          },
+          {
+            "word": "connect ",
+            "start": 60.19041674804687,
+            "end": 60.505
+          },
+          {
+            "word": "you ",
+            "start": 60.505,
+            "end": 60.662291748046876
+          },
+          {
+            "word": "with ",
+            "start": 60.662291748046876,
+            "end": 60.843541748046874
+          },
+          {
+            "word": "reception ",
+            "start": 60.843541748046874,
+            "end": 61.38833325195313
+          },
+          {
+            "word": "now.",
+            "start": 61.38833325195313,
+            "end": 61.932083251953124
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "I s p",
+        "words": [
+          {
+            "word": "I ",
+            "start": 63.126003,
+            "end": 63.446002
+          },
+          {
+            "word": "s ",
+            "start": 63.446002,
+            "end": 63.606002000000004
+          },
+          {
+            "word": "p",
+            "start": 63.606002000000004,
+            "end": 63.846000000000004
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "I did not catch that, could you please say it again a bit more slowly?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 67.59195825195313,
+            "end": 67.67633325195312
+          },
+          {
+            "word": "did ",
+            "start": 67.67633325195312,
+            "end": 67.82216674804687
+          },
+          {
+            "word": "not ",
+            "start": 67.82216674804687,
+            "end": 67.96695825195313
+          },
+          {
+            "word": "catch ",
+            "start": 67.96695825195313,
+            "end": 68.208625
+          },
+          {
+            "word": "that, ",
+            "start": 68.208625,
+            "end": 68.43883325195313
+          },
+          {
+            "word": "could ",
+            "start": 68.43883325195313,
+            "end": 68.47529174804687
+          },
+          {
+            "word": "you ",
+            "start": 68.47529174804687,
+            "end": 68.65654174804688
+          },
+          {
+            "word": "please ",
+            "start": 68.65654174804688,
+            "end": 68.777375
+          },
+          {
+            "word": "say ",
+            "start": 68.777375,
+            "end": 69.10445825195312
+          },
+          {
+            "word": "it ",
+            "start": 69.10445825195312,
+            "end": 69.346125
+          },
+          {
+            "word": "again ",
+            "start": 69.346125,
+            "end": 69.4305
+          },
+          {
+            "word": "a ",
+            "start": 69.4305,
+            "end": 69.66070825195312
+          },
+          {
+            "word": "bit ",
+            "start": 69.66070825195312,
+            "end": 69.721125
+          },
+          {
+            "word": "more ",
+            "start": 69.721125,
+            "end": 69.87841674804687
+          },
+          {
+            "word": "slowly?",
+            "start": 69.87841674804687,
+            "end": 70.071125
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      },
+      {
+        "role": "user",
+        "content": "Can I talk to one of the staff, please?",
+        "words": [
+          {
+            "word": "Can ",
+            "start": 71.956005,
+            "end": 72.516
+          },
+          {
+            "word": "I ",
+            "start": 72.516,
+            "end": 72.756
+          },
+          {
+            "word": "talk ",
+            "start": 72.756,
+            "end": 73.076
+          },
+          {
+            "word": "to ",
+            "start": 73.076,
+            "end": 73.236
+          },
+          {
+            "word": "one ",
+            "start": 73.236,
+            "end": 73.396
+          },
+          {
+            "word": "of ",
+            "start": 73.396,
+            "end": 73.476
+          },
+          {
+            "word": "the ",
+            "start": 73.476,
+            "end": 73.636005
+          },
+          {
+            "word": "staff, ",
+            "start": 73.636005,
+            "end": 74.036
+          },
+          {
+            "word": "please?",
+            "start": 74.036,
+            "end": 74.196
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "It's a red light flashing, and I can't use dishwasher.",
+        "words": [
+          {
+            "word": "It's ",
+            "start": 74.826,
+            "end": 75.146
+          },
+          {
+            "word": "a ",
+            "start": 75.146,
+            "end": 75.226
+          },
+          {
+            "word": "red ",
+            "start": 75.226,
+            "end": 75.386
+          },
+          {
+            "word": "light ",
+            "start": 75.386,
+            "end": 75.626
+          },
+          {
+            "word": "flashing, ",
+            "start": 75.626,
+            "end": 76.266
+          },
+          {
+            "word": "and ",
+            "start": 76.266,
+            "end": 76.346
+          },
+          {
+            "word": "I ",
+            "start": 76.656,
+            "end": 76.816005
+          },
+          {
+            "word": "can't ",
+            "start": 76.816005,
+            "end": 77.056
+          },
+          {
+            "word": "use ",
+            "start": 77.056,
+            "end": 77.376
+          },
+          {
+            "word": "dishwasher.",
+            "start": 77.376,
+            "end": 77.776004
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "0111bdba99f6679b",
+        "name": "transition_to_call_transfers",
+        "arguments": "{}",
+        "time_sec": 79.352
+      },
+      {
+        "role": "agent",
+        "content": "One moment please.Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 79.56045825195312,
+            "end": 79.74170825195313
+          },
+          {
+            "word": "moment ",
+            "start": 79.74170825195313,
+            "end": 80.06775
+          },
+          {
+            "word": "please.",
+            "start": 80.06775,
+            "end": 80.68545825195312
+          },
+          {
+            "word": "Let ",
+            "start": 80.72279174804687,
+            "end": 80.89258325195313
+          },
+          {
+            "word": "me ",
+            "start": 80.89258325195313,
+            "end": 81.01341674804688
+          },
+          {
+            "word": "connect ",
+            "start": 81.01341674804688,
+            "end": 81.328
+          },
+          {
+            "word": "you ",
+            "start": 81.328,
+            "end": 81.47279174804687
+          },
+          {
+            "word": "with ",
+            "start": 81.47279174804687,
+            "end": 81.65404174804688
+          },
+          {
+            "word": "one ",
+            "start": 81.65404174804688,
+            "end": 81.787375
+          },
+          {
+            "word": "of ",
+            "start": 81.787375,
+            "end": 81.88425
+          },
+          {
+            "word": "our ",
+            "start": 81.88425,
+            "end": 82.01758325195313
+          },
+          {
+            "word": "team ",
+            "start": 82.01758325195313,
+            "end": 82.24675
+          },
+          {
+            "word": "members.",
+            "start": 82.24675,
+            "end": 82.94883325195312
+          }
+        ],
+        "metadata": {
+          "response_id": 9
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "0c43ca6e7e2689b9",
+        "name": "escalate_to_human",
+        "arguments": "{\"execution_message\": \"Let me connect you with one of our team members.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\", \"transfer_number_extension\": null}",
+        "time_sec": 82.954,
+        "type": "transfer_call"
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 92.80645825195313,
+            "end": 93.49604174804688
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi. [PERSON_REDACTED]. How can I help you?",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 95.321,
+            "end": 95.8009998
+          },
+          {
+            "word": "Archer ",
+            "start": 95.8009998,
+            "end": 96.201
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 96.201,
+            "end": 96.5209998
+          },
+          {
+            "word": "How ",
+            "start": 96.5209998,
+            "end": 96.601
+          },
+          {
+            "word": "can ",
+            "start": 96.601,
+            "end": 96.761
+          },
+          {
+            "word": "I ",
+            "start": 96.761,
+            "end": 96.841
+          },
+          {
+            "word": "help ",
+            "start": 96.841,
+            "end": 96.9209997
+          },
+          {
+            "word": "you?",
+            "start": 96.9209997,
+            "end": 97.081
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a guest on the line who is unable to use their built-in dishwasher because a red light is flashing and the appliance is not responding. They need assistance troubleshooting this issue.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 98.40795825195312,
+            "end": 98.87983325195313
+          },
+          {
+            "word": "I ",
+            "start": 98.87983325195313,
+            "end": 99.00066674804688
+          },
+          {
+            "word": "have ",
+            "start": 99.00066674804688,
+            "end": 99.15795825195312
+          },
+          {
+            "word": "a ",
+            "start": 99.15795825195312,
+            "end": 99.230875
+          },
+          {
+            "word": "guest ",
+            "start": 99.230875,
+            "end": 99.42358325195312
+          },
+          {
+            "word": "on ",
+            "start": 99.42358325195312,
+            "end": 99.568375
+          },
+          {
+            "word": "the ",
+            "start": 99.568375,
+            "end": 99.71420825195312
+          },
+          {
+            "word": "line ",
+            "start": 99.71420825195312,
+            "end": 99.83504174804688
+          },
+          {
+            "word": "who ",
+            "start": 99.83504174804688,
+            "end": 100.137125
+          },
+          {
+            "word": "is ",
+            "start": 100.137125,
+            "end": 100.30691674804687
+          },
+          {
+            "word": "unable ",
+            "start": 100.30691674804687,
+            "end": 100.48816674804688
+          },
+          {
+            "word": "to ",
+            "start": 100.48816674804688,
+            "end": 100.92358325195312
+          },
+          {
+            "word": "use ",
+            "start": 100.92358325195312,
+            "end": 101.09233325195312
+          },
+          {
+            "word": "their ",
+            "start": 101.09233325195312,
+            "end": 101.359
+          },
+          {
+            "word": "built-in ",
+            "start": 101.359,
+            "end": 101.74545825195312
+          },
+          {
+            "word": "dishwasher ",
+            "start": 101.74545825195312,
+            "end": 102.15691674804688
+          },
+          {
+            "word": "because ",
+            "start": 102.15691674804688,
+            "end": 103.23295825195312
+          },
+          {
+            "word": "a ",
+            "start": 103.23295825195312,
+            "end": 103.5715
+          },
+          {
+            "word": "red ",
+            "start": 103.5715,
+            "end": 103.655875
+          },
+          {
+            "word": "light ",
+            "start": 103.655875,
+            "end": 103.70483325195312
+          },
+          {
+            "word": "is ",
+            "start": 103.70483325195312,
+            "end": 103.862125
+          },
+          {
+            "word": "flashing ",
+            "start": 103.862125,
+            "end": 104.12775
+          },
+          {
+            "word": "and ",
+            "start": 104.12775,
+            "end": 104.27358325195313
+          },
+          {
+            "word": "the ",
+            "start": 104.27358325195313,
+            "end": 104.805875
+          },
+          {
+            "word": "appliance ",
+            "start": 104.805875,
+            "end": 104.92670825195313
+          },
+          {
+            "word": "is ",
+            "start": 104.92670825195313,
+            "end": 105.03504174804688
+          },
+          {
+            "word": "not ",
+            "start": 105.03504174804688,
+            "end": 105.530875
+          },
+          {
+            "word": "responding.",
+            "start": 105.530875,
+            "end": 105.70066674804687
+          },
+          {
+            "word": " They ",
+            "start": 106.78745825195313,
+            "end": 106.94475
+          },
+          {
+            "word": "need ",
+            "start": 106.94475,
+            "end": 107.12704174804688
+          },
+          {
+            "word": "assistance ",
+            "start": 107.12704174804688,
+            "end": 107.64683325195313
+          },
+          {
+            "word": "troubleshooting ",
+            "start": 107.64683325195313,
+            "end": 108.2635
+          },
+          {
+            "word": "this ",
+            "start": 108.2635,
+            "end": 108.46870825195313
+          },
+          {
+            "word": "issue.",
+            "start": 108.46870825195313,
+            "end": 109.06141674804688
+          }
+        ]
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "0c43ca6e7e2689b9",
+        "successful": true,
+        "content": "{\"status\": \"transferred successfully\"}",
+        "time_sec": 109.389
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "call_transfer",
+    "transfer_destination": "[PHONE_NUMBER_REDACTED]",
+    "latency": {
+      "llm": {
+        "p99": 1229.7,
+        "min": 2,
+        "max": 1248,
+        "p90": 1065,
+        "num": 6,
+        "values": [
+          2,
+          795,
+          882,
+          1248,
+          758,
+          880
+        ],
+        "p50": 837.5,
+        "p95": 1156.5
+      },
+      "e2e": {
+        "p99": 3669.1399999999994,
+        "min": 1399,
+        "max": 3722,
+        "p90": 3193.4000000000005,
+        "num": 4,
+        "values": [
+          1399,
+          1960,
+          3722,
+          1747.99609375
+        ],
+        "p50": 1853.998046875,
+        "p95": 3457.6999999999994
+      },
+      "tts": {
+        "p99": 343.83,
+        "min": 159,
+        "max": 346,
+        "p90": 324.3,
+        "num": 8,
+        "values": [
+          238,
+          242,
+          268,
+          315,
+          261,
+          174,
+          159,
+          346
+        ],
+        "p50": 251.5,
+        "p95": 335.15
+      },
+      "knowledge_base": {
+        "p99": 366.08,
+        "min": 111,
+        "max": 388,
+        "p90": 234.8,
+        "num": 17,
+        "values": [
+          180,
+          167,
+          131,
+          129,
+          152,
+          388,
+          201,
+          224,
+          251,
+          121,
+          219,
+          111,
+          196,
+          224,
+          181,
+          167,
+          207
+        ],
+        "p50": 181,
+        "p95": 278.3999999999999
+      },
+      "asr": {
+        "p99": 105,
+        "min": 9.998499999986961,
+        "max": 120,
+        "p90": 49.99959999999919,
+        "num": 51,
+        "values": [
+          20.0003999999999,
+          30,
+          20,
+          20,
+          10.00039999999899,
+          20,
+          120,
+          29.999799999999595,
+          19.99959999999919,
+          49.99959999999919,
+          30.00014999999985,
+          30.00000000000182,
+          30.00050000000192,
+          40.0002999999997,
+          20.001400000001013,
+          20,
+          30.00050000000192,
+          9.998999999996158,
+          10.001499999998487,
+          30.002300000000105,
+          20.00100000000384,
+          29.99949999999808,
+          70.00199999999313,
+          20.001499999998487,
+          20.00014999999985,
+          30.000899999999092,
+          39.99949999999808,
+          30.000299999999697,
+          30.002699999997276,
+          30.000999999996566,
+          20.00340000000142,
+          30.001500000005763,
+          20.00429999998596,
+          19.99899999999616,
+          20.001499999998487,
+          9.998499999986961,
+          20.00100000000384,
+          20.00340000000142,
+          40.005799999999,
+          30.001499999998487,
+          39.99633999999787,
+          20.00340000000142,
+          30.000299999999697,
+          50.002699999997276,
+          30.002999999996973,
+          90,
+          30.00239999999758,
+          39.999400000000605,
+          59.99850000000151,
+          30.001499999998487,
+          10.001000000003842
+        ],
+        "p50": 30.00000000000182,
+        "p95": 65.00024999999732
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2584848,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 12.8333333
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 10.2666667
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 3.5
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.9166667
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.9166667
+        }
+      ],
+      "combined_cost": 28.4333334,
+      "total_duration_seconds": 110
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Guest reported their built-in dishwasher showing a flashing red light and not responding. The agent provided troubleshooting steps (check master switch, circuit breaker, remove high-draw appliances) and offered to connect reception; the call was escalated to human staff for immediate assistance.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": true,
+        "action_details": "Dishwasher flashing red light",
+        "action_required": true,
+        "subject": "Dishwasher flashing red light"
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        4657,
+        4705,
+        4688,
+        4698,
+        4461,
+        4861,
+        4863,
+        4879,
+        4878,
+        4128
+      ],
+      "average": 4681.8,
+      "num_requests": 10
+    },
+    "tool_calls": [
+      {
+        "tool_call_id": "0111bdba99f6679b",
+        "name": "transition_to_call_transfers",
+        "start_time_sec": 79.352
+      },
+      {
+        "name": "escalate_to_human",
+        "start_time_sec": 82.954,
+        "tool_call_id": "0c43ca6e7e2689b9",
+        "type": "transfer_call",
+        "latency_ms": 26435.000000000004,
+        "success": true
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA7c772176e386c261343da7cf5360714c"
+    }
+  }
+}

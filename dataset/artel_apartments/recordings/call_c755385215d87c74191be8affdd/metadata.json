@@ -1,0 +1,973 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_c755385215d87c74191be8affdd",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 48,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"3:00 PM to 7:00 PM\", \"default_check_out_time\": \"10:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CAe4c1052a004092e3795555707361b35a",
+      "lk-call-info": "[PERSON_REDACTED]",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp"
+    },
+    "collected_dynamic_variables": {
+      "previous_agent_state": "main",
+      "current_agent_state": "call_transfers"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CAe4c1052a004092e3795555707361b35a",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "[PERSON_REDACTED]"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1770425021366,
+    "end_timestamp": 1770425057205,
+    "duration_ms": 35839,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: I wanna book a room, but not through Airbnb. Can I speak to someone in reception, please?\nAgent: Let me connect you with one of our team members.\nAgent: Hello.\nTransfer Target: Hello?\nAgent: Hello, I have a customer on the line who wants to book a room but prefers not to use Airbnb.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.869958251953125,
+            "end": 0.990791748046875
+          },
+          {
+            "word": "welcome ",
+            "start": 0.990791748046875,
+            "end": 1.281416748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.281416748046875,
+            "end": 1.40225
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.40225,
+            "end": 1.716833251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.716833251953125,
+            "end": 1.813708251953125
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.813708251953125,
+            "end": 2.079333251953125
+          },
+          {
+            "word": "My ",
+            "start": 2.962416748046875,
+            "end": 3.09575
+          },
+          {
+            "word": "name ",
+            "start": 3.09575,
+            "end": 3.313458251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.313458251953125,
+            "end": 3.434291748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.434291748046875,
+            "end": 3.869708251953125
+          },
+          {
+            "word": "- ",
+            "start": 3.869708251953125,
+            "end": 4.305125
+          },
+          {
+            "word": "how ",
+            "start": 4.305125,
+            "end": 4.449916748046875
+          },
+          {
+            "word": "can ",
+            "start": 4.449916748046875,
+            "end": 4.522833251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.522833251953125,
+            "end": 4.680125
+          },
+          {
+            "word": "help ",
+            "start": 4.680125,
+            "end": 4.813458251953125
+          },
+          {
+            "word": "you ",
+            "start": 4.813458251953125,
+            "end": 5.33325
+          },
+          {
+            "word": "today?",
+            "start": 5.321625,
+            "end": 5.321625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "I wanna book a room, but not through Airbnb. Can I speak to someone in reception, please?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 7.008,
+            "end": 7.3279997
+          },
+          {
+            "word": "wanna ",
+            "start": 7.3279997,
+            "end": 7.568
+          },
+          {
+            "word": "book ",
+            "start": 7.568,
+            "end": 7.808
+          },
+          {
+            "word": "a ",
+            "start": 7.808,
+            "end": 8.047999999999998
+          },
+          {
+            "word": "room, ",
+            "start": 8.047999999999998,
+            "end": 8.527999999999999
+          },
+          {
+            "word": "but ",
+            "start": 8.527999999999999,
+            "end": 8.687999999999999
+          },
+          {
+            "word": "not ",
+            "start": 8.687999999999999,
+            "end": 8.847999999999999
+          },
+          {
+            "word": "through ",
+            "start": 8.847999999999999,
+            "end": 9.088
+          },
+          {
+            "word": "Airbnb. ",
+            "start": 9.088,
+            "end": 9.727998999999999
+          },
+          {
+            "word": "Can ",
+            "start": 9.937999999999999,
+            "end": 10.177999999999999
+          },
+          {
+            "word": "I ",
+            "start": 10.177999999999999,
+            "end": 10.338
+          },
+          {
+            "word": "speak ",
+            "start": 10.338,
+            "end": 10.578000999999999
+          },
+          {
+            "word": "to ",
+            "start": 10.578000999999999,
+            "end": 10.658000999999999
+          },
+          {
+            "word": "someone ",
+            "start": 10.658000999999999,
+            "end": 10.978
+          },
+          {
+            "word": "in ",
+            "start": 10.978,
+            "end": 11.138
+          },
+          {
+            "word": "reception, ",
+            "start": 11.138,
+            "end": 11.618001
+          },
+          {
+            "word": "please?",
+            "start": 11.618001,
+            "end": 11.857999999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 14.298958251953126,
+            "end": 14.444791748046875
+          },
+          {
+            "word": "me ",
+            "start": 14.444791748046875,
+            "end": 14.540625
+          },
+          {
+            "word": "connect ",
+            "start": 14.540625,
+            "end": 14.83125
+          },
+          {
+            "word": "you ",
+            "start": 14.83125,
+            "end": 14.964583251953124
+          },
+          {
+            "word": "with ",
+            "start": 14.964583251953124,
+            "end": 15.048958251953126
+          },
+          {
+            "word": "one ",
+            "start": 15.048958251953126,
+            "end": 15.169791748046874
+          },
+          {
+            "word": "of ",
+            "start": 15.169791748046874,
+            "end": 15.303125
+          },
+          {
+            "word": "our ",
+            "start": 15.303125,
+            "end": 15.411458251953125
+          },
+          {
+            "word": "team ",
+            "start": 15.411458251953125,
+            "end": 15.557291748046875
+          },
+          {
+            "word": "members.",
+            "start": 15.557291748046875,
+            "end": 15.798958251953126
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 27.594958251953123,
+            "end": 28.297041748046876
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 28.913,
+            "end": 29.313000000000002
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a customer on the line who wants to book a room but prefers not to use Airbnb.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 30.788958251953126,
+            "end": 31.236875
+          },
+          {
+            "word": "I ",
+            "start": 31.236875,
+            "end": 31.345208251953125
+          },
+          {
+            "word": "have ",
+            "start": 31.345208251953125,
+            "end": 31.491041748046875
+          },
+          {
+            "word": "a ",
+            "start": 31.491041748046875,
+            "end": 31.562916748046874
+          },
+          {
+            "word": "customer ",
+            "start": 31.562916748046874,
+            "end": 31.829583251953125
+          },
+          {
+            "word": "on ",
+            "start": 31.829583251953125,
+            "end": 31.999375
+          },
+          {
+            "word": "the ",
+            "start": 31.999375,
+            "end": 32.10770825195313
+          },
+          {
+            "word": "line ",
+            "start": 32.10770825195313,
+            "end": 32.22854174804687
+          },
+          {
+            "word": "who ",
+            "start": 32.22854174804687,
+            "end": 32.470208251953125
+          },
+          {
+            "word": "wants ",
+            "start": 32.470208251953125,
+            "end": 32.6275
+          },
+          {
+            "word": "to ",
+            "start": 32.6275,
+            "end": 32.85770825195313
+          },
+          {
+            "word": "book ",
+            "start": 32.85770825195313,
+            "end": 32.97854174804687
+          },
+          {
+            "word": "a ",
+            "start": 32.97854174804687,
+            "end": 33.172291748046874
+          },
+          {
+            "word": "room ",
+            "start": 33.172291748046874,
+            "end": 33.24416674804687
+          },
+          {
+            "word": "but ",
+            "start": 33.24416674804687,
+            "end": 33.486875
+          },
+          {
+            "word": "prefers ",
+            "start": 33.486875,
+            "end": 33.631666748046875
+          },
+          {
+            "word": "not ",
+            "start": 33.631666748046875,
+            "end": 34.10354174804687
+          },
+          {
+            "word": "to ",
+            "start": 34.10354174804687,
+            "end": 34.28479174804688
+          },
+          {
+            "word": "use ",
+            "start": 34.28479174804688,
+            "end": 34.44208325195312
+          },
+          {
+            "word": "Airbnb.",
+            "start": 34.44208325195312,
+            "end": 34.73166674804688
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.869958251953125,
+            "end": 0.990791748046875
+          },
+          {
+            "word": "welcome ",
+            "start": 0.990791748046875,
+            "end": 1.281416748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.281416748046875,
+            "end": 1.40225
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.40225,
+            "end": 1.716833251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.716833251953125,
+            "end": 1.813708251953125
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.813708251953125,
+            "end": 2.079333251953125
+          },
+          {
+            "word": "My ",
+            "start": 2.962416748046875,
+            "end": 3.09575
+          },
+          {
+            "word": "name ",
+            "start": 3.09575,
+            "end": 3.313458251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.313458251953125,
+            "end": 3.434291748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.434291748046875,
+            "end": 3.869708251953125
+          },
+          {
+            "word": "- ",
+            "start": 3.869708251953125,
+            "end": 4.305125
+          },
+          {
+            "word": "how ",
+            "start": 4.305125,
+            "end": 4.449916748046875
+          },
+          {
+            "word": "can ",
+            "start": 4.449916748046875,
+            "end": 4.522833251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.522833251953125,
+            "end": 4.680125
+          },
+          {
+            "word": "help ",
+            "start": 4.680125,
+            "end": 4.813458251953125
+          },
+          {
+            "word": "you ",
+            "start": 4.813458251953125,
+            "end": 5.33325
+          },
+          {
+            "word": "today?",
+            "start": 5.321625,
+            "end": 5.321625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "I wanna book a room, but not through Airbnb. Can I speak to someone in reception, please?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 7.008,
+            "end": 7.3279997
+          },
+          {
+            "word": "wanna ",
+            "start": 7.3279997,
+            "end": 7.568
+          },
+          {
+            "word": "book ",
+            "start": 7.568,
+            "end": 7.808
+          },
+          {
+            "word": "a ",
+            "start": 7.808,
+            "end": 8.047999999999998
+          },
+          {
+            "word": "room, ",
+            "start": 8.047999999999998,
+            "end": 8.527999999999999
+          },
+          {
+            "word": "but ",
+            "start": 8.527999999999999,
+            "end": 8.687999999999999
+          },
+          {
+            "word": "not ",
+            "start": 8.687999999999999,
+            "end": 8.847999999999999
+          },
+          {
+            "word": "through ",
+            "start": 8.847999999999999,
+            "end": 9.088
+          },
+          {
+            "word": "Airbnb. ",
+            "start": 9.088,
+            "end": 9.727998999999999
+          },
+          {
+            "word": "Can ",
+            "start": 9.937999999999999,
+            "end": 10.177999999999999
+          },
+          {
+            "word": "I ",
+            "start": 10.177999999999999,
+            "end": 10.338
+          },
+          {
+            "word": "speak ",
+            "start": 10.338,
+            "end": 10.578000999999999
+          },
+          {
+            "word": "to ",
+            "start": 10.578000999999999,
+            "end": 10.658000999999999
+          },
+          {
+            "word": "someone ",
+            "start": 10.658000999999999,
+            "end": 10.978
+          },
+          {
+            "word": "in ",
+            "start": 10.978,
+            "end": 11.138
+          },
+          {
+            "word": "reception, ",
+            "start": 11.138,
+            "end": 11.618001
+          },
+          {
+            "word": "please?",
+            "start": 11.618001,
+            "end": 11.857999999999999
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "d50eb4dd9a4d9115",
+        "name": "transition_to_call_transfers",
+        "arguments": "{}",
+        "time_sec": 12.851
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 14.298958251953126,
+            "end": 14.444791748046875
+          },
+          {
+            "word": "me ",
+            "start": 14.444791748046875,
+            "end": 14.540625
+          },
+          {
+            "word": "connect ",
+            "start": 14.540625,
+            "end": 14.83125
+          },
+          {
+            "word": "you ",
+            "start": 14.83125,
+            "end": 14.964583251953124
+          },
+          {
+            "word": "with ",
+            "start": 14.964583251953124,
+            "end": 15.048958251953126
+          },
+          {
+            "word": "one ",
+            "start": 15.048958251953126,
+            "end": 15.169791748046874
+          },
+          {
+            "word": "of ",
+            "start": 15.169791748046874,
+            "end": 15.303125
+          },
+          {
+            "word": "our ",
+            "start": 15.303125,
+            "end": 15.411458251953125
+          },
+          {
+            "word": "team ",
+            "start": 15.411458251953125,
+            "end": 15.557291748046875
+          },
+          {
+            "word": "members.",
+            "start": 15.557291748046875,
+            "end": 15.798958251953126
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "347f67d452938c01",
+        "name": "escalate_to_human",
+        "arguments": "{\"execution_message\": \"Let me connect you with one of our team members.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\", \"transfer_number_extension\": null}",
+        "time_sec": 16.534,
+        "type": "transfer_call"
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 27.594958251953123,
+            "end": 28.297041748046876
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 28.913,
+            "end": 29.313000000000002
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a customer on the line who wants to book a room but prefers not to use Airbnb.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 30.788958251953126,
+            "end": 31.236875
+          },
+          {
+            "word": "I ",
+            "start": 31.236875,
+            "end": 31.345208251953125
+          },
+          {
+            "word": "have ",
+            "start": 31.345208251953125,
+            "end": 31.491041748046875
+          },
+          {
+            "word": "a ",
+            "start": 31.491041748046875,
+            "end": 31.562916748046874
+          },
+          {
+            "word": "customer ",
+            "start": 31.562916748046874,
+            "end": 31.829583251953125
+          },
+          {
+            "word": "on ",
+            "start": 31.829583251953125,
+            "end": 31.999375
+          },
+          {
+            "word": "the ",
+            "start": 31.999375,
+            "end": 32.10770825195313
+          },
+          {
+            "word": "line ",
+            "start": 32.10770825195313,
+            "end": 32.22854174804687
+          },
+          {
+            "word": "who ",
+            "start": 32.22854174804687,
+            "end": 32.470208251953125
+          },
+          {
+            "word": "wants ",
+            "start": 32.470208251953125,
+            "end": 32.6275
+          },
+          {
+            "word": "to ",
+            "start": 32.6275,
+            "end": 32.85770825195313
+          },
+          {
+            "word": "book ",
+            "start": 32.85770825195313,
+            "end": 32.97854174804687
+          },
+          {
+            "word": "a ",
+            "start": 32.97854174804687,
+            "end": 33.172291748046874
+          },
+          {
+            "word": "room ",
+            "start": 33.172291748046874,
+            "end": 33.24416674804687
+          },
+          {
+            "word": "but ",
+            "start": 33.24416674804687,
+            "end": 33.486875
+          },
+          {
+            "word": "prefers ",
+            "start": 33.486875,
+            "end": 33.631666748046875
+          },
+          {
+            "word": "not ",
+            "start": 33.631666748046875,
+            "end": 34.10354174804687
+          },
+          {
+            "word": "to ",
+            "start": 34.10354174804687,
+            "end": 34.28479174804688
+          },
+          {
+            "word": "use ",
+            "start": 34.28479174804688,
+            "end": 34.44208325195312
+          },
+          {
+            "word": "Airbnb.",
+            "start": 34.44208325195312,
+            "end": 34.73166674804688
+          }
+        ]
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "347f67d452938c01",
+        "successful": true,
+        "content": "{\"status\": \"transferred successfully\"}",
+        "time_sec": 35.831
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[OTHER_ID_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "call_transfer",
+    "transfer_destination": "[PHONE_NUMBER_REDACTED]",
+    "latency": {
+      "llm": {
+        "p99": 1912.37,
+        "min": 1,
+        "max": 1937,
+        "p90": 1690.7000000000003,
+        "num": 4,
+        "values": [
+          1,
+          1116,
+          911,
+          1937
+        ],
+        "p50": 1013.5,
+        "p95": 1813.8499999999997
+      },
+      "e2e": {
+        "p99": 2417,
+        "min": 2417,
+        "max": 2417,
+        "p90": 2417,
+        "num": 1,
+        "values": [
+          2417
+        ],
+        "p50": 2417,
+        "p95": 2417
+      },
+      "tts": {
+        "p99": 269.7,
+        "min": 164,
+        "max": 270,
+        "p90": 267,
+        "num": 6,
+        "values": [
+          225,
+          270,
+          264,
+          253,
+          164,
+          256
+        ],
+        "p50": 254.5,
+        "p95": 268.5
+      },
+      "knowledge_base": {
+        "p99": 124.84,
+        "min": 53,
+        "max": 126,
+        "p90": 114.39999999999999,
+        "num": 3,
+        "values": [
+          53,
+          126,
+          68
+        ],
+        "p50": 68,
+        "p95": 120.19999999999999
+      },
+      "asr": {
+        "p99": 48.60035600000137,
+        "min": 9.999599999999191,
+        "max": 50.000300000001516,
+        "p90": 40.00054000000091,
+        "num": 15,
+        "values": [
+          19.99999999999909,
+          30,
+          29.999499999999898,
+          10,
+          9.999599999999191,
+          20.00039999999899,
+          30,
+          29.99949999999808,
+          20,
+          30.00040000000081,
+          20,
+          50.000300000001516,
+          29.999900000000707,
+          40.000700000000506,
+          40.000300000001516
+        ],
+        "p50": 29.999499999999898,
+        "p95": 43.000580000000795
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2488889,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 4.2
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 3.36
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 0.8
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.3
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.3
+        }
+      ],
+      "combined_cost": 8.96,
+      "total_duration_seconds": 36
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Caller requested to book a room outside Airbnb and asked to speak with reception; the agent escalated and transferred the call to a human team member for reception assistance.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": true,
+        "action_details": "Book room outside Airbnb",
+        "action_required": true,
+        "subject": "Book room outside Airbnb"
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        3544,
+        4728,
+        4766,
+        4440
+      ],
+      "average": 4369.5,
+      "num_requests": 4
+    },
+    "tool_calls": [
+      {
+        "tool_call_id": "d50eb4dd9a4d9115",
+        "name": "transition_to_call_transfers",
+        "start_time_sec": 12.851
+      },
+      {
+        "name": "escalate_to_human",
+        "start_time_sec": 16.534,
+        "tool_call_id": "347f67d452938c01",
+        "type": "transfer_call",
+        "latency_ms": 19297.000000000004,
+        "success": true
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAe4c1052a004092e3795555707361b35a"
+    }
+  }
+}

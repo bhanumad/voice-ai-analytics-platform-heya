@@ -1,0 +1,471 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_7e3dd022e476b0d1c162d61978b",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 23,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "[PERSON_REDACTED]",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CAbe969098ceb625d742291e2f2230ba6e"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "[PERSON_REDACTED]",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CAbe969098ceb625d742291e2f2230ba6e"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1766548932622,
+    "end_timestamp": 1766548944064,
+    "duration_ms": 11442,
+    "transcript": "Agent: Hello, this is [PERSON_REDACTED] the A \nUser: Hi. This is\nAgent: Good afternoon, thank you for calling [OTHER_ID_REDACTED]. May I have your name please?\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.372115478515625,
+            "end": 0.67403857421875
+          },
+          {
+            "word": "this ",
+            "start": 0.67403857421875,
+            "end": 0.84134619140625
+          },
+          {
+            "word": "is ",
+            "start": 0.84134619140625,
+            "end": 0.975
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.975,
+            "end": 1.309615478515625
+          },
+          {
+            "word": "the ",
+            "start": 1.309615478515625,
+            "end": 1.443269287109375
+          },
+          {
+            "word": "A ",
+            "start": 1.443269287109375,
+            "end": 1.6
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. This is",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 1.286,
+            "end": 1.6059999
+          },
+          {
+            "word": "This ",
+            "start": 1.6059999,
+            "end": 1.8459999
+          },
+          {
+            "word": "is",
+            "start": 1.8459999,
+            "end": 1.926
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Good afternoon, thank you for calling M V A A Legal. May I have your name please?",
+        "words": [
+          {
+            "word": "Good ",
+            "start": 5.245115478515625,
+            "end": 5.4355
+          },
+          {
+            "word": "afternoon, ",
+            "start": 5.4355,
+            "end": 5.848
+          },
+          {
+            "word": "thank ",
+            "start": 5.848,
+            "end": 6.02684619140625
+          },
+          {
+            "word": "you ",
+            "start": 6.02684619140625,
+            "end": 6.0605
+          },
+          {
+            "word": "for ",
+            "start": 6.0605,
+            "end": 6.17203857421875
+          },
+          {
+            "word": "calling ",
+            "start": 6.17203857421875,
+            "end": 6.295115478515625
+          },
+          {
+            "word": "M ",
+            "start": 6.295115478515625,
+            "end": 6.729730712890625
+          },
+          {
+            "word": "V ",
+            "start": 6.729730712890625,
+            "end": 6.874923095703125
+          },
+          {
+            "word": "A ",
+            "start": 6.874923095703125,
+            "end": 7.075884521484375
+          },
+          {
+            "word": "A ",
+            "start": 7.075884521484375,
+            "end": 7.19896142578125
+          },
+          {
+            "word": "Legal.",
+            "start": 7.19896142578125,
+            "end": 7.332615478515625
+          },
+          {
+            "word": " May ",
+            "start": 7.93890380859375,
+            "end": 8.139865478515626
+          },
+          {
+            "word": "I ",
+            "start": 8.139865478515626,
+            "end": 8.22928857421875
+          },
+          {
+            "word": "have ",
+            "start": 8.22928857421875,
+            "end": 8.3629423828125
+          },
+          {
+            "word": "your ",
+            "start": 8.3629423828125,
+            "end": 8.49659619140625
+          },
+          {
+            "word": "name ",
+            "start": 8.49659619140625,
+            "end": 8.686980712890625
+          },
+          {
+            "word": "please?",
+            "start": 8.686980712890625,
+            "end": 9.2004423828125
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.372115478515625,
+            "end": 0.67403857421875
+          },
+          {
+            "word": "this ",
+            "start": 0.67403857421875,
+            "end": 0.84134619140625
+          },
+          {
+            "word": "is ",
+            "start": 0.84134619140625,
+            "end": 0.975
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.975,
+            "end": 1.309615478515625
+          },
+          {
+            "word": "the ",
+            "start": 1.309615478515625,
+            "end": 1.443269287109375
+          },
+          {
+            "word": "A ",
+            "start": 1.443269287109375,
+            "end": 1.6
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. This is",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 1.286,
+            "end": 1.6059999
+          },
+          {
+            "word": "This ",
+            "start": 1.6059999,
+            "end": 1.8459999
+          },
+          {
+            "word": "is",
+            "start": 1.8459999,
+            "end": 1.926
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Good afternoon, thank you for calling M V A A Legal. May I have your name please?",
+        "words": [
+          {
+            "word": "Good ",
+            "start": 5.245115478515625,
+            "end": 5.4355
+          },
+          {
+            "word": "afternoon, ",
+            "start": 5.4355,
+            "end": 5.848
+          },
+          {
+            "word": "thank ",
+            "start": 5.848,
+            "end": 6.02684619140625
+          },
+          {
+            "word": "you ",
+            "start": 6.02684619140625,
+            "end": 6.0605
+          },
+          {
+            "word": "for ",
+            "start": 6.0605,
+            "end": 6.17203857421875
+          },
+          {
+            "word": "calling ",
+            "start": 6.17203857421875,
+            "end": 6.295115478515625
+          },
+          {
+            "word": "M ",
+            "start": 6.295115478515625,
+            "end": 6.729730712890625
+          },
+          {
+            "word": "V ",
+            "start": 6.729730712890625,
+            "end": 6.874923095703125
+          },
+          {
+            "word": "A ",
+            "start": 6.874923095703125,
+            "end": 7.075884521484375
+          },
+          {
+            "word": "A ",
+            "start": 7.075884521484375,
+            "end": 7.19896142578125
+          },
+          {
+            "word": "Legal.",
+            "start": 7.19896142578125,
+            "end": 7.332615478515625
+          },
+          {
+            "word": " May ",
+            "start": 7.93890380859375,
+            "end": 8.139865478515626
+          },
+          {
+            "word": "I ",
+            "start": 8.139865478515626,
+            "end": 8.22928857421875
+          },
+          {
+            "word": "have ",
+            "start": 8.22928857421875,
+            "end": 8.3629423828125
+          },
+          {
+            "word": "your ",
+            "start": 8.3629423828125,
+            "end": 8.49659619140625
+          },
+          {
+            "word": "name ",
+            "start": 8.49659619140625,
+            "end": 8.686980712890625
+          },
+          {
+            "word": "please?",
+            "start": 8.686980712890625,
+            "end": 9.2004423828125
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 398,
+        "p90": 713.9999999999999,
+        "p95": 753.5,
+        "p99": 785.1,
+        "min": 3,
+        "max": 793,
+        "num": 2,
+        "values": [
+          3,
+          793
+        ]
+      },
+      "e2e": {
+        "p50": 3297,
+        "p90": 3297,
+        "p95": 3297,
+        "p99": 3297,
+        "min": 3297,
+        "max": 3297,
+        "num": 1,
+        "values": [
+          3297
+        ]
+      },
+      "tts": {
+        "p50": 327.5,
+        "p90": 335.1,
+        "p95": 336.05,
+        "p99": 336.81,
+        "min": 318,
+        "max": 337,
+        "num": 2,
+        "values": [
+          318,
+          337
+        ]
+      },
+      "knowledge_base": {
+        "p50": 132,
+        "p90": 132,
+        "p95": 132,
+        "p99": 132,
+        "min": 132,
+        "max": 132,
+        "num": 1,
+        "values": [
+          132
+        ]
+      },
+      "asr": {
+        "p50": 25,
+        "p90": 29,
+        "p95": 29.5,
+        "p99": 29.9,
+        "min": 20,
+        "max": 30,
+        "num": 2,
+        "values": [
+          30,
+          20
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 1.4
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 0.8
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.1
+        }
+      ],
+      "total_duration_seconds": 12,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 2.3
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated with the agent greeting the user and requesting the user's name, but the user did not provide any information before the transcript ended.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        2821
+      ],
+      "average": 2821,
+      "num_requests": 1
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAbe969098ceb625d742291e2f2230ba6e"
+    }
+  }
+}

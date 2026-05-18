@@ -1,0 +1,648 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_83db332832ee5d24e6c1c18e6b3",
+    "call_type": "phone_call",
+    "agent_id": "agent_da956ae9f9a5e5b1ffd122f44d",
+    "agent_version": 10,
+    "agent_name": "(Inbound) At Fault Driver Caller - MVAA app",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "CgwxOC45OC4xNi4xMjEQxCcYAQ==",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA232692abfa424d8dab932bc95bbe4f97",
+      "caseNumber": "123",
+      "accidentDate": "18th November",
+      "clientDriverName": "Example1",
+      "atFaultDriverName": "Example2",
+      "summary": "The agent [PERSON_REDACTED] from MVAA Legal attempted to reach a user named [PERSON_REDACTED] to collect insurance details related to a car accident on November 18th. The call went to voicemail, and the agent left a detailed message requesting a callback at the provided phone number."
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjEQxCcYAQ==",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA232692abfa424d8dab932bc95bbe4f97"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1768794887055,
+    "end_timestamp": 1768794903053,
+    "duration_ms": 15998,
+    "transcript": "Agent: Hey, this is [PERSON_REDACTED] from M V A A legal. How are you doing today ?\nUser: Had a missed call from you.\nAgent: Hi, thanks for calling back\u2014am I speaking with [PERSON_REDACTED]?\nUser: Yes. You are.\nAgent: I understand you were involved in a car \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. How are you doing today ?",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.287697998046875,
+            "end": 0.496188720703125
+          },
+          {
+            "word": "this ",
+            "start": 0.496188720703125,
+            "end": 0.6933583984375
+          },
+          {
+            "word": "is ",
+            "start": 0.6933583984375,
+            "end": 0.7914716796875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.7914716796875,
+            "end": 1.07637744140625
+          },
+          {
+            "word": "from ",
+            "start": 1.07637744140625,
+            "end": 1.1424150390625
+          },
+          {
+            "word": "M ",
+            "start": 1.1424150390625,
+            "end": 1.273547119140625
+          },
+          {
+            "word": "V ",
+            "start": 1.273547119140625,
+            "end": 1.382981201171875
+          },
+          {
+            "word": "A ",
+            "start": 1.382981201171875,
+            "end": 1.52543408203125
+          },
+          {
+            "word": "A ",
+            "start": 1.52543408203125,
+            "end": 1.646188720703125
+          },
+          {
+            "word": "legal. ",
+            "start": 1.646188720703125,
+            "end": 1.75562255859375
+          },
+          {
+            "word": "How ",
+            "start": 2.337646240234375,
+            "end": 2.4697216796875
+          },
+          {
+            "word": "are ",
+            "start": 2.4697216796875,
+            "end": 2.55745751953125
+          },
+          {
+            "word": "you ",
+            "start": 2.55745751953125,
+            "end": 2.65557080078125
+          },
+          {
+            "word": "doing ",
+            "start": 2.65557080078125,
+            "end": 2.852740478515625
+          },
+          {
+            "word": "today ",
+            "start": 2.852740478515625,
+            "end": 3.148967041015625
+          },
+          {
+            "word": "?",
+            "start": 3.148967041015625,
+            "end": 3.34613671875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Had a missed call from you.",
+        "words": [
+          {
+            "word": "Had ",
+            "start": 6.456,
+            "end": 6.776
+          },
+          {
+            "word": "a ",
+            "start": 6.776,
+            "end": 6.856
+          },
+          {
+            "word": "missed ",
+            "start": 6.856,
+            "end": 7.0959997
+          },
+          {
+            "word": "call ",
+            "start": 7.0959997,
+            "end": 7.256
+          },
+          {
+            "word": "from ",
+            "start": 7.256,
+            "end": 7.416
+          },
+          {
+            "word": "you.",
+            "start": 7.416,
+            "end": 7.496
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hi, thanks for calling back\u2014am I speaking with [PERSON_REDACTED]?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 8.767697998046875,
+            "end": 9.041282958984375
+          },
+          {
+            "word": "thanks ",
+            "start": 9.041282958984375,
+            "end": 9.26109423828125
+          },
+          {
+            "word": "for ",
+            "start": 9.26109423828125,
+            "end": 9.3705283203125
+          },
+          {
+            "word": "calling ",
+            "start": 9.3705283203125,
+            "end": 9.578075439453125
+          },
+          {
+            "word": "back\u2014am ",
+            "start": 9.578075439453125,
+            "end": 9.64411328125
+          },
+          {
+            "word": "I ",
+            "start": 9.64411328125,
+            "end": 10.027132080078125
+          },
+          {
+            "word": "speaking ",
+            "start": 10.027132080078125,
+            "end": 10.093169921875
+          },
+          {
+            "word": "with ",
+            "start": 10.093169921875,
+            "end": 10.41015087890625
+          },
+          {
+            "word": "Example2?",
+            "start": 10.41015087890625,
+            "end": 10.575245361328125
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Yes. You are.",
+        "words": [
+          {
+            "word": "Yes. ",
+            "start": 12.336,
+            "end": 12.656
+          },
+          {
+            "word": "You ",
+            "start": 12.656,
+            "end": 12.815999
+          },
+          {
+            "word": "are.",
+            "start": 12.815999,
+            "end": 12.895999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "I understand you were involved in a car ",
+        "words": [
+          {
+            "word": "I ",
+            "start": 14.677697998046876,
+            "end": 14.787132080078125
+          },
+          {
+            "word": "understand ",
+            "start": 14.787132080078125,
+            "end": 15.1814716796875
+          },
+          {
+            "word": "you ",
+            "start": 15.1814716796875,
+            "end": 15.29090576171875
+          },
+          {
+            "word": "were ",
+            "start": 15.29090576171875,
+            "end": 15.400339599609374
+          },
+          {
+            "word": "involved ",
+            "start": 15.400339599609374,
+            "end": 15.4333583984375
+          },
+          {
+            "word": "in ",
+            "start": 15.4333583984375,
+            "end": 15.7833583984375
+          },
+          {
+            "word": "a ",
+            "start": 15.7833583984375,
+            "end": 15.8824150390625
+          },
+          {
+            "word": "car ",
+            "start": 15.8824150390625,
+            "end": 15.947509521484376
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. How are you doing today ?",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.287697998046875,
+            "end": 0.496188720703125
+          },
+          {
+            "word": "this ",
+            "start": 0.496188720703125,
+            "end": 0.6933583984375
+          },
+          {
+            "word": "is ",
+            "start": 0.6933583984375,
+            "end": 0.7914716796875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.7914716796875,
+            "end": 1.07637744140625
+          },
+          {
+            "word": "from ",
+            "start": 1.07637744140625,
+            "end": 1.1424150390625
+          },
+          {
+            "word": "M ",
+            "start": 1.1424150390625,
+            "end": 1.273547119140625
+          },
+          {
+            "word": "V ",
+            "start": 1.273547119140625,
+            "end": 1.382981201171875
+          },
+          {
+            "word": "A ",
+            "start": 1.382981201171875,
+            "end": 1.52543408203125
+          },
+          {
+            "word": "A ",
+            "start": 1.52543408203125,
+            "end": 1.646188720703125
+          },
+          {
+            "word": "legal. ",
+            "start": 1.646188720703125,
+            "end": 1.75562255859375
+          },
+          {
+            "word": "How ",
+            "start": 2.337646240234375,
+            "end": 2.4697216796875
+          },
+          {
+            "word": "are ",
+            "start": 2.4697216796875,
+            "end": 2.55745751953125
+          },
+          {
+            "word": "you ",
+            "start": 2.55745751953125,
+            "end": 2.65557080078125
+          },
+          {
+            "word": "doing ",
+            "start": 2.65557080078125,
+            "end": 2.852740478515625
+          },
+          {
+            "word": "today ",
+            "start": 2.852740478515625,
+            "end": 3.148967041015625
+          },
+          {
+            "word": "?",
+            "start": 3.148967041015625,
+            "end": 3.34613671875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Had a missed call from you.",
+        "words": [
+          {
+            "word": "Had ",
+            "start": 6.456,
+            "end": 6.776
+          },
+          {
+            "word": "a ",
+            "start": 6.776,
+            "end": 6.856
+          },
+          {
+            "word": "missed ",
+            "start": 6.856,
+            "end": 7.0959997
+          },
+          {
+            "word": "call ",
+            "start": 7.0959997,
+            "end": 7.256
+          },
+          {
+            "word": "from ",
+            "start": 7.256,
+            "end": 7.416
+          },
+          {
+            "word": "you.",
+            "start": 7.416,
+            "end": 7.496
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hi, thanks for calling back\u2014am I speaking with [PERSON_REDACTED]?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 8.767697998046875,
+            "end": 9.041282958984375
+          },
+          {
+            "word": "thanks ",
+            "start": 9.041282958984375,
+            "end": 9.26109423828125
+          },
+          {
+            "word": "for ",
+            "start": 9.26109423828125,
+            "end": 9.3705283203125
+          },
+          {
+            "word": "calling ",
+            "start": 9.3705283203125,
+            "end": 9.578075439453125
+          },
+          {
+            "word": "back\u2014am ",
+            "start": 9.578075439453125,
+            "end": 9.64411328125
+          },
+          {
+            "word": "I ",
+            "start": 9.64411328125,
+            "end": 10.027132080078125
+          },
+          {
+            "word": "speaking ",
+            "start": 10.027132080078125,
+            "end": 10.093169921875
+          },
+          {
+            "word": "with ",
+            "start": 10.093169921875,
+            "end": 10.41015087890625
+          },
+          {
+            "word": "Example2?",
+            "start": 10.41015087890625,
+            "end": 10.575245361328125
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Yes. You are.",
+        "words": [
+          {
+            "word": "Yes. ",
+            "start": 12.336,
+            "end": 12.656
+          },
+          {
+            "word": "You ",
+            "start": 12.656,
+            "end": 12.815999
+          },
+          {
+            "word": "are.",
+            "start": 12.815999,
+            "end": 12.895999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "I understand you were involved in a car ",
+        "words": [
+          {
+            "word": "I ",
+            "start": 14.677697998046876,
+            "end": 14.787132080078125
+          },
+          {
+            "word": "understand ",
+            "start": 14.787132080078125,
+            "end": 15.1814716796875
+          },
+          {
+            "word": "you ",
+            "start": 15.1814716796875,
+            "end": 15.29090576171875
+          },
+          {
+            "word": "were ",
+            "start": 15.29090576171875,
+            "end": 15.400339599609374
+          },
+          {
+            "word": "involved ",
+            "start": 15.400339599609374,
+            "end": 15.4333583984375
+          },
+          {
+            "word": "in ",
+            "start": 15.4333583984375,
+            "end": 15.7833583984375
+          },
+          {
+            "word": "a ",
+            "start": 15.7833583984375,
+            "end": 15.8824150390625
+          },
+          {
+            "word": "car ",
+            "start": 15.8824150390625,
+            "end": 15.947509521484376
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 830,
+        "p90": 1161.1999999999998,
+        "p95": 1202.6,
+        "p99": 1235.72,
+        "min": 2,
+        "max": 1244,
+        "num": 3,
+        "values": [
+          2,
+          830,
+          1244
+        ]
+      },
+      "e2e": {
+        "p50": 1505.00048828125,
+        "p90": 1709.00087890625,
+        "p95": 1734.500927734375,
+        "p99": 1754.9009667968749,
+        "min": 1250,
+        "max": 1760.0009765625,
+        "num": 2,
+        "values": [
+          1250,
+          1760.0009765625
+        ]
+      },
+      "tts": {
+        "p50": 276,
+        "p90": 285.6,
+        "p95": 286.8,
+        "p99": 287.76,
+        "min": 242,
+        "max": 288,
+        "num": 3,
+        "values": [
+          242,
+          276,
+          288
+        ]
+      },
+      "asr": {
+        "p50": 15,
+        "p90": 34.00020999999979,
+        "p95": 37.00025499999974,
+        "p99": 39.4002909999997,
+        "min": 9.999699999999393,
+        "max": 40.0002999999997,
+        "num": 4,
+        "values": [
+          9.999699999999393,
+          10,
+          20,
+          40.0002999999997
+        ]
+      }
+    },
+    "metadata": {
+      "source": "heya_inbound",
+      "type": "[PERSON_REDACTED]",
+      "contactId": "44015a34-58a0-47b0-9520-2661eb5324fa",
+      "campaignName": "Testing - At Fault Driver",
+      "phoneNumberId": "50e6cca9-706e-4c40-aba8-c9938c2d03f6",
+      "campaignId": "a3e14c04-6ea2-4408-856d-7bd66c60d4f8"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 1.8666667
+        },
+        {
+          "product": "gpt_5",
+          "unit_price": 0.0666667,
+          "cost": 1.0666667
+        }
+      ],
+      "total_duration_seconds": 16,
+      "total_duration_unit_price": 0.1833333,
+      "combined_cost": 2.9333334
+    },
+    "call_analysis": {
+      "call_summary": "The agent [PERSON_REDACTED] from [OTHER_ID_REDACTED] contacted the user regarding a missed call and confirmed the user's identity to discuss a car-related matter. The call was in progress with the agent gathering information.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {}
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        3042,
+        3044,
+        3069
+      ],
+      "average": 3051.6666666666665,
+      "num_requests": 3
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA232692abfa424d8dab932bc95bbe4f97"
+    }
+  }
+}

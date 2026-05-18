@@ -1,0 +1,839 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_e9607ee4ec2d01ce35e50ca0dc3",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 22,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "[PERSON_REDACTED]",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CAfcddda632fae312249bbd73eb8ce8637"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "[PERSON_REDACTED]",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CAfcddda632fae312249bbd73eb8ce8637"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1765339371833,
+    "end_timestamp": 1765339401829,
+    "duration_ms": 29996,
+    "transcript": "Agent: Hello, this is [PERSON_REDACTED] the A I assistant for M V A A Legal, how can I help you today?\nAgent: {\"execution_message\":\"I have not heard anything for a little while, so I will end this call now. If you still need assistance, please call M V A A Legal back, Monday to Friday, between nine AM and five PM. Thank you, and have a great day.\"}\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant for M V A A Legal, how can I help you today?",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.421115478515625,
+            "end": 0.733615478515625
+          },
+          {
+            "word": "this ",
+            "start": 0.733615478515625,
+            "end": 0.900923095703125
+          },
+          {
+            "word": "is ",
+            "start": 0.900923095703125,
+            "end": 1.046115478515625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.046115478515625,
+            "end": 1.3816923828125
+          },
+          {
+            "word": "the ",
+            "start": 1.3816923828125,
+            "end": 1.4816923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.4816923828125,
+            "end": 1.6163076171875
+          },
+          {
+            "word": "I ",
+            "start": 1.6163076171875,
+            "end": 1.805730712890625
+          },
+          {
+            "word": "assistant ",
+            "start": 1.805730712890625,
+            "end": 1.89515380859375
+          },
+          {
+            "word": "for ",
+            "start": 1.89515380859375,
+            "end": 2.330730712890625
+          },
+          {
+            "word": "M ",
+            "start": 2.330730712890625,
+            "end": 2.4865
+          },
+          {
+            "word": "V ",
+            "start": 2.4865,
+            "end": 2.621115478515625
+          },
+          {
+            "word": "A ",
+            "start": 2.621115478515625,
+            "end": 2.721115478515625
+          },
+          {
+            "word": "A ",
+            "start": 2.721115478515625,
+            "end": 2.9115
+          },
+          {
+            "word": "Legal, ",
+            "start": 2.9115,
+            "end": 3.11246142578125
+          },
+          {
+            "word": "how ",
+            "start": 3.11246142578125,
+            "end": 3.625923095703125
+          },
+          {
+            "word": "can ",
+            "start": 3.625923095703125,
+            "end": 3.7816923828125
+          },
+          {
+            "word": "I ",
+            "start": 3.7816923828125,
+            "end": 3.938423095703125
+          },
+          {
+            "word": "help ",
+            "start": 3.938423095703125,
+            "end": 4.0163076171875
+          },
+          {
+            "word": "you ",
+            "start": 4.0163076171875,
+            "end": 4.183615478515625
+          },
+          {
+            "word": "today?",
+            "start": 4.183615478515625,
+            "end": 4.29515380859375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "agent",
+        "content": "{\"execution_message\": \"I have not heard anything for a little while, so I will end this call now. If you still need assistance, please call M V A A Legal back, Monday to Friday, between nine AM and five PM. Thank you, and have a great day.\"}",
+        "words": [
+          {
+            "word": "{\"execution_message\":\"I ",
+            "start": 16.666115478515625,
+            "end": 17.559384521484375
+          },
+          {
+            "word": "have ",
+            "start": 17.559384521484375,
+            "end": 18.809384521484375
+          },
+          {
+            "word": "not ",
+            "start": 18.809384521484375,
+            "end": 18.944
+          },
+          {
+            "word": "heard ",
+            "start": 18.944,
+            "end": 19.07765380859375
+          },
+          {
+            "word": "anything ",
+            "start": 19.07765380859375,
+            "end": 19.24496142578125
+          },
+          {
+            "word": "for ",
+            "start": 19.24496142578125,
+            "end": 19.53534619140625
+          },
+          {
+            "word": "a ",
+            "start": 19.53534619140625,
+            "end": 19.658423095703125
+          },
+          {
+            "word": "little ",
+            "start": 19.658423095703125,
+            "end": 19.70265380859375
+          },
+          {
+            "word": "while, ",
+            "start": 19.70265380859375,
+            "end": 19.903615478515626
+          },
+          {
+            "word": "so ",
+            "start": 19.903615478515626,
+            "end": 20.238230712890626
+          },
+          {
+            "word": "I ",
+            "start": 20.238230712890626,
+            "end": 20.417076904296874
+          },
+          {
+            "word": "will ",
+            "start": 20.417076904296874,
+            "end": 20.484384521484376
+          },
+          {
+            "word": "end ",
+            "start": 20.484384521484376,
+            "end": 20.6516923828125
+          },
+          {
+            "word": "this ",
+            "start": 20.6516923828125,
+            "end": 20.85265380859375
+          },
+          {
+            "word": "call ",
+            "start": 20.85265380859375,
+            "end": 21.042076904296874
+          },
+          {
+            "word": "now.",
+            "start": 21.042076904296874,
+            "end": 21.2766923828125
+          },
+          {
+            "word": " If ",
+            "start": 21.816490478515625,
+            "end": 21.951105712890627
+          },
+          {
+            "word": "you ",
+            "start": 21.951105712890627,
+            "end": 22.051105712890624
+          },
+          {
+            "word": "still ",
+            "start": 22.051105712890624,
+            "end": 22.263605712890627
+          },
+          {
+            "word": "need ",
+            "start": 22.263605712890627,
+            "end": 22.419375
+          },
+          {
+            "word": "assistance, ",
+            "start": 22.419375,
+            "end": 22.966490478515624
+          },
+          {
+            "word": "please ",
+            "start": 22.966490478515624,
+            "end": 23.26841357421875
+          },
+          {
+            "word": "call ",
+            "start": 23.26841357421875,
+            "end": 23.58091357421875
+          },
+          {
+            "word": "M ",
+            "start": 23.58091357421875,
+            "end": 23.758798095703124
+          },
+          {
+            "word": "V ",
+            "start": 23.758798095703124,
+            "end": 23.937644287109375
+          },
+          {
+            "word": "A ",
+            "start": 23.937644287109375,
+            "end": 24.216490478515624
+          },
+          {
+            "word": "A ",
+            "start": 24.216490478515624,
+            "end": 24.428990478515626
+          },
+          {
+            "word": "Legal ",
+            "start": 24.428990478515626,
+            "end": 24.697259521484376
+          },
+          {
+            "word": "back, ",
+            "start": 24.697259521484376,
+            "end": 25.254951904296874
+          },
+          {
+            "word": "Monday ",
+            "start": 25.254951904296874,
+            "end": 25.601105712890625
+          },
+          {
+            "word": "to ",
+            "start": 25.601105712890625,
+            "end": 25.7241826171875
+          },
+          {
+            "word": "Friday, ",
+            "start": 25.7241826171875,
+            "end": 26.48283642578125
+          },
+          {
+            "word": "between ",
+            "start": 26.48283642578125,
+            "end": 26.828990478515625
+          },
+          {
+            "word": "nine ",
+            "start": 26.828990478515625,
+            "end": 27.097259521484375
+          },
+          {
+            "word": "AM ",
+            "start": 27.097259521484375,
+            "end": 27.487644287109376
+          },
+          {
+            "word": "and ",
+            "start": 27.487644287109376,
+            "end": 27.700144287109374
+          },
+          {
+            "word": "five ",
+            "start": 27.700144287109374,
+            "end": 28.001105712890624
+          },
+          {
+            "word": "PM.",
+            "start": 28.001105712890624,
+            "end": 28.581875
+          },
+          {
+            "word": " Thank ",
+            "start": 28.60041357421875,
+            "end": 28.845605712890624
+          },
+          {
+            "word": "you, ",
+            "start": 28.845605712890624,
+            "end": 28.9686826171875
+          },
+          {
+            "word": "and ",
+            "start": 28.9686826171875,
+            "end": 29.0686826171875
+          },
+          {
+            "word": "have ",
+            "start": 29.0686826171875,
+            "end": 29.191759521484375
+          },
+          {
+            "word": "a ",
+            "start": 29.191759521484375,
+            "end": 29.235990478515625
+          },
+          {
+            "word": "great ",
+            "start": 29.235990478515625,
+            "end": 29.426375
+          },
+          {
+            "word": "day.\"}",
+            "start": 29.426375,
+            "end": 29.973490478515625
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant for M V A A Legal, how can I help you today?",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.421115478515625,
+            "end": 0.733615478515625
+          },
+          {
+            "word": "this ",
+            "start": 0.733615478515625,
+            "end": 0.900923095703125
+          },
+          {
+            "word": "is ",
+            "start": 0.900923095703125,
+            "end": 1.046115478515625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.046115478515625,
+            "end": 1.3816923828125
+          },
+          {
+            "word": "the ",
+            "start": 1.3816923828125,
+            "end": 1.4816923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.4816923828125,
+            "end": 1.6163076171875
+          },
+          {
+            "word": "I ",
+            "start": 1.6163076171875,
+            "end": 1.805730712890625
+          },
+          {
+            "word": "assistant ",
+            "start": 1.805730712890625,
+            "end": 1.89515380859375
+          },
+          {
+            "word": "for ",
+            "start": 1.89515380859375,
+            "end": 2.330730712890625
+          },
+          {
+            "word": "M ",
+            "start": 2.330730712890625,
+            "end": 2.4865
+          },
+          {
+            "word": "V ",
+            "start": 2.4865,
+            "end": 2.621115478515625
+          },
+          {
+            "word": "A ",
+            "start": 2.621115478515625,
+            "end": 2.721115478515625
+          },
+          {
+            "word": "A ",
+            "start": 2.721115478515625,
+            "end": 2.9115
+          },
+          {
+            "word": "Legal, ",
+            "start": 2.9115,
+            "end": 3.11246142578125
+          },
+          {
+            "word": "how ",
+            "start": 3.11246142578125,
+            "end": 3.625923095703125
+          },
+          {
+            "word": "can ",
+            "start": 3.625923095703125,
+            "end": 3.7816923828125
+          },
+          {
+            "word": "I ",
+            "start": 3.7816923828125,
+            "end": 3.938423095703125
+          },
+          {
+            "word": "help ",
+            "start": 3.938423095703125,
+            "end": 4.0163076171875
+          },
+          {
+            "word": "you ",
+            "start": 4.0163076171875,
+            "end": 4.183615478515625
+          },
+          {
+            "word": "today?",
+            "start": 4.183615478515625,
+            "end": 4.29515380859375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "agent",
+        "content": "{\"execution_message\": \"I have not heard anything for a little while, so I will end this call now. If you still need assistance, please call M V A A Legal back, Monday to Friday, between nine AM and five PM. Thank you, and have a great day.\"}",
+        "words": [
+          {
+            "word": "{\"execution_message\":\"I ",
+            "start": 16.666115478515625,
+            "end": 17.559384521484375
+          },
+          {
+            "word": "have ",
+            "start": 17.559384521484375,
+            "end": 18.809384521484375
+          },
+          {
+            "word": "not ",
+            "start": 18.809384521484375,
+            "end": 18.944
+          },
+          {
+            "word": "heard ",
+            "start": 18.944,
+            "end": 19.07765380859375
+          },
+          {
+            "word": "anything ",
+            "start": 19.07765380859375,
+            "end": 19.24496142578125
+          },
+          {
+            "word": "for ",
+            "start": 19.24496142578125,
+            "end": 19.53534619140625
+          },
+          {
+            "word": "a ",
+            "start": 19.53534619140625,
+            "end": 19.658423095703125
+          },
+          {
+            "word": "little ",
+            "start": 19.658423095703125,
+            "end": 19.70265380859375
+          },
+          {
+            "word": "while, ",
+            "start": 19.70265380859375,
+            "end": 19.903615478515626
+          },
+          {
+            "word": "so ",
+            "start": 19.903615478515626,
+            "end": 20.238230712890626
+          },
+          {
+            "word": "I ",
+            "start": 20.238230712890626,
+            "end": 20.417076904296874
+          },
+          {
+            "word": "will ",
+            "start": 20.417076904296874,
+            "end": 20.484384521484376
+          },
+          {
+            "word": "end ",
+            "start": 20.484384521484376,
+            "end": 20.6516923828125
+          },
+          {
+            "word": "this ",
+            "start": 20.6516923828125,
+            "end": 20.85265380859375
+          },
+          {
+            "word": "call ",
+            "start": 20.85265380859375,
+            "end": 21.042076904296874
+          },
+          {
+            "word": "now.",
+            "start": 21.042076904296874,
+            "end": 21.2766923828125
+          },
+          {
+            "word": " If ",
+            "start": 21.816490478515625,
+            "end": 21.951105712890627
+          },
+          {
+            "word": "you ",
+            "start": 21.951105712890627,
+            "end": 22.051105712890624
+          },
+          {
+            "word": "still ",
+            "start": 22.051105712890624,
+            "end": 22.263605712890627
+          },
+          {
+            "word": "need ",
+            "start": 22.263605712890627,
+            "end": 22.419375
+          },
+          {
+            "word": "assistance, ",
+            "start": 22.419375,
+            "end": 22.966490478515624
+          },
+          {
+            "word": "please ",
+            "start": 22.966490478515624,
+            "end": 23.26841357421875
+          },
+          {
+            "word": "call ",
+            "start": 23.26841357421875,
+            "end": 23.58091357421875
+          },
+          {
+            "word": "M ",
+            "start": 23.58091357421875,
+            "end": 23.758798095703124
+          },
+          {
+            "word": "V ",
+            "start": 23.758798095703124,
+            "end": 23.937644287109375
+          },
+          {
+            "word": "A ",
+            "start": 23.937644287109375,
+            "end": 24.216490478515624
+          },
+          {
+            "word": "A ",
+            "start": 24.216490478515624,
+            "end": 24.428990478515626
+          },
+          {
+            "word": "Legal ",
+            "start": 24.428990478515626,
+            "end": 24.697259521484376
+          },
+          {
+            "word": "back, ",
+            "start": 24.697259521484376,
+            "end": 25.254951904296874
+          },
+          {
+            "word": "Monday ",
+            "start": 25.254951904296874,
+            "end": 25.601105712890625
+          },
+          {
+            "word": "to ",
+            "start": 25.601105712890625,
+            "end": 25.7241826171875
+          },
+          {
+            "word": "Friday, ",
+            "start": 25.7241826171875,
+            "end": 26.48283642578125
+          },
+          {
+            "word": "between ",
+            "start": 26.48283642578125,
+            "end": 26.828990478515625
+          },
+          {
+            "word": "nine ",
+            "start": 26.828990478515625,
+            "end": 27.097259521484375
+          },
+          {
+            "word": "AM ",
+            "start": 27.097259521484375,
+            "end": 27.487644287109376
+          },
+          {
+            "word": "and ",
+            "start": 27.487644287109376,
+            "end": 27.700144287109374
+          },
+          {
+            "word": "five ",
+            "start": 27.700144287109374,
+            "end": 28.001105712890624
+          },
+          {
+            "word": "PM.",
+            "start": 28.001105712890624,
+            "end": 28.581875
+          },
+          {
+            "word": " Thank ",
+            "start": 28.60041357421875,
+            "end": 28.845605712890624
+          },
+          {
+            "word": "you, ",
+            "start": 28.845605712890624,
+            "end": 28.9686826171875
+          },
+          {
+            "word": "and ",
+            "start": 28.9686826171875,
+            "end": 29.0686826171875
+          },
+          {
+            "word": "have ",
+            "start": 29.0686826171875,
+            "end": 29.191759521484375
+          },
+          {
+            "word": "a ",
+            "start": 29.191759521484375,
+            "end": 29.235990478515625
+          },
+          {
+            "word": "great ",
+            "start": 29.235990478515625,
+            "end": 29.426375
+          },
+          {
+            "word": "day.\"}",
+            "start": 29.426375,
+            "end": 29.973490478515625
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "e1262a69fed09742",
+        "name": "end_call",
+        "arguments": "{\"execution_message\": \"I have not heard anything for a little while, so I will end this call now. If you still need assistance, please call M V A A Legal back, Monday to Friday, between nine AM and five PM. Thank you, and have a great day.\"}",
+        "time_sec": 29.989,
+        "type": "end_call"
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "agent_hangup",
+    "latency": {
+      "llm": {
+        "p50": 658.5,
+        "p90": 1182.8999999999999,
+        "p95": 1248.45,
+        "p99": 1300.89,
+        "min": 3,
+        "max": 1314,
+        "num": 2,
+        "values": [
+          3,
+          1314
+        ]
+      },
+      "tts": {
+        "p50": 322.5,
+        "p90": 327.7,
+        "p95": 328.35,
+        "p99": 328.87,
+        "min": 316,
+        "max": 329,
+        "num": 2,
+        "values": [
+          316,
+          329
+        ]
+      },
+      "knowledge_base": {
+        "p50": 135,
+        "p90": 135,
+        "p95": 135,
+        "p99": 135,
+        "min": 135,
+        "max": 135,
+        "num": 1,
+        "values": [
+          135
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 3.5
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 2
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.25
+        }
+      ],
+      "total_duration_seconds": 30,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 5.75
+    },
+    "call_analysis": {
+      "call_summary": "The AI assistant, [OTHER_ID_REDACTED], greeted the user and waited for a response but did not receive any. The call was ended due to no user interaction.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        2734
+      ],
+      "average": 2734,
+      "num_requests": 1
+    },
+    "tool_calls": [
+      {
+        "tool_call_id": "e1262a69fed09742",
+        "name": "end_call",
+        "type": "end_call",
+        "start_time_sec": 29.989
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAfcddda632fae312249bbd73eb8ce8637"
+    }
+  }
+}

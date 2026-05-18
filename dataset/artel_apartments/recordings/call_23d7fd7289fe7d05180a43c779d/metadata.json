@@ -1,0 +1,2184 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_23d7fd7289fe7d05180a43c779d",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 44,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"4:00 PM\", \"default_check_out_time\": \"11:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA5c0faaa43282d7132a2ee248aca41f91",
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp",
+      "user_number": "{{ $('Retell Inbound')[URL_REDACTED]ll_[URL_REDACTED]om_number }}"
+    },
+    "collected_dynamic_variables": {
+      "previous_agent_state": "main",
+      "current_agent_state": "call_transfers"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA5c0faaa43282d7132a2ee248aca41f91",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769302208793,
+    "end_timestamp": 1769302284480,
+    "duration_ms": 75687,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: Hi. Uh, what is the WiFi password?\nUser: I'm seeing one of the puppy here.\nAgent: Are you asking for the WiFi password, or reporting that there is a puppy inside the apartment? The WiFi details are in the house manual on the coffee table.\nUser: I can't find the details on coffee the house manual. Can you send me the Wi Fi password?\nUser: To my number?\nAgent: Would you like me to text it to you? I do not have the WiFi password in my system, it is only in the house manual inside the apartment, but I can connect you with our support team now to get it quickly.\nUser: I s t\nAgent: One moment please.Let me connect you with one of our team members.\nAgent: Hello.\nTransfer Target: Hi.\nAgent: Hello, I \nTransfer Target: Hello?\nAgent: have a guest who is unable to find the WiFi password in the house manual and would like assistance with getting the password sent to their phone.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.918958251953125,
+            "end": 1.173125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.173125,
+            "end": 1.487708251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.487708251953125,
+            "end": 1.596041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.596041748046875,
+            "end": 1.910625
+          },
+          {
+            "word": "AI ",
+            "start": 1.910625,
+            "end": 1.971041748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.971041748046875,
+            "end": 2.212708251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.104291748046875,
+            "end": 3.250125
+          },
+          {
+            "word": "name ",
+            "start": 3.250125,
+            "end": 3.431375
+          },
+          {
+            "word": "is ",
+            "start": 3.431375,
+            "end": 3.52825
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.52825,
+            "end": 3.987625
+          },
+          {
+            "word": "- ",
+            "start": 3.987625,
+            "end": 4.470958251953125
+          },
+          {
+            "word": "how ",
+            "start": 4.470958251953125,
+            "end": 4.62825
+          },
+          {
+            "word": "can ",
+            "start": 4.62825,
+            "end": 4.713666748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.713666748046875,
+            "end": 4.869916748046875
+          },
+          {
+            "word": "help ",
+            "start": 4.869916748046875,
+            "end": 4.991791748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.991791748046875,
+            "end": 5.572
+          },
+          {
+            "word": "today?",
+            "start": 5.561375,
+            "end": 5.561375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. Uh, what is the WiFi password?",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 7.226,
+            "end": 7.706
+          },
+          {
+            "word": "Uh, ",
+            "start": 7.706,
+            "end": 7.9459996
+          },
+          {
+            "word": "what ",
+            "start": 7.9459996,
+            "end": 8.105999
+          },
+          {
+            "word": "is ",
+            "start": 8.105999,
+            "end": 8.266
+          },
+          {
+            "word": "the ",
+            "start": 8.266,
+            "end": 8.426
+          },
+          {
+            "word": "WiFi ",
+            "start": 8.426,
+            "end": 8.826
+          },
+          {
+            "word": "password?",
+            "start": 8.826,
+            "end": 9.225999
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "I'm seeing one of the puppy here.",
+        "words": [
+          {
+            "word": "I'm ",
+            "start": 10.166001,
+            "end": 10.566
+          },
+          {
+            "word": "seeing ",
+            "start": 10.566,
+            "end": 10.806000000000001
+          },
+          {
+            "word": "one ",
+            "start": 10.806000000000001,
+            "end": 11.126001
+          },
+          {
+            "word": "of ",
+            "start": 11.126001,
+            "end": 11.206001
+          },
+          {
+            "word": "the ",
+            "start": 11.206001,
+            "end": 11.366001
+          },
+          {
+            "word": "puppy ",
+            "start": 11.366001,
+            "end": 11.686
+          },
+          {
+            "word": "here.",
+            "start": 11.686,
+            "end": 11.926
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you asking for the WiFi password, or reporting that there is a puppy inside the apartment? The WiFi details are in the house manual on the coffee table.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 15.274958251953125,
+            "end": 15.43225
+          },
+          {
+            "word": "you ",
+            "start": 15.43225,
+            "end": 15.577041748046875
+          },
+          {
+            "word": "asking ",
+            "start": 15.577041748046875,
+            "end": 15.880166748046875
+          },
+          {
+            "word": "for ",
+            "start": 15.880166748046875,
+            "end": 16.001
+          },
+          {
+            "word": "the ",
+            "start": 16.001,
+            "end": 16.072875
+          },
+          {
+            "word": "WiFi ",
+            "start": 16.072875,
+            "end": 16.133291748046876
+          },
+          {
+            "word": "password, ",
+            "start": 16.133291748046876,
+            "end": 16.520791748046875
+          },
+          {
+            "word": "or ",
+            "start": 16.520791748046875,
+            "end": 17.0885
+          },
+          {
+            "word": "reporting ",
+            "start": 17.0885,
+            "end": 17.221833251953125
+          },
+          {
+            "word": "that ",
+            "start": 17.221833251953125,
+            "end": 17.64475
+          },
+          {
+            "word": "there ",
+            "start": 17.64475,
+            "end": 17.802041748046875
+          },
+          {
+            "word": "is ",
+            "start": 17.802041748046875,
+            "end": 18.008291748046876
+          },
+          {
+            "word": "a ",
+            "start": 18.008291748046876,
+            "end": 18.140583251953124
+          },
+          {
+            "word": "puppy ",
+            "start": 18.140583251953124,
+            "end": 18.226
+          },
+          {
+            "word": "inside ",
+            "start": 18.226,
+            "end": 18.636416748046877
+          },
+          {
+            "word": "the ",
+            "start": 18.636416748046877,
+            "end": 18.9635
+          },
+          {
+            "word": "apartment?",
+            "start": 18.9635,
+            "end": 19.071833251953127
+          },
+          {
+            "word": " The ",
+            "start": 19.877166748046875,
+            "end": 20.070916748046876
+          },
+          {
+            "word": "WiFi ",
+            "start": 20.070916748046876,
+            "end": 20.555291748046876
+          },
+          {
+            "word": "details ",
+            "start": 20.555291748046876,
+            "end": 21.159458251953126
+          },
+          {
+            "word": "are ",
+            "start": 21.159458251953126,
+            "end": 21.353208251953124
+          },
+          {
+            "word": "in ",
+            "start": 21.353208251953124,
+            "end": 21.474041748046876
+          },
+          {
+            "word": "the ",
+            "start": 21.474041748046876,
+            "end": 21.607375
+          },
+          {
+            "word": "house ",
+            "start": 21.607375,
+            "end": 21.921958251953125
+          },
+          {
+            "word": "manual ",
+            "start": 21.921958251953125,
+            "end": 22.356333251953124
+          },
+          {
+            "word": "on ",
+            "start": 22.356333251953124,
+            "end": 22.478208251953124
+          },
+          {
+            "word": "the ",
+            "start": 22.478208251953124,
+            "end": 22.586541748046876
+          },
+          {
+            "word": "coffee ",
+            "start": 22.586541748046876,
+            "end": 22.888625
+          },
+          {
+            "word": "table.",
+            "start": 22.888625,
+            "end": 23.55425
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "I can't find the details on coffee the house manual. Can you send me the Wi Fi password?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 26.026,
+            "end": 26.346
+          },
+          {
+            "word": "can't ",
+            "start": 26.346,
+            "end": 26.586
+          },
+          {
+            "word": "find ",
+            "start": 26.586,
+            "end": 26.826002
+          },
+          {
+            "word": "the ",
+            "start": 26.826002,
+            "end": 27.066001
+          },
+          {
+            "word": "details ",
+            "start": 27.436,
+            "end": 28.156
+          },
+          {
+            "word": "on ",
+            "start": 28.156,
+            "end": 28.476001
+          },
+          {
+            "word": "coffee ",
+            "start": 28.476001,
+            "end": 28.876
+          },
+          {
+            "word": "the ",
+            "start": 29.036,
+            "end": 29.196
+          },
+          {
+            "word": "house ",
+            "start": 29.196,
+            "end": 29.436
+          },
+          {
+            "word": "manual. ",
+            "start": 29.436,
+            "end": 29.836
+          },
+          {
+            "word": "Can ",
+            "start": 30.396,
+            "end": 30.716
+          },
+          {
+            "word": "you ",
+            "start": 30.716,
+            "end": 30.795999000000002
+          },
+          {
+            "word": "send ",
+            "start": 30.795999000000002,
+            "end": 31.035999
+          },
+          {
+            "word": "me ",
+            "start": 31.035999,
+            "end": 31.276
+          },
+          {
+            "word": "the ",
+            "start": 31.276,
+            "end": 31.516000000000002
+          },
+          {
+            "word": "Wi ",
+            "start": 31.976,
+            "end": 32.216
+          },
+          {
+            "word": "Fi ",
+            "start": 32.216,
+            "end": 32.376
+          },
+          {
+            "word": "password?",
+            "start": 32.376,
+            "end": 32.776
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "To my number?",
+        "words": [
+          {
+            "word": "To ",
+            "start": 33.136,
+            "end": 33.376003
+          },
+          {
+            "word": "my ",
+            "start": 33.376003,
+            "end": 33.536003
+          },
+          {
+            "word": "number?",
+            "start": 33.536003,
+            "end": 33.776
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Would you like me to text it to you? I do not have the WiFi password in my system, it is only in the house manual inside the apartment, but I can connect you with our support team now to get it quickly.",
+        "words": [
+          {
+            "word": "Would ",
+            "start": 35.14795825195313,
+            "end": 35.31775
+          },
+          {
+            "word": "you ",
+            "start": 35.31775,
+            "end": 35.42608325195312
+          },
+          {
+            "word": "like ",
+            "start": 35.42608325195312,
+            "end": 35.60733325195312
+          },
+          {
+            "word": "me ",
+            "start": 35.60733325195312,
+            "end": 35.71670825195312
+          },
+          {
+            "word": "to ",
+            "start": 35.71670825195312,
+            "end": 35.85004174804688
+          },
+          {
+            "word": "text ",
+            "start": 35.85004174804688,
+            "end": 36.152125
+          },
+          {
+            "word": "it ",
+            "start": 36.152125,
+            "end": 36.27295825195313
+          },
+          {
+            "word": "to ",
+            "start": 36.27295825195313,
+            "end": 36.479208251953125
+          },
+          {
+            "word": "you?",
+            "start": 36.479208251953125,
+            "end": 36.86566674804688
+          },
+          {
+            "word": " I ",
+            "start": 36.907541748046874,
+            "end": 37.053375
+          },
+          {
+            "word": "do ",
+            "start": 37.053375,
+            "end": 37.18566674804688
+          },
+          {
+            "word": "not ",
+            "start": 37.18566674804688,
+            "end": 37.355458251953124
+          },
+          {
+            "word": "have ",
+            "start": 37.355458251953124,
+            "end": 37.51275
+          },
+          {
+            "word": "the ",
+            "start": 37.51275,
+            "end": 37.63358325195313
+          },
+          {
+            "word": "WiFi ",
+            "start": 37.63358325195313,
+            "end": 38.0815
+          },
+          {
+            "word": "password ",
+            "start": 38.0815,
+            "end": 38.57733325195313
+          },
+          {
+            "word": "in ",
+            "start": 38.57733325195313,
+            "end": 38.68566674804688
+          },
+          {
+            "word": "my ",
+            "start": 38.68566674804688,
+            "end": 38.855458251953124
+          },
+          {
+            "word": "system, ",
+            "start": 38.855458251953124,
+            "end": 39.36275
+          },
+          {
+            "word": "it ",
+            "start": 39.36275,
+            "end": 39.532541748046874
+          },
+          {
+            "word": "is ",
+            "start": 39.532541748046874,
+            "end": 39.73775
+          },
+          {
+            "word": "only ",
+            "start": 39.73775,
+            "end": 40.08879174804687
+          },
+          {
+            "word": "in ",
+            "start": 40.08879174804687,
+            "end": 40.197125
+          },
+          {
+            "word": "the ",
+            "start": 40.197125,
+            "end": 40.31795825195312
+          },
+          {
+            "word": "house ",
+            "start": 40.31795825195312,
+            "end": 40.705458251953125
+          },
+          {
+            "word": "manual ",
+            "start": 40.705458251953125,
+            "end": 41.06795825195312
+          },
+          {
+            "word": "inside ",
+            "start": 41.06795825195312,
+            "end": 41.20129174804688
+          },
+          {
+            "word": "the ",
+            "start": 41.20129174804688,
+            "end": 41.611708251953125
+          },
+          {
+            "word": "apartment, ",
+            "start": 41.611708251953125,
+            "end": 41.73358325195313
+          },
+          {
+            "word": "but ",
+            "start": 41.73358325195313,
+            "end": 42.277333251953124
+          },
+          {
+            "word": "I ",
+            "start": 42.277333251953124,
+            "end": 42.447125
+          },
+          {
+            "word": "can ",
+            "start": 42.447125,
+            "end": 42.56795825195312
+          },
+          {
+            "word": "connect ",
+            "start": 42.56795825195312,
+            "end": 42.78566674804687
+          },
+          {
+            "word": "you ",
+            "start": 42.78566674804687,
+            "end": 43.13566674804687
+          },
+          {
+            "word": "with ",
+            "start": 43.13566674804687,
+            "end": 43.2565
+          },
+          {
+            "word": "our ",
+            "start": 43.2565,
+            "end": 43.413791748046876
+          },
+          {
+            "word": "support ",
+            "start": 43.413791748046876,
+            "end": 43.58358325195312
+          },
+          {
+            "word": "team ",
+            "start": 43.58358325195312,
+            "end": 43.99504174804687
+          },
+          {
+            "word": "now ",
+            "start": 43.99504174804687,
+            "end": 44.26066674804687
+          },
+          {
+            "word": "to ",
+            "start": 44.26066674804687,
+            "end": 44.478375
+          },
+          {
+            "word": "get ",
+            "start": 44.478375,
+            "end": 44.611708251953125
+          },
+          {
+            "word": "it ",
+            "start": 44.611708251953125,
+            "end": 44.769
+          },
+          {
+            "word": "quickly.",
+            "start": 44.769,
+            "end": 44.877333251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 8
+        }
+      },
+      {
+        "role": "user",
+        "content": "I s t",
+        "words": [
+          {
+            "word": "I ",
+            "start": 46.236,
+            "end": 46.556
+          },
+          {
+            "word": "s ",
+            "start": 46.556,
+            "end": 46.716
+          },
+          {
+            "word": "t",
+            "start": 46.716,
+            "end": 46.876
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment please.Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 50.74595825195313,
+            "end": 50.91575
+          },
+          {
+            "word": "moment ",
+            "start": 50.91575,
+            "end": 51.23033325195313
+          },
+          {
+            "word": "please.",
+            "start": 51.23033325195313,
+            "end": 51.8345
+          },
+          {
+            "word": "Let ",
+            "start": 52.513916748046874,
+            "end": 52.65975
+          },
+          {
+            "word": "me ",
+            "start": 52.65975,
+            "end": 52.76808325195312
+          },
+          {
+            "word": "connect ",
+            "start": 52.76808325195312,
+            "end": 53.03475
+          },
+          {
+            "word": "you ",
+            "start": 53.03475,
+            "end": 53.14308325195312
+          },
+          {
+            "word": "with ",
+            "start": 53.14308325195312,
+            "end": 53.32433325195313
+          },
+          {
+            "word": "one ",
+            "start": 53.32433325195313,
+            "end": 53.47016674804688
+          },
+          {
+            "word": "of ",
+            "start": 53.47016674804688,
+            "end": 53.5785
+          },
+          {
+            "word": "our ",
+            "start": 53.5785,
+            "end": 53.73579174804688
+          },
+          {
+            "word": "team ",
+            "start": 53.73579174804688,
+            "end": 53.98995825195313
+          },
+          {
+            "word": "members.",
+            "start": 53.98995825195313,
+            "end": 54.787875
+          }
+        ],
+        "metadata": {
+          "response_id": 9
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 62.37245825195313,
+            "end": 63.109958251953124
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi.",
+        "words": [
+          {
+            "word": "Hi.",
+            "start": 64.789,
+            "end": 65.029
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 66.92495825195313,
+            "end": 67.40933325195313
+          },
+          {
+            "word": "I ",
+            "start": 67.40933325195313,
+            "end": 67.554125
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 67.68900000000001,
+            "end": 68.00899960000001
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "have a guest who is unable to find the WiFi password in the house manual and would like assistance with getting the password sent to their phone.",
+        "words": [
+          {
+            "word": "have ",
+            "start": 67.554125,
+            "end": 67.722875
+          },
+          {
+            "word": "a ",
+            "start": 67.722875,
+            "end": 67.79579174804688
+          },
+          {
+            "word": "guest ",
+            "start": 67.79579174804688,
+            "end": 67.95308325195313
+          },
+          {
+            "word": "who ",
+            "start": 67.95308325195313,
+            "end": 68.14683325195313
+          },
+          {
+            "word": "is ",
+            "start": 68.14683325195313,
+            "end": 68.34058325195312
+          },
+          {
+            "word": "unable ",
+            "start": 68.34058325195312,
+            "end": 68.49683325195312
+          },
+          {
+            "word": "to ",
+            "start": 68.49683325195312,
+            "end": 68.88433325195312
+          },
+          {
+            "word": "find ",
+            "start": 68.88433325195312,
+            "end": 69.00516674804688
+          },
+          {
+            "word": "the ",
+            "start": 69.00516674804688,
+            "end": 69.222875
+          },
+          {
+            "word": "WiFi ",
+            "start": 69.222875,
+            "end": 69.34370825195313
+          },
+          {
+            "word": "password ",
+            "start": 69.34370825195313,
+            "end": 69.82808325195313
+          },
+          {
+            "word": "in ",
+            "start": 69.82808325195313,
+            "end": 70.43225
+          },
+          {
+            "word": "the ",
+            "start": 70.43225,
+            "end": 70.55308325195313
+          },
+          {
+            "word": "house ",
+            "start": 70.55308325195313,
+            "end": 70.67391674804688
+          },
+          {
+            "word": "manual ",
+            "start": 70.67391674804688,
+            "end": 70.92808325195313
+          },
+          {
+            "word": "and ",
+            "start": 70.92808325195313,
+            "end": 71.751
+          },
+          {
+            "word": "would ",
+            "start": 71.751,
+            "end": 71.95620825195313
+          },
+          {
+            "word": "like ",
+            "start": 71.95620825195313,
+            "end": 72.14995825195312
+          },
+          {
+            "word": "assistance ",
+            "start": 72.14995825195312,
+            "end": 72.17391674804688
+          },
+          {
+            "word": "with ",
+            "start": 72.17391674804688,
+            "end": 72.35516674804687
+          },
+          {
+            "word": "getting ",
+            "start": 72.35516674804687,
+            "end": 72.91141674804688
+          },
+          {
+            "word": "the ",
+            "start": 72.91141674804688,
+            "end": 73.10516674804687
+          },
+          {
+            "word": "password ",
+            "start": 73.10516674804687,
+            "end": 73.38329174804687
+          },
+          {
+            "word": "sent ",
+            "start": 73.38329174804687,
+            "end": 73.491625
+          },
+          {
+            "word": "to ",
+            "start": 73.491625,
+            "end": 74.12079174804687
+          },
+          {
+            "word": "their ",
+            "start": 74.12079174804687,
+            "end": 74.38745825195312
+          },
+          {
+            "word": "phone.",
+            "start": 74.38745825195312,
+            "end": 74.51975
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.918958251953125,
+            "end": 1.173125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.173125,
+            "end": 1.487708251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.487708251953125,
+            "end": 1.596041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.596041748046875,
+            "end": 1.910625
+          },
+          {
+            "word": "AI ",
+            "start": 1.910625,
+            "end": 1.971041748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.971041748046875,
+            "end": 2.212708251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.104291748046875,
+            "end": 3.250125
+          },
+          {
+            "word": "name ",
+            "start": 3.250125,
+            "end": 3.431375
+          },
+          {
+            "word": "is ",
+            "start": 3.431375,
+            "end": 3.52825
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.52825,
+            "end": 3.987625
+          },
+          {
+            "word": "- ",
+            "start": 3.987625,
+            "end": 4.470958251953125
+          },
+          {
+            "word": "how ",
+            "start": 4.470958251953125,
+            "end": 4.62825
+          },
+          {
+            "word": "can ",
+            "start": 4.62825,
+            "end": 4.713666748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.713666748046875,
+            "end": 4.869916748046875
+          },
+          {
+            "word": "help ",
+            "start": 4.869916748046875,
+            "end": 4.991791748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.991791748046875,
+            "end": 5.572
+          },
+          {
+            "word": "today?",
+            "start": 5.561375,
+            "end": 5.561375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. Uh, what is the WiFi password?",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 7.226,
+            "end": 7.706
+          },
+          {
+            "word": "Uh, ",
+            "start": 7.706,
+            "end": 7.9459996
+          },
+          {
+            "word": "what ",
+            "start": 7.9459996,
+            "end": 8.105999
+          },
+          {
+            "word": "is ",
+            "start": 8.105999,
+            "end": 8.266
+          },
+          {
+            "word": "the ",
+            "start": 8.266,
+            "end": 8.426
+          },
+          {
+            "word": "WiFi ",
+            "start": 8.426,
+            "end": 8.826
+          },
+          {
+            "word": "password?",
+            "start": 8.826,
+            "end": 9.225999
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "I'm seeing one of the puppy here.",
+        "words": [
+          {
+            "word": "I'm ",
+            "start": 10.166001,
+            "end": 10.566
+          },
+          {
+            "word": "seeing ",
+            "start": 10.566,
+            "end": 10.806000000000001
+          },
+          {
+            "word": "one ",
+            "start": 10.806000000000001,
+            "end": 11.126001
+          },
+          {
+            "word": "of ",
+            "start": 11.126001,
+            "end": 11.206001
+          },
+          {
+            "word": "the ",
+            "start": 11.206001,
+            "end": 11.366001
+          },
+          {
+            "word": "puppy ",
+            "start": 11.366001,
+            "end": 11.686
+          },
+          {
+            "word": "here.",
+            "start": 11.686,
+            "end": 11.926
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you asking for the WiFi password, or reporting that there is a puppy inside the apartment? The WiFi details are in the house manual on the coffee table.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 15.274958251953125,
+            "end": 15.43225
+          },
+          {
+            "word": "you ",
+            "start": 15.43225,
+            "end": 15.577041748046875
+          },
+          {
+            "word": "asking ",
+            "start": 15.577041748046875,
+            "end": 15.880166748046875
+          },
+          {
+            "word": "for ",
+            "start": 15.880166748046875,
+            "end": 16.001
+          },
+          {
+            "word": "the ",
+            "start": 16.001,
+            "end": 16.072875
+          },
+          {
+            "word": "WiFi ",
+            "start": 16.072875,
+            "end": 16.133291748046876
+          },
+          {
+            "word": "password, ",
+            "start": 16.133291748046876,
+            "end": 16.520791748046875
+          },
+          {
+            "word": "or ",
+            "start": 16.520791748046875,
+            "end": 17.0885
+          },
+          {
+            "word": "reporting ",
+            "start": 17.0885,
+            "end": 17.221833251953125
+          },
+          {
+            "word": "that ",
+            "start": 17.221833251953125,
+            "end": 17.64475
+          },
+          {
+            "word": "there ",
+            "start": 17.64475,
+            "end": 17.802041748046875
+          },
+          {
+            "word": "is ",
+            "start": 17.802041748046875,
+            "end": 18.008291748046876
+          },
+          {
+            "word": "a ",
+            "start": 18.008291748046876,
+            "end": 18.140583251953124
+          },
+          {
+            "word": "puppy ",
+            "start": 18.140583251953124,
+            "end": 18.226
+          },
+          {
+            "word": "inside ",
+            "start": 18.226,
+            "end": 18.636416748046877
+          },
+          {
+            "word": "the ",
+            "start": 18.636416748046877,
+            "end": 18.9635
+          },
+          {
+            "word": "apartment?",
+            "start": 18.9635,
+            "end": 19.071833251953127
+          },
+          {
+            "word": " The ",
+            "start": 19.877166748046875,
+            "end": 20.070916748046876
+          },
+          {
+            "word": "WiFi ",
+            "start": 20.070916748046876,
+            "end": 20.555291748046876
+          },
+          {
+            "word": "details ",
+            "start": 20.555291748046876,
+            "end": 21.159458251953126
+          },
+          {
+            "word": "are ",
+            "start": 21.159458251953126,
+            "end": 21.353208251953124
+          },
+          {
+            "word": "in ",
+            "start": 21.353208251953124,
+            "end": 21.474041748046876
+          },
+          {
+            "word": "the ",
+            "start": 21.474041748046876,
+            "end": 21.607375
+          },
+          {
+            "word": "house ",
+            "start": 21.607375,
+            "end": 21.921958251953125
+          },
+          {
+            "word": "manual ",
+            "start": 21.921958251953125,
+            "end": 22.356333251953124
+          },
+          {
+            "word": "on ",
+            "start": 22.356333251953124,
+            "end": 22.478208251953124
+          },
+          {
+            "word": "the ",
+            "start": 22.478208251953124,
+            "end": 22.586541748046876
+          },
+          {
+            "word": "coffee ",
+            "start": 22.586541748046876,
+            "end": 22.888625
+          },
+          {
+            "word": "table.",
+            "start": 22.888625,
+            "end": 23.55425
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "I can't find the details on coffee the house manual. Can you send me the Wi Fi password?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 26.026,
+            "end": 26.346
+          },
+          {
+            "word": "can't ",
+            "start": 26.346,
+            "end": 26.586
+          },
+          {
+            "word": "find ",
+            "start": 26.586,
+            "end": 26.826002
+          },
+          {
+            "word": "the ",
+            "start": 26.826002,
+            "end": 27.066001
+          },
+          {
+            "word": "details ",
+            "start": 27.436,
+            "end": 28.156
+          },
+          {
+            "word": "on ",
+            "start": 28.156,
+            "end": 28.476001
+          },
+          {
+            "word": "coffee ",
+            "start": 28.476001,
+            "end": 28.876
+          },
+          {
+            "word": "the ",
+            "start": 29.036,
+            "end": 29.196
+          },
+          {
+            "word": "house ",
+            "start": 29.196,
+            "end": 29.436
+          },
+          {
+            "word": "manual. ",
+            "start": 29.436,
+            "end": 29.836
+          },
+          {
+            "word": "Can ",
+            "start": 30.396,
+            "end": 30.716
+          },
+          {
+            "word": "you ",
+            "start": 30.716,
+            "end": 30.795999000000002
+          },
+          {
+            "word": "send ",
+            "start": 30.795999000000002,
+            "end": 31.035999
+          },
+          {
+            "word": "me ",
+            "start": 31.035999,
+            "end": 31.276
+          },
+          {
+            "word": "the ",
+            "start": 31.276,
+            "end": 31.516000000000002
+          },
+          {
+            "word": "Wi ",
+            "start": 31.976,
+            "end": 32.216
+          },
+          {
+            "word": "Fi ",
+            "start": 32.216,
+            "end": 32.376
+          },
+          {
+            "word": "password?",
+            "start": 32.376,
+            "end": 32.776
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "To my number?",
+        "words": [
+          {
+            "word": "To ",
+            "start": 33.136,
+            "end": 33.376003
+          },
+          {
+            "word": "my ",
+            "start": 33.376003,
+            "end": 33.536003
+          },
+          {
+            "word": "number?",
+            "start": 33.536003,
+            "end": 33.776
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Would you like me to text it to you? I do not have the WiFi password in my system, it is only in the house manual inside the apartment, but I can connect you with our support team now to get it quickly.",
+        "words": [
+          {
+            "word": "Would ",
+            "start": 35.14795825195313,
+            "end": 35.31775
+          },
+          {
+            "word": "you ",
+            "start": 35.31775,
+            "end": 35.42608325195312
+          },
+          {
+            "word": "like ",
+            "start": 35.42608325195312,
+            "end": 35.60733325195312
+          },
+          {
+            "word": "me ",
+            "start": 35.60733325195312,
+            "end": 35.71670825195312
+          },
+          {
+            "word": "to ",
+            "start": 35.71670825195312,
+            "end": 35.85004174804688
+          },
+          {
+            "word": "text ",
+            "start": 35.85004174804688,
+            "end": 36.152125
+          },
+          {
+            "word": "it ",
+            "start": 36.152125,
+            "end": 36.27295825195313
+          },
+          {
+            "word": "to ",
+            "start": 36.27295825195313,
+            "end": 36.479208251953125
+          },
+          {
+            "word": "you?",
+            "start": 36.479208251953125,
+            "end": 36.86566674804688
+          },
+          {
+            "word": " I ",
+            "start": 36.907541748046874,
+            "end": 37.053375
+          },
+          {
+            "word": "do ",
+            "start": 37.053375,
+            "end": 37.18566674804688
+          },
+          {
+            "word": "not ",
+            "start": 37.18566674804688,
+            "end": 37.355458251953124
+          },
+          {
+            "word": "have ",
+            "start": 37.355458251953124,
+            "end": 37.51275
+          },
+          {
+            "word": "the ",
+            "start": 37.51275,
+            "end": 37.63358325195313
+          },
+          {
+            "word": "WiFi ",
+            "start": 37.63358325195313,
+            "end": 38.0815
+          },
+          {
+            "word": "password ",
+            "start": 38.0815,
+            "end": 38.57733325195313
+          },
+          {
+            "word": "in ",
+            "start": 38.57733325195313,
+            "end": 38.68566674804688
+          },
+          {
+            "word": "my ",
+            "start": 38.68566674804688,
+            "end": 38.855458251953124
+          },
+          {
+            "word": "system, ",
+            "start": 38.855458251953124,
+            "end": 39.36275
+          },
+          {
+            "word": "it ",
+            "start": 39.36275,
+            "end": 39.532541748046874
+          },
+          {
+            "word": "is ",
+            "start": 39.532541748046874,
+            "end": 39.73775
+          },
+          {
+            "word": "only ",
+            "start": 39.73775,
+            "end": 40.08879174804687
+          },
+          {
+            "word": "in ",
+            "start": 40.08879174804687,
+            "end": 40.197125
+          },
+          {
+            "word": "the ",
+            "start": 40.197125,
+            "end": 40.31795825195312
+          },
+          {
+            "word": "house ",
+            "start": 40.31795825195312,
+            "end": 40.705458251953125
+          },
+          {
+            "word": "manual ",
+            "start": 40.705458251953125,
+            "end": 41.06795825195312
+          },
+          {
+            "word": "inside ",
+            "start": 41.06795825195312,
+            "end": 41.20129174804688
+          },
+          {
+            "word": "the ",
+            "start": 41.20129174804688,
+            "end": 41.611708251953125
+          },
+          {
+            "word": "apartment, ",
+            "start": 41.611708251953125,
+            "end": 41.73358325195313
+          },
+          {
+            "word": "but ",
+            "start": 41.73358325195313,
+            "end": 42.277333251953124
+          },
+          {
+            "word": "I ",
+            "start": 42.277333251953124,
+            "end": 42.447125
+          },
+          {
+            "word": "can ",
+            "start": 42.447125,
+            "end": 42.56795825195312
+          },
+          {
+            "word": "connect ",
+            "start": 42.56795825195312,
+            "end": 42.78566674804687
+          },
+          {
+            "word": "you ",
+            "start": 42.78566674804687,
+            "end": 43.13566674804687
+          },
+          {
+            "word": "with ",
+            "start": 43.13566674804687,
+            "end": 43.2565
+          },
+          {
+            "word": "our ",
+            "start": 43.2565,
+            "end": 43.413791748046876
+          },
+          {
+            "word": "support ",
+            "start": 43.413791748046876,
+            "end": 43.58358325195312
+          },
+          {
+            "word": "team ",
+            "start": 43.58358325195312,
+            "end": 43.99504174804687
+          },
+          {
+            "word": "now ",
+            "start": 43.99504174804687,
+            "end": 44.26066674804687
+          },
+          {
+            "word": "to ",
+            "start": 44.26066674804687,
+            "end": 44.478375
+          },
+          {
+            "word": "get ",
+            "start": 44.478375,
+            "end": 44.611708251953125
+          },
+          {
+            "word": "it ",
+            "start": 44.611708251953125,
+            "end": 44.769
+          },
+          {
+            "word": "quickly.",
+            "start": 44.769,
+            "end": 44.877333251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 8
+        }
+      },
+      {
+        "role": "user",
+        "content": "I s t",
+        "words": [
+          {
+            "word": "I ",
+            "start": 46.236,
+            "end": 46.556
+          },
+          {
+            "word": "s ",
+            "start": 46.556,
+            "end": 46.716
+          },
+          {
+            "word": "t",
+            "start": 46.716,
+            "end": 46.876
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "9ef80be31a87c0a5",
+        "name": "transition_to_call_transfers",
+        "arguments": "{}",
+        "time_sec": 50.722
+      },
+      {
+        "role": "agent",
+        "content": "One moment please.Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 50.74595825195313,
+            "end": 50.91575
+          },
+          {
+            "word": "moment ",
+            "start": 50.91575,
+            "end": 51.23033325195313
+          },
+          {
+            "word": "please.",
+            "start": 51.23033325195313,
+            "end": 51.8345
+          },
+          {
+            "word": "Let ",
+            "start": 52.513916748046874,
+            "end": 52.65975
+          },
+          {
+            "word": "me ",
+            "start": 52.65975,
+            "end": 52.76808325195312
+          },
+          {
+            "word": "connect ",
+            "start": 52.76808325195312,
+            "end": 53.03475
+          },
+          {
+            "word": "you ",
+            "start": 53.03475,
+            "end": 53.14308325195312
+          },
+          {
+            "word": "with ",
+            "start": 53.14308325195312,
+            "end": 53.32433325195313
+          },
+          {
+            "word": "one ",
+            "start": 53.32433325195313,
+            "end": 53.47016674804688
+          },
+          {
+            "word": "of ",
+            "start": 53.47016674804688,
+            "end": 53.5785
+          },
+          {
+            "word": "our ",
+            "start": 53.5785,
+            "end": 53.73579174804688
+          },
+          {
+            "word": "team ",
+            "start": 53.73579174804688,
+            "end": 53.98995825195313
+          },
+          {
+            "word": "members.",
+            "start": 53.98995825195313,
+            "end": 54.787875
+          }
+        ],
+        "metadata": {
+          "response_id": 9
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "e25ea62b6b9ba8e1",
+        "name": "escalate_to_human",
+        "arguments": "{\"execution_message\": \"Let me connect you with one of our team members.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\", \"transfer_number_extension\": null}",
+        "time_sec": 54.83,
+        "type": "transfer_call"
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 62.37245825195313,
+            "end": 63.109958251953124
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi.",
+        "words": [
+          {
+            "word": "Hi.",
+            "start": 64.789,
+            "end": 65.029
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 66.92495825195313,
+            "end": 67.40933325195313
+          },
+          {
+            "word": "I ",
+            "start": 67.40933325195313,
+            "end": 67.554125
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 67.68900000000001,
+            "end": 68.00899960000001
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "have a guest who is unable to find the WiFi password in the house manual and would like assistance with getting the password sent to their phone.",
+        "words": [
+          {
+            "word": "have ",
+            "start": 67.554125,
+            "end": 67.722875
+          },
+          {
+            "word": "a ",
+            "start": 67.722875,
+            "end": 67.79579174804688
+          },
+          {
+            "word": "guest ",
+            "start": 67.79579174804688,
+            "end": 67.95308325195313
+          },
+          {
+            "word": "who ",
+            "start": 67.95308325195313,
+            "end": 68.14683325195313
+          },
+          {
+            "word": "is ",
+            "start": 68.14683325195313,
+            "end": 68.34058325195312
+          },
+          {
+            "word": "unable ",
+            "start": 68.34058325195312,
+            "end": 68.49683325195312
+          },
+          {
+            "word": "to ",
+            "start": 68.49683325195312,
+            "end": 68.88433325195312
+          },
+          {
+            "word": "find ",
+            "start": 68.88433325195312,
+            "end": 69.00516674804688
+          },
+          {
+            "word": "the ",
+            "start": 69.00516674804688,
+            "end": 69.222875
+          },
+          {
+            "word": "WiFi ",
+            "start": 69.222875,
+            "end": 69.34370825195313
+          },
+          {
+            "word": "password ",
+            "start": 69.34370825195313,
+            "end": 69.82808325195313
+          },
+          {
+            "word": "in ",
+            "start": 69.82808325195313,
+            "end": 70.43225
+          },
+          {
+            "word": "the ",
+            "start": 70.43225,
+            "end": 70.55308325195313
+          },
+          {
+            "word": "house ",
+            "start": 70.55308325195313,
+            "end": 70.67391674804688
+          },
+          {
+            "word": "manual ",
+            "start": 70.67391674804688,
+            "end": 70.92808325195313
+          },
+          {
+            "word": "and ",
+            "start": 70.92808325195313,
+            "end": 71.751
+          },
+          {
+            "word": "would ",
+            "start": 71.751,
+            "end": 71.95620825195313
+          },
+          {
+            "word": "like ",
+            "start": 71.95620825195313,
+            "end": 72.14995825195312
+          },
+          {
+            "word": "assistance ",
+            "start": 72.14995825195312,
+            "end": 72.17391674804688
+          },
+          {
+            "word": "with ",
+            "start": 72.17391674804688,
+            "end": 72.35516674804687
+          },
+          {
+            "word": "getting ",
+            "start": 72.35516674804687,
+            "end": 72.91141674804688
+          },
+          {
+            "word": "the ",
+            "start": 72.91141674804688,
+            "end": 73.10516674804687
+          },
+          {
+            "word": "password ",
+            "start": 73.10516674804687,
+            "end": 73.38329174804687
+          },
+          {
+            "word": "sent ",
+            "start": 73.38329174804687,
+            "end": 73.491625
+          },
+          {
+            "word": "to ",
+            "start": 73.491625,
+            "end": 74.12079174804687
+          },
+          {
+            "word": "their ",
+            "start": 74.12079174804687,
+            "end": 74.38745825195312
+          },
+          {
+            "word": "phone.",
+            "start": 74.38745825195312,
+            "end": 74.51975
+          }
+        ]
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "e25ea62b6b9ba8e1",
+        "successful": true,
+        "content": "{\"status\": \"transferred successfully\"}",
+        "time_sec": 75.68
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "call_transfer",
+    "transfer_destination": "[PHONE_NUMBER_REDACTED]",
+    "latency": {
+      "llm": {
+        "p99": 2185.539999999999,
+        "min": 2,
+        "max": 2269,
+        "p90": 1434.4000000000005,
+        "num": 7,
+        "values": [
+          2,
+          739,
+          2269,
+          878,
+          608,
+          831,
+          872
+        ],
+        "p50": 831,
+        "p95": 1851.699999999999
+      },
+      "e2e": {
+        "p99": 3830.37,
+        "min": 1348,
+        "max": 3846,
+        "p90": 3689.7000000000003,
+        "num": 4,
+        "values": [
+          1461.0009765625,
+          3325,
+          1348,
+          3846
+        ],
+        "p50": 2393.00048828125,
+        "p95": 3767.85
+      },
+      "tts": {
+        "p99": 336.96,
+        "min": 167,
+        "max": 340,
+        "p90": 309.59999999999997,
+        "num": 9,
+        "values": [
+          278,
+          302,
+          288,
+          279,
+          168,
+          238,
+          167,
+          245,
+          340
+        ],
+        "p50": 278,
+        "p95": 324.8
+      },
+      "knowledge_base": {
+        "p99": 195.51999999999995,
+        "min": 102,
+        "max": 202,
+        "p90": 146.4,
+        "num": 13,
+        "values": [
+          202,
+          148,
+          117,
+          107,
+          127,
+          113,
+          109,
+          129,
+          140,
+          114,
+          102,
+          110,
+          130
+        ],
+        "p50": 117,
+        "p95": 169.5999999999999
+      },
+      "asr": {
+        "p99": 66.8998140000002,
+        "min": 9.999600000002829,
+        "max": 70,
+        "p90": 50.00009499999978,
+        "num": 32,
+        "values": [
+          19.999799999999595,
+          19.999700000001212,
+          29.999499999999898,
+          70,
+          39.999799999999595,
+          59.999400000000605,
+          39.999299999999494,
+          40.00089999999909,
+          20.000500000000102,
+          40.0002999999997,
+          40.0007999999998,
+          30.00040000000081,
+          10.001499999998487,
+          50.00014999999985,
+          20.000899999999092,
+          50.001399999997375,
+          9.999600000002829,
+          10.000150000003487,
+          19.99949999999808,
+          20.000299999999697,
+          20.000800000001618,
+          49.99950000000172,
+          49.99959999999919,
+          40.00014999999985,
+          29.998999999999796,
+          29.99949999999808,
+          29.998860000003333,
+          29.99960000000283,
+          29.99825000000419,
+          30.001500000005763,
+          40.00014999999985,
+          30.002000000000407
+        ],
+        "p50": 30.00000000000182,
+        "p95": 54.50049999999882
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2569298,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 8.8666667
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 7.0933333
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 2.3000000000000003
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.6333333
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.6333333
+        }
+      ],
+      "combined_cost": 19.5266666,
+      "total_duration_seconds": 76
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Guest called asking for the WiFi password and said they saw a puppy in the apartment. AI agent could not access the password, offered to text it but lacked the password in system, and escalated the call to human support who accepted the transfer. No resolution on password before transfer.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": true,
+        "action_details": "Send WiFi password to guest",
+        "action_required": true,
+        "subject": "Unable to find WiFi password"
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        4504,
+        4659,
+        4670,
+        4721,
+        4726,
+        4730,
+        4730,
+        4737,
+        4794,
+        4044
+      ],
+      "average": 4631.5,
+      "num_requests": 10
+    },
+    "tool_calls": [
+      {
+        "tool_call_id": "9ef80be31a87c0a5",
+        "name": "transition_to_call_transfers",
+        "start_time_sec": 50.722
+      },
+      {
+        "name": "escalate_to_human",
+        "start_time_sec": 54.83,
+        "tool_call_id": "e25ea62b6b9ba8e1",
+        "type": "transfer_call",
+        "latency_ms": 20850.000000000007,
+        "success": true
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA5c0faaa43282d7132a2ee248aca41f91"
+    }
+  }
+}

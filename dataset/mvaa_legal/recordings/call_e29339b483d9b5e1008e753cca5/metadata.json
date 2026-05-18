@@ -1,0 +1,380 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_e29339b483d9b5e1008e753cca5",
+    "call_type": "phone_call",
+    "agent_id": "agent_da956ae9f9a5e5b1ffd122f44d",
+    "agent_version": 9,
+    "agent_name": "(Inbound) At Fault Driver Caller - MVAA app",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ==",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA2765d15f23a473c04472ab7f993ce2d8",
+      "caseNumber": "123",
+      "accidentDate": "18th November",
+      "clientDriverName": "Example1",
+      "atFaultDriverName": "Example2",
+      "summary": "The agent [PERSON_REDACTED] from MVAA Legal greeted the user and initiated the call. There is no further information about the user's response or the call's progression."
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ==",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA2765d15f23a473c04472ab7f993ce2d8"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1765152651401,
+    "end_timestamp": 1765152663058,
+    "duration_ms": 11657,
+    "transcript": "Agent: Hey, this is [PERSON_REDACTED] from M V A A legal. How are you doing today ?\nUser: Thank you.\nAgent: I \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. How are you doing today ?",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.471697998046875,
+            "end": 0.7235849609375
+          },
+          {
+            "word": "this ",
+            "start": 0.7235849609375,
+            "end": 0.91037744140625
+          },
+          {
+            "word": "is ",
+            "start": 0.91037744140625,
+            "end": 0.997169921875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.997169921875,
+            "end": 1.282075439453125
+          },
+          {
+            "word": "from ",
+            "start": 1.282075439453125,
+            "end": 1.369811279296875
+          },
+          {
+            "word": "M ",
+            "start": 1.369811279296875,
+            "end": 1.49056591796875
+          },
+          {
+            "word": "V ",
+            "start": 1.49056591796875,
+            "end": 1.58867919921875
+          },
+          {
+            "word": "A ",
+            "start": 1.58867919921875,
+            "end": 1.742452880859375
+          },
+          {
+            "word": "A ",
+            "start": 1.742452880859375,
+            "end": 1.88490576171875
+          },
+          {
+            "word": "legal. ",
+            "start": 1.88490576171875,
+            "end": 1.9726416015625
+          },
+          {
+            "word": "How ",
+            "start": 2.558146240234375,
+            "end": 2.70059912109375
+          },
+          {
+            "word": "are ",
+            "start": 2.70059912109375,
+            "end": 2.7883349609375
+          },
+          {
+            "word": "you ",
+            "start": 2.7883349609375,
+            "end": 2.87607080078125
+          },
+          {
+            "word": "doing ",
+            "start": 2.87607080078125,
+            "end": 3.073240478515625
+          },
+          {
+            "word": "today ",
+            "start": 3.073240478515625,
+            "end": 3.3911650390625
+          },
+          {
+            "word": "?",
+            "start": 3.3911650390625,
+            "end": 3.56663671875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Thank you.",
+        "words": [
+          {
+            "word": "Thank ",
+            "start": 6.707,
+            "end": 7.106999999999999
+          },
+          {
+            "word": "you.",
+            "start": 7.106999999999999,
+            "end": 7.3469997
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "I ",
+        "words": [
+          {
+            "word": "I ",
+            "start": 11.261697998046875,
+            "end": 11.371132080078125
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. How are you doing today ?",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.471697998046875,
+            "end": 0.7235849609375
+          },
+          {
+            "word": "this ",
+            "start": 0.7235849609375,
+            "end": 0.91037744140625
+          },
+          {
+            "word": "is ",
+            "start": 0.91037744140625,
+            "end": 0.997169921875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.997169921875,
+            "end": 1.282075439453125
+          },
+          {
+            "word": "from ",
+            "start": 1.282075439453125,
+            "end": 1.369811279296875
+          },
+          {
+            "word": "M ",
+            "start": 1.369811279296875,
+            "end": 1.49056591796875
+          },
+          {
+            "word": "V ",
+            "start": 1.49056591796875,
+            "end": 1.58867919921875
+          },
+          {
+            "word": "A ",
+            "start": 1.58867919921875,
+            "end": 1.742452880859375
+          },
+          {
+            "word": "A ",
+            "start": 1.742452880859375,
+            "end": 1.88490576171875
+          },
+          {
+            "word": "legal. ",
+            "start": 1.88490576171875,
+            "end": 1.9726416015625
+          },
+          {
+            "word": "How ",
+            "start": 2.558146240234375,
+            "end": 2.70059912109375
+          },
+          {
+            "word": "are ",
+            "start": 2.70059912109375,
+            "end": 2.7883349609375
+          },
+          {
+            "word": "you ",
+            "start": 2.7883349609375,
+            "end": 2.87607080078125
+          },
+          {
+            "word": "doing ",
+            "start": 2.87607080078125,
+            "end": 3.073240478515625
+          },
+          {
+            "word": "today ",
+            "start": 3.073240478515625,
+            "end": 3.3911650390625
+          },
+          {
+            "word": "?",
+            "start": 3.3911650390625,
+            "end": 3.56663671875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Thank you.",
+        "words": [
+          {
+            "word": "Thank ",
+            "start": 6.707,
+            "end": 7.106999999999999
+          },
+          {
+            "word": "you.",
+            "start": 7.106999999999999,
+            "end": 7.3469997
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "I ",
+        "words": [
+          {
+            "word": "I ",
+            "start": 11.261697998046875,
+            "end": 11.371132080078125
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 708,
+        "p90": 1272.8,
+        "p95": 1343.3999999999999,
+        "p99": 1399.8799999999999,
+        "min": 2,
+        "max": 1414,
+        "num": 2,
+        "values": [
+          2,
+          1414
+        ]
+      },
+      "e2e": {
+        "p50": 3893.000244140625,
+        "p90": 3893.000244140625,
+        "p95": 3893.000244140625,
+        "p99": 3893.000244140625,
+        "min": 3893.000244140625,
+        "max": 3893.000244140625,
+        "num": 1,
+        "values": [
+          3893.000244140625
+        ]
+      },
+      "tts": {
+        "p50": 407.5,
+        "p90": 413.5,
+        "p95": 414.25,
+        "p99": 414.85,
+        "min": 400,
+        "max": 415,
+        "num": 2,
+        "values": [
+          415,
+          400
+        ]
+      },
+      "asr": {
+        "p50": 9.99999999999909,
+        "p90": 9.99999999999909,
+        "p95": 9.99999999999909,
+        "p99": 9.99999999999909,
+        "min": 9.99999999999909,
+        "max": 9.99999999999909,
+        "num": 1,
+        "values": [
+          9.99999999999909
+        ]
+      }
+    },
+    "metadata": {
+      "source": "heya_inbound",
+      "type": "[PERSON_REDACTED]",
+      "contactId": "ff97858e-6b42-43b2-b22b-951c1b7fc4ea",
+      "campaignName": "Call At Fault Drivers",
+      "phoneNumberId": "50e6cca9-706e-4c40-aba8-c9938c2d03f6",
+      "campaignId": "27b18c01-0850-4609-a6e0-66289ce164a1"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 1.4
+        },
+        {
+          "product": "gpt_5",
+          "unit_price": 0.0666667,
+          "cost": 0.8
+        }
+      ],
+      "total_duration_seconds": 12,
+      "total_duration_unit_price": 0.1833333,
+      "combined_cost": 2.2
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated by the agent, [PERSON_REDACTED] from MVAA Legal, who greeted the user and asked how they were doing. The user responded briefly with 'Thank you,' but the call transcript ends abruptly without further interaction or task completion.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {}
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        3029
+      ],
+      "average": 3029,
+      "num_requests": 1
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA2765d15f23a473c04472ab7f993ce2d8"
+    }
+  }
+}

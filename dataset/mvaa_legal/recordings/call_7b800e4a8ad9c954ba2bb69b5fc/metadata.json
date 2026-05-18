@@ -1,0 +1,1301 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_7b800e4a8ad9c954ba2bb69b5fc",
+    "call_type": "phone_call",
+    "agent_id": "agent_8fb2cb8871f7bf640534f0607a",
+    "agent_version": 23,
+    "agent_name": "(Outbound) At Fault Driver Caller - MVAA app",
+    "retell_llm_dynamic_variables": {
+      "caseNumber": "123",
+      "accidentDate": "18th November",
+      "clientDriverName": "Example1",
+      "atFaultDriverName": "Example2"
+    },
+    "custom_sip_headers": {
+      "X-RetellAI-Direction": "Outbound",
+      "X-RetellAI-CallId": "call_7b800e4a8ad9c954ba2bb69b5fc",
+      "X-RetellAI-OrgId": "org_i1h8Bwbno3V1RXUB",
+      "Route": "<sip:[IP_ADDRESS_REDACTED];lr>"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1768794793855,
+    "end_timestamp": 1768794832928,
+    "duration_ms": 39073,
+    "transcript": "Agent: Hey, this is [PERSON_REDACTED] from M V A A legal. \nUser: Six \nAgent: Am I speaking \nUser: one four one zero zero. Eight. Two. One.\nUser: Six nine.\nUser: available right now. Please leave a detailed message after the tone. When you have finished recording, you may hang up, or press one for more options.\nAgent: \"Hi, this is [PERSON_REDACTED] calling from MVAA Legal. I'm trying to reach [PERSON_REDACTED] regarding a car accident that occurred on 18th November. I just need to collect some insurance details. When you get a chance, please give us a call back on [PHONE_NUMBER_REDACTED]. Thanks so much, and I hope you're doing well. Take care!\"\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. ",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.573697998046875,
+            "end": 0.770867919921875
+          },
+          {
+            "word": "this ",
+            "start": 0.770867919921875,
+            "end": 0.946339599609375
+          },
+          {
+            "word": "is ",
+            "start": 0.946339599609375,
+            "end": 1.055773681640625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.055773681640625,
+            "end": 1.352
+          },
+          {
+            "word": "from ",
+            "start": 1.352,
+            "end": 1.4284150390625
+          },
+          {
+            "word": "M ",
+            "start": 1.4284150390625,
+            "end": 1.559547119140625
+          },
+          {
+            "word": "V ",
+            "start": 1.559547119140625,
+            "end": 1.756717041015625
+          },
+          {
+            "word": "A ",
+            "start": 1.756717041015625,
+            "end": 1.932188720703125
+          },
+          {
+            "word": "A ",
+            "start": 1.932188720703125,
+            "end": 2.031245361328125
+          },
+          {
+            "word": "legal. ",
+            "start": 2.031245361328125,
+            "end": 2.151056640625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Six ",
+        "words": [
+          {
+            "word": "Six ",
+            "start": 2.4119999,
+            "end": 2.732
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Am I speaking ",
+        "words": [
+          {
+            "word": "Am ",
+            "start": 2.6978544921875,
+            "end": 2.829929931640625
+          },
+          {
+            "word": "I ",
+            "start": 2.829929931640625,
+            "end": 2.90634521484375
+          },
+          {
+            "word": "speaking ",
+            "start": 2.90634521484375,
+            "end": 3.201628173828125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "[PHONE_NUMBER_REDACTED]",
+        "words": [
+          {
+            "word": "one ",
+            "start": 3.102,
+            "end": 3.5020000000000002
+          },
+          {
+            "word": "four ",
+            "start": 3.982,
+            "end": 4.462
+          },
+          {
+            "word": "one ",
+            "start": 4.941999999999999,
+            "end": 5.342
+          },
+          {
+            "word": "zero ",
+            "start": 5.702,
+            "end": 6.1819999999999995
+          },
+          {
+            "word": "zero. ",
+            "start": 6.672,
+            "end": 7.151999999999999
+          },
+          {
+            "word": "Eight. ",
+            "start": 7.571999999999999,
+            "end": 8.052
+          },
+          {
+            "word": "Two. ",
+            "start": 8.362,
+            "end": 8.842001
+          },
+          {
+            "word": "One.",
+            "start": 9.122,
+            "end": 9.521999000000001
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Six nine.",
+        "words": [
+          {
+            "word": "Six ",
+            "start": 10.281999500000001,
+            "end": 10.602
+          },
+          {
+            "word": "nine.",
+            "start": 11.052,
+            "end": 11.372
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "available right now. Please leave a detailed message after the tone. When you have finished recording, you may hang up, or press one for more options.",
+        "words": [
+          {
+            "word": "available ",
+            "start": 12.332001,
+            "end": 12.812000000000001
+          },
+          {
+            "word": "right ",
+            "start": 12.812000000000001,
+            "end": 13.052
+          },
+          {
+            "word": "now. ",
+            "start": 13.052,
+            "end": 13.212
+          },
+          {
+            "word": "Please ",
+            "start": 13.542,
+            "end": 13.941999000000001
+          },
+          {
+            "word": "leave ",
+            "start": 13.941999000000001,
+            "end": 14.182
+          },
+          {
+            "word": "a ",
+            "start": 14.182,
+            "end": 14.342
+          },
+          {
+            "word": "detailed ",
+            "start": 14.342,
+            "end": 14.742
+          },
+          {
+            "word": "message ",
+            "start": 14.742,
+            "end": 15.141999
+          },
+          {
+            "word": "after ",
+            "start": 15.141999,
+            "end": 15.542
+          },
+          {
+            "word": "the ",
+            "start": 15.542,
+            "end": 15.622
+          },
+          {
+            "word": "tone. ",
+            "start": 15.622,
+            "end": 15.861999
+          },
+          {
+            "word": "When ",
+            "start": 16.162,
+            "end": 16.402
+          },
+          {
+            "word": "you ",
+            "start": 16.402,
+            "end": 16.562
+          },
+          {
+            "word": "have ",
+            "start": 16.562,
+            "end": 16.722
+          },
+          {
+            "word": "finished ",
+            "start": 16.722,
+            "end": 16.961999
+          },
+          {
+            "word": "recording, ",
+            "start": 16.961999,
+            "end": 17.602
+          },
+          {
+            "word": "you ",
+            "start": 17.602,
+            "end": 17.762
+          },
+          {
+            "word": "may ",
+            "start": 17.762,
+            "end": 17.922
+          },
+          {
+            "word": "hang ",
+            "start": 17.922,
+            "end": 18.162
+          },
+          {
+            "word": "up, ",
+            "start": 18.162,
+            "end": 18.562
+          },
+          {
+            "word": "or ",
+            "start": 18.562,
+            "end": 18.642
+          },
+          {
+            "word": "press ",
+            "start": 18.642,
+            "end": 18.881999
+          },
+          {
+            "word": "one ",
+            "start": 18.881999,
+            "end": 19.122
+          },
+          {
+            "word": "for ",
+            "start": 19.122,
+            "end": 19.282
+          },
+          {
+            "word": "more ",
+            "start": 19.282,
+            "end": 19.522000000000002
+          },
+          {
+            "word": "options.",
+            "start": 19.522000000000002,
+            "end": 19.682000000000002
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "\"Hi, this is [PERSON_REDACTED] calling from MVAA Legal. I'm trying to reach [PERSON_REDACTED] regarding a car accident that occurred on 18th November. I just need to collect some insurance details. When you get a chance, please give us a call back on [PHONE_NUMBER_REDACTED]. Thanks so much, and I hope you're doing well. Take care!\"",
+        "words": [
+          {
+            "word": "\"Hi, ",
+            "start": 21.048697998046876,
+            "end": 21.29020751953125
+          },
+          {
+            "word": "this ",
+            "start": 21.29020751953125,
+            "end": 21.48737744140625
+          },
+          {
+            "word": "is ",
+            "start": 21.48737744140625,
+            "end": 21.574169921875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 21.574169921875,
+            "end": 21.870396240234374
+          },
+          {
+            "word": "calling ",
+            "start": 21.870396240234374,
+            "end": 21.99115087890625
+          },
+          {
+            "word": "from ",
+            "start": 21.99115087890625,
+            "end": 22.16662255859375
+          },
+          {
+            "word": "MVAA ",
+            "start": 22.16662255859375,
+            "end": 22.34209423828125
+          },
+          {
+            "word": "Legal. ",
+            "start": 22.34209423828125,
+            "end": 22.834547119140623
+          },
+          {
+            "word": "I'm ",
+            "start": 23.44943798828125,
+            "end": 23.62490966796875
+          },
+          {
+            "word": "trying ",
+            "start": 23.62490966796875,
+            "end": 23.898494384765623
+          },
+          {
+            "word": "to ",
+            "start": 23.898494384765623,
+            "end": 24.019249267578125
+          },
+          {
+            "word": "reach ",
+            "start": 24.019249267578125,
+            "end": 24.22773974609375
+          },
+          {
+            "word": "Example2 ",
+            "start": 24.22773974609375,
+            "end": 24.655098388671874
+          },
+          {
+            "word": "regarding ",
+            "start": 24.655098388671874,
+            "end": 24.939060546875
+          },
+          {
+            "word": "a ",
+            "start": 24.939060546875,
+            "end": 25.410758544921876
+          },
+          {
+            "word": "car ",
+            "start": 25.410758544921876,
+            "end": 25.520192626953126
+          },
+          {
+            "word": "accident ",
+            "start": 25.520192626953126,
+            "end": 25.8154755859375
+          },
+          {
+            "word": "that ",
+            "start": 25.8154755859375,
+            "end": 26.209815185546876
+          },
+          {
+            "word": "occurred ",
+            "start": 26.209815185546876,
+            "end": 26.35226806640625
+          },
+          {
+            "word": "on ",
+            "start": 26.35226806640625,
+            "end": 27.907928466796875
+          },
+          {
+            "word": "18th ",
+            "start": 27.907928466796875,
+            "end": 28.082456787109376
+          },
+          {
+            "word": "November. ",
+            "start": 28.082456787109376,
+            "end": 28.2145322265625
+          },
+          {
+            "word": "I ",
+            "start": 29.5446044921875,
+            "end": 29.665359375
+          },
+          {
+            "word": "just ",
+            "start": 29.665359375,
+            "end": 29.80781201171875
+          },
+          {
+            "word": "need ",
+            "start": 29.80781201171875,
+            "end": 29.938944091796873
+          },
+          {
+            "word": "to ",
+            "start": 29.938944091796873,
+            "end": 30.026679931640626
+          },
+          {
+            "word": "collect ",
+            "start": 30.026679931640626,
+            "end": 30.268189453125
+          },
+          {
+            "word": "some ",
+            "start": 30.268189453125,
+            "end": 30.43234033203125
+          },
+          {
+            "word": "insurance ",
+            "start": 30.43234033203125,
+            "end": 30.848378173828124
+          },
+          {
+            "word": "details. ",
+            "start": 30.848378173828124,
+            "end": 31.60403857421875
+          },
+          {
+            "word": "When ",
+            "start": 31.6488544921875,
+            "end": 31.802628173828126
+          },
+          {
+            "word": "you ",
+            "start": 31.802628173828126,
+            "end": 31.91206201171875
+          },
+          {
+            "word": "get ",
+            "start": 31.91206201171875,
+            "end": 32.03281689453125
+          },
+          {
+            "word": "a ",
+            "start": 32.03281689453125,
+            "end": 32.0979111328125
+          },
+          {
+            "word": "chance, ",
+            "start": 32.0979111328125,
+            "end": 32.43753369140625
+          },
+          {
+            "word": "please ",
+            "start": 32.43753369140625,
+            "end": 32.71206201171875
+          },
+          {
+            "word": "give ",
+            "start": 32.71206201171875,
+            "end": 32.86489233398437
+          },
+          {
+            "word": "us ",
+            "start": 32.86489233398437,
+            "end": 32.9960244140625
+          },
+          {
+            "word": "a ",
+            "start": 32.9960244140625,
+            "end": 33.06206201171875
+          },
+          {
+            "word": "call ",
+            "start": 33.06206201171875,
+            "end": 33.270552734375
+          },
+          {
+            "word": "back ",
+            "start": 33.270552734375,
+            "end": 33.55545825195313
+          },
+          {
+            "word": "on ",
+            "start": 33.55545825195313,
+            "end": 33.78470361328125
+          },
+          {
+            "word": "[PHONE_NUMBER_REDACTED]. ",
+            "start": 33.78470361328125,
+            "end": 34.1469677734375
+          },
+          {
+            "word": "Thanks ",
+            "start": 36.6489794921875,
+            "end": 36.879168212890626
+          },
+          {
+            "word": "so ",
+            "start": 36.879168212890626,
+            "end": 37.01124365234375
+          },
+          {
+            "word": "much, ",
+            "start": 37.01124365234375,
+            "end": 37.23011157226563
+          },
+          {
+            "word": "and ",
+            "start": 37.23011157226563,
+            "end": 37.3499228515625
+          },
+          {
+            "word": "I ",
+            "start": 37.3499228515625,
+            "end": 37.415960693359374
+          },
+          {
+            "word": "hope ",
+            "start": 37.415960693359374,
+            "end": 37.55841357421875
+          },
+          {
+            "word": "you're ",
+            "start": 37.55841357421875,
+            "end": 37.71218701171875
+          },
+          {
+            "word": "doing ",
+            "start": 37.71218701171875,
+            "end": 37.90935693359375
+          },
+          {
+            "word": "well. ",
+            "start": 37.90935693359375,
+            "end": 38.31407397460937
+          },
+          {
+            "word": "Take ",
+            "start": 38.3712294921875,
+            "end": 38.60141821289063
+          },
+          {
+            "word": "care!\"",
+            "start": 38.60141821289063,
+            "end": 39.02877661132813
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. ",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.573697998046875,
+            "end": 0.770867919921875
+          },
+          {
+            "word": "this ",
+            "start": 0.770867919921875,
+            "end": 0.946339599609375
+          },
+          {
+            "word": "is ",
+            "start": 0.946339599609375,
+            "end": 1.055773681640625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.055773681640625,
+            "end": 1.352
+          },
+          {
+            "word": "from ",
+            "start": 1.352,
+            "end": 1.4284150390625
+          },
+          {
+            "word": "M ",
+            "start": 1.4284150390625,
+            "end": 1.559547119140625
+          },
+          {
+            "word": "V ",
+            "start": 1.559547119140625,
+            "end": 1.756717041015625
+          },
+          {
+            "word": "A ",
+            "start": 1.756717041015625,
+            "end": 1.932188720703125
+          },
+          {
+            "word": "A ",
+            "start": 1.932188720703125,
+            "end": 2.031245361328125
+          },
+          {
+            "word": "legal. ",
+            "start": 2.031245361328125,
+            "end": 2.151056640625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Six ",
+        "words": [
+          {
+            "word": "Six ",
+            "start": 2.4119999,
+            "end": 2.732
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Am I speaking ",
+        "words": [
+          {
+            "word": "Am ",
+            "start": 2.6978544921875,
+            "end": 2.829929931640625
+          },
+          {
+            "word": "I ",
+            "start": 2.829929931640625,
+            "end": 2.90634521484375
+          },
+          {
+            "word": "speaking ",
+            "start": 2.90634521484375,
+            "end": 3.201628173828125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "[PHONE_NUMBER_REDACTED]",
+        "words": [
+          {
+            "word": "one ",
+            "start": 3.102,
+            "end": 3.5020000000000002
+          },
+          {
+            "word": "four ",
+            "start": 3.982,
+            "end": 4.462
+          },
+          {
+            "word": "one ",
+            "start": 4.941999999999999,
+            "end": 5.342
+          },
+          {
+            "word": "zero ",
+            "start": 5.702,
+            "end": 6.1819999999999995
+          },
+          {
+            "word": "zero. ",
+            "start": 6.672,
+            "end": 7.151999999999999
+          },
+          {
+            "word": "Eight. ",
+            "start": 7.571999999999999,
+            "end": 8.052
+          },
+          {
+            "word": "Two. ",
+            "start": 8.362,
+            "end": 8.842001
+          },
+          {
+            "word": "One.",
+            "start": 9.122,
+            "end": 9.521999000000001
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Six nine.",
+        "words": [
+          {
+            "word": "Six ",
+            "start": 10.281999500000001,
+            "end": 10.602
+          },
+          {
+            "word": "nine.",
+            "start": 11.052,
+            "end": 11.372
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "available right now. Please leave a detailed message after the tone. When you have finished recording, you may hang up, or press one for more options.",
+        "words": [
+          {
+            "word": "available ",
+            "start": 12.332001,
+            "end": 12.812000000000001
+          },
+          {
+            "word": "right ",
+            "start": 12.812000000000001,
+            "end": 13.052
+          },
+          {
+            "word": "now. ",
+            "start": 13.052,
+            "end": 13.212
+          },
+          {
+            "word": "Please ",
+            "start": 13.542,
+            "end": 13.941999000000001
+          },
+          {
+            "word": "leave ",
+            "start": 13.941999000000001,
+            "end": 14.182
+          },
+          {
+            "word": "a ",
+            "start": 14.182,
+            "end": 14.342
+          },
+          {
+            "word": "detailed ",
+            "start": 14.342,
+            "end": 14.742
+          },
+          {
+            "word": "message ",
+            "start": 14.742,
+            "end": 15.141999
+          },
+          {
+            "word": "after ",
+            "start": 15.141999,
+            "end": 15.542
+          },
+          {
+            "word": "the ",
+            "start": 15.542,
+            "end": 15.622
+          },
+          {
+            "word": "tone. ",
+            "start": 15.622,
+            "end": 15.861999
+          },
+          {
+            "word": "When ",
+            "start": 16.162,
+            "end": 16.402
+          },
+          {
+            "word": "you ",
+            "start": 16.402,
+            "end": 16.562
+          },
+          {
+            "word": "have ",
+            "start": 16.562,
+            "end": 16.722
+          },
+          {
+            "word": "finished ",
+            "start": 16.722,
+            "end": 16.961999
+          },
+          {
+            "word": "recording, ",
+            "start": 16.961999,
+            "end": 17.602
+          },
+          {
+            "word": "you ",
+            "start": 17.602,
+            "end": 17.762
+          },
+          {
+            "word": "may ",
+            "start": 17.762,
+            "end": 17.922
+          },
+          {
+            "word": "hang ",
+            "start": 17.922,
+            "end": 18.162
+          },
+          {
+            "word": "up, ",
+            "start": 18.162,
+            "end": 18.562
+          },
+          {
+            "word": "or ",
+            "start": 18.562,
+            "end": 18.642
+          },
+          {
+            "word": "press ",
+            "start": 18.642,
+            "end": 18.881999
+          },
+          {
+            "word": "one ",
+            "start": 18.881999,
+            "end": 19.122
+          },
+          {
+            "word": "for ",
+            "start": 19.122,
+            "end": 19.282
+          },
+          {
+            "word": "more ",
+            "start": 19.282,
+            "end": 19.522000000000002
+          },
+          {
+            "word": "options.",
+            "start": 19.522000000000002,
+            "end": 19.682000000000002
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "\"Hi, this is [PERSON_REDACTED] calling from MVAA Legal. I'm trying to reach [PERSON_REDACTED] regarding a car accident that occurred on 18th November. I just need to collect some insurance details. When you get a chance, please give us a call back on [PHONE_NUMBER_REDACTED]. Thanks so much, and I hope you're doing well. Take care!\"",
+        "words": [
+          {
+            "word": "\"Hi, ",
+            "start": 21.048697998046876,
+            "end": 21.29020751953125
+          },
+          {
+            "word": "this ",
+            "start": 21.29020751953125,
+            "end": 21.48737744140625
+          },
+          {
+            "word": "is ",
+            "start": 21.48737744140625,
+            "end": 21.574169921875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 21.574169921875,
+            "end": 21.870396240234374
+          },
+          {
+            "word": "calling ",
+            "start": 21.870396240234374,
+            "end": 21.99115087890625
+          },
+          {
+            "word": "from ",
+            "start": 21.99115087890625,
+            "end": 22.16662255859375
+          },
+          {
+            "word": "MVAA ",
+            "start": 22.16662255859375,
+            "end": 22.34209423828125
+          },
+          {
+            "word": "Legal. ",
+            "start": 22.34209423828125,
+            "end": 22.834547119140623
+          },
+          {
+            "word": "I'm ",
+            "start": 23.44943798828125,
+            "end": 23.62490966796875
+          },
+          {
+            "word": "trying ",
+            "start": 23.62490966796875,
+            "end": 23.898494384765623
+          },
+          {
+            "word": "to ",
+            "start": 23.898494384765623,
+            "end": 24.019249267578125
+          },
+          {
+            "word": "reach ",
+            "start": 24.019249267578125,
+            "end": 24.22773974609375
+          },
+          {
+            "word": "Example2 ",
+            "start": 24.22773974609375,
+            "end": 24.655098388671874
+          },
+          {
+            "word": "regarding ",
+            "start": 24.655098388671874,
+            "end": 24.939060546875
+          },
+          {
+            "word": "a ",
+            "start": 24.939060546875,
+            "end": 25.410758544921876
+          },
+          {
+            "word": "car ",
+            "start": 25.410758544921876,
+            "end": 25.520192626953126
+          },
+          {
+            "word": "accident ",
+            "start": 25.520192626953126,
+            "end": 25.8154755859375
+          },
+          {
+            "word": "that ",
+            "start": 25.8154755859375,
+            "end": 26.209815185546876
+          },
+          {
+            "word": "occurred ",
+            "start": 26.209815185546876,
+            "end": 26.35226806640625
+          },
+          {
+            "word": "on ",
+            "start": 26.35226806640625,
+            "end": 27.907928466796875
+          },
+          {
+            "word": "18th ",
+            "start": 27.907928466796875,
+            "end": 28.082456787109376
+          },
+          {
+            "word": "November. ",
+            "start": 28.082456787109376,
+            "end": 28.2145322265625
+          },
+          {
+            "word": "I ",
+            "start": 29.5446044921875,
+            "end": 29.665359375
+          },
+          {
+            "word": "just ",
+            "start": 29.665359375,
+            "end": 29.80781201171875
+          },
+          {
+            "word": "need ",
+            "start": 29.80781201171875,
+            "end": 29.938944091796873
+          },
+          {
+            "word": "to ",
+            "start": 29.938944091796873,
+            "end": 30.026679931640626
+          },
+          {
+            "word": "collect ",
+            "start": 30.026679931640626,
+            "end": 30.268189453125
+          },
+          {
+            "word": "some ",
+            "start": 30.268189453125,
+            "end": 30.43234033203125
+          },
+          {
+            "word": "insurance ",
+            "start": 30.43234033203125,
+            "end": 30.848378173828124
+          },
+          {
+            "word": "details. ",
+            "start": 30.848378173828124,
+            "end": 31.60403857421875
+          },
+          {
+            "word": "When ",
+            "start": 31.6488544921875,
+            "end": 31.802628173828126
+          },
+          {
+            "word": "you ",
+            "start": 31.802628173828126,
+            "end": 31.91206201171875
+          },
+          {
+            "word": "get ",
+            "start": 31.91206201171875,
+            "end": 32.03281689453125
+          },
+          {
+            "word": "a ",
+            "start": 32.03281689453125,
+            "end": 32.0979111328125
+          },
+          {
+            "word": "chance, ",
+            "start": 32.0979111328125,
+            "end": 32.43753369140625
+          },
+          {
+            "word": "please ",
+            "start": 32.43753369140625,
+            "end": 32.71206201171875
+          },
+          {
+            "word": "give ",
+            "start": 32.71206201171875,
+            "end": 32.86489233398437
+          },
+          {
+            "word": "us ",
+            "start": 32.86489233398437,
+            "end": 32.9960244140625
+          },
+          {
+            "word": "a ",
+            "start": 32.9960244140625,
+            "end": 33.06206201171875
+          },
+          {
+            "word": "call ",
+            "start": 33.06206201171875,
+            "end": 33.270552734375
+          },
+          {
+            "word": "back ",
+            "start": 33.270552734375,
+            "end": 33.55545825195313
+          },
+          {
+            "word": "on ",
+            "start": 33.55545825195313,
+            "end": 33.78470361328125
+          },
+          {
+            "word": "[PHONE_NUMBER_REDACTED]. ",
+            "start": 33.78470361328125,
+            "end": 34.1469677734375
+          },
+          {
+            "word": "Thanks ",
+            "start": 36.6489794921875,
+            "end": 36.879168212890626
+          },
+          {
+            "word": "so ",
+            "start": 36.879168212890626,
+            "end": 37.01124365234375
+          },
+          {
+            "word": "much, ",
+            "start": 37.01124365234375,
+            "end": 37.23011157226563
+          },
+          {
+            "word": "and ",
+            "start": 37.23011157226563,
+            "end": 37.3499228515625
+          },
+          {
+            "word": "I ",
+            "start": 37.3499228515625,
+            "end": 37.415960693359374
+          },
+          {
+            "word": "hope ",
+            "start": 37.415960693359374,
+            "end": 37.55841357421875
+          },
+          {
+            "word": "you're ",
+            "start": 37.55841357421875,
+            "end": 37.71218701171875
+          },
+          {
+            "word": "doing ",
+            "start": 37.71218701171875,
+            "end": 37.90935693359375
+          },
+          {
+            "word": "well. ",
+            "start": 37.90935693359375,
+            "end": 38.31407397460937
+          },
+          {
+            "word": "Take ",
+            "start": 38.3712294921875,
+            "end": 38.60141821289063
+          },
+          {
+            "word": "care!\"",
+            "start": 38.60141821289063,
+            "end": 39.02877661132813
+          }
+        ]
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "voicemail_reached",
+    "latency": {
+      "llm": {
+        "p50": 6,
+        "p90": 6,
+        "p95": 6,
+        "p99": 6,
+        "min": 6,
+        "max": 6,
+        "num": 1,
+        "values": [
+          6
+        ]
+      },
+      "e2e": {
+        "p50": 1267.50048828125,
+        "p90": 1329.50009765625,
+        "p95": 1337.250048828125,
+        "p99": 1343.450009765625,
+        "min": 1190.0009765625,
+        "max": 1345,
+        "num": 2,
+        "values": [
+          1190.0009765625,
+          1345
+        ]
+      },
+      "tts": {
+        "p50": 252,
+        "p90": 426.40000000000003,
+        "p95": 462.69999999999993,
+        "p99": 491.73999999999995,
+        "min": 240,
+        "max": 499,
+        "num": 4,
+        "values": [
+          499,
+          240,
+          247,
+          257
+        ]
+      },
+      "asr": {
+        "p50": 20,
+        "p90": 40,
+        "p95": 42.50002500000028,
+        "p99": 49.99972000000071,
+        "min": 10,
+        "max": 50,
+        "num": 36,
+        "values": [
+          20,
+          10,
+          20,
+          10,
+          10,
+          10,
+          10,
+          10,
+          20,
+          10,
+          20,
+          10,
+          10,
+          50,
+          30,
+          20,
+          20,
+          19.999800000001414,
+          19.99959999999919,
+          20.00014999999985,
+          30.00000000000182,
+          29.999499999999898,
+          19.999400000000605,
+          20,
+          29.999499999999898,
+          29.998860000003333,
+          29.99960000000283,
+          30.000150000003487,
+          29.999000000003434,
+          40.0002999999997,
+          39.998999999999796,
+          39.99950000000172,
+          40,
+          30.00050000000192,
+          49.99920000000202,
+          40
+        ]
+      }
+    },
+    "metadata": {
+      "campaignRunId": "0d4e1ed3-7543-4c62-83fd-aa1f06ebe81b",
+      "source": "heya_outbound",
+      "type": "campaign-batch",
+      "campaignName": "Testing - At Fault Driver",
+      "contactId": "44015a34-58a0-47b0-9520-2661eb5324fa",
+      "campaignId": "a3e14c04-6ea2-4408-856d-7bd66c60d4f8"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 4.6666667
+        },
+        {
+          "product": "gpt_5",
+          "unit_price": 0.0666667,
+          "cost": 2.6666667
+        }
+      ],
+      "total_duration_seconds": 40,
+      "total_duration_unit_price": 0.1833333,
+      "combined_cost": 7.3333334
+    },
+    "call_analysis": {
+      "call_summary": "The agent [PERSON_REDACTED] from MVAA Legal attempted to reach a user named [PERSON_REDACTED] to collect insurance details related to a car accident on November 18th. The call went to voicemail, and the agent left a detailed message requesting a callback at the provided phone number.",
+      "in_voicemail": true,
+      "user_sentiment": "Neutral",
+      "call_successful": true,
+      "custom_analysis_data": {}
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "outbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAfa8f70668568b8eee29c199f3359a467"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_dc8600d28f5c40fda40bb46e2a7",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 24,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY0EMQnGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA6c3fe1fcb4de37d8bd22c4cd454790fe"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY0EMQnGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA6c3fe1fcb4de37d8bd22c4cd454790fe"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1767839638974,
+    "end_timestamp": 1767839639869,
+    "duration_ms": 895,
+    "transcript": "Agent: Hello, \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.387115478515625,
+            "end": 0.755384521484375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.387115478515625,
+            "end": 0.755384521484375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1,
+        "min": 1,
+        "max": 1,
+        "num": 1,
+        "values": [
+          1
+        ]
+      },
+      "tts": {
+        "p50": 331,
+        "p90": 331,
+        "p95": 331,
+        "p99": 331,
+        "min": 331,
+        "max": 331,
+        "num": 1,
+        "values": [
+          331
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.1166667
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 0.0666667
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.0083333
+        }
+      ],
+      "total_duration_seconds": 1,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 0.1916667
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated but no further conversation or information was exchanged between the user and the agent.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA6c3fe1fcb4de37d8bd22c4cd454790fe"
+    }
+  }
+}

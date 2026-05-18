@@ -1,0 +1,2545 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_acf2bd0ebe6e033331554e285ce",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 45,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"3:00 PM to 7:00 PM\", \"default_check_out_time\": \"10:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA211609b9e7dd872764e423d62cc6464c",
+      "lk-call-info": "[PERSON_REDACTED]",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp"
+    },
+    "collected_dynamic_variables": {
+      "previous_agent_state": "main",
+      "current_agent_state": "call_transfers"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA211609b9e7dd872764e423d62cc6464c",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "[PERSON_REDACTED]"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769644462877,
+    "end_timestamp": 1769644556299,
+    "duration_ms": 93422,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: Hi. I am looking at booking for the next three nights, I mean, my family. I'm just on Booking dot com, and I just had a few questions about firstly, the cot so that I could request a cot. Is that right?\nAgent: What is the best email address to send the cot request to? Baby cots and high chairs are available free of charge, and for Booking dot com stays you can arrange it by emailing [EMAIL_ADDRESS_REDACTED] before check in.\nUser: Okay. That doesn't answer my question. Am I allowed to get two cots?\nUser: the room? Or just the one?\nAgent: We can provide a baby cot free of charge, but I do not have information on whether two cots can be provided in one apartment. I can connect you with our team to confirm availability and set that up for you.\nUser: Thank you.\nAgent: Let me connect you with one of our team members.\nAgent: Hello.\nTransfer Target: Okay. Reception. How can I help you?\nAgent: Hello, I have a customer on the line who is booking a stay for three nights and wants to know if it is possible to have two baby cots in one apartment.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.968958251953125,
+            "end": 1.223125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.223125,
+            "end": 1.51375
+          },
+          {
+            "word": "to ",
+            "start": 1.51375,
+            "end": 1.658541748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.658541748046875,
+            "end": 1.984583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.984583251953125,
+            "end": 2.129375
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.129375,
+            "end": 2.372083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.159083251953125,
+            "end": 3.316375
+          },
+          {
+            "word": "name ",
+            "start": 3.316375,
+            "end": 3.510125
+          },
+          {
+            "word": "is ",
+            "start": 3.510125,
+            "end": 3.607
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.607,
+            "end": 4.029916748046875
+          },
+          {
+            "word": "- ",
+            "start": 4.029916748046875,
+            "end": 4.477833251953125
+          },
+          {
+            "word": "how ",
+            "start": 4.477833251953125,
+            "end": 4.622625
+          },
+          {
+            "word": "can ",
+            "start": 4.622625,
+            "end": 4.695541748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.695541748046875,
+            "end": 4.852833251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.852833251953125,
+            "end": 4.973666748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.973666748046875,
+            "end": 5.529916748046875
+          },
+          {
+            "word": "today?",
+            "start": 5.511833251953125,
+            "end": 5.511833251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. I am looking at booking for the next three nights, I mean, my family. I'm just on Booking dot com, and I just had a few questions about firstly, the cot so that I could request a cot. Is that right?",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 6.8099997,
+            "end": 7.13
+          },
+          {
+            "word": "I ",
+            "start": 8.14,
+            "end": 8.459999999999999
+          },
+          {
+            "word": "am ",
+            "start": 8.459999999999999,
+            "end": 8.700001
+          },
+          {
+            "word": "looking ",
+            "start": 8.700001,
+            "end": 9.02
+          },
+          {
+            "word": "at ",
+            "start": 9.02,
+            "end": 9.18
+          },
+          {
+            "word": "booking ",
+            "start": 9.18,
+            "end": 9.58
+          },
+          {
+            "word": "for ",
+            "start": 11.48,
+            "end": 11.72
+          },
+          {
+            "word": "the ",
+            "start": 11.72,
+            "end": 11.879999999999999
+          },
+          {
+            "word": "next ",
+            "start": 11.879999999999999,
+            "end": 12.04
+          },
+          {
+            "word": "three ",
+            "start": 12.04,
+            "end": 12.2799995
+          },
+          {
+            "word": "nights, ",
+            "start": 12.2799995,
+            "end": 12.68
+          },
+          {
+            "word": "I ",
+            "start": 12.68,
+            "end": 12.76
+          },
+          {
+            "word": "mean, ",
+            "start": 12.76,
+            "end": 12.92
+          },
+          {
+            "word": "my ",
+            "start": 12.92,
+            "end": 13.16
+          },
+          {
+            "word": "family. ",
+            "start": 13.16,
+            "end": 13.72
+          },
+          {
+            "word": "I'm ",
+            "start": 15.129999999999999,
+            "end": 15.45
+          },
+          {
+            "word": "just ",
+            "start": 15.45,
+            "end": 15.61
+          },
+          {
+            "word": "on ",
+            "start": 15.61,
+            "end": 15.77
+          },
+          {
+            "word": "Booking ",
+            "start": 15.77,
+            "end": 16.01
+          },
+          {
+            "word": "dot ",
+            "start": 16.01,
+            "end": 16.25
+          },
+          {
+            "word": "com, ",
+            "start": 16.25,
+            "end": 16.490000000000002
+          },
+          {
+            "word": "and ",
+            "start": 17.25,
+            "end": 17.490000000000002
+          },
+          {
+            "word": "I ",
+            "start": 18.810000000000002,
+            "end": 19.129999
+          },
+          {
+            "word": "just ",
+            "start": 19.129999,
+            "end": 19.369999
+          },
+          {
+            "word": "had ",
+            "start": 19.369999,
+            "end": 19.53
+          },
+          {
+            "word": "a ",
+            "start": 19.53,
+            "end": 19.610000000000003
+          },
+          {
+            "word": "few ",
+            "start": 19.610000000000003,
+            "end": 19.770000000000003
+          },
+          {
+            "word": "questions ",
+            "start": 19.770000000000003,
+            "end": 20.25
+          },
+          {
+            "word": "about ",
+            "start": 20.25,
+            "end": 20.57
+          },
+          {
+            "word": "firstly, ",
+            "start": 21.42,
+            "end": 21.980001
+          },
+          {
+            "word": "the ",
+            "start": 21.980001,
+            "end": 22.060001000000003
+          },
+          {
+            "word": "cot ",
+            "start": 22.060001000000003,
+            "end": 22.380000000000003
+          },
+          {
+            "word": "so ",
+            "start": 22.380000000000003,
+            "end": 22.62
+          },
+          {
+            "word": "that ",
+            "start": 22.62,
+            "end": 22.78
+          },
+          {
+            "word": "I ",
+            "start": 22.78,
+            "end": 22.860000000000003
+          },
+          {
+            "word": "could ",
+            "start": 22.860000000000003,
+            "end": 23.020000000000003
+          },
+          {
+            "word": "request ",
+            "start": 23.020000000000003,
+            "end": 23.42
+          },
+          {
+            "word": "a ",
+            "start": 23.42,
+            "end": 23.580000000000002
+          },
+          {
+            "word": "cot. ",
+            "start": 23.580000000000002,
+            "end": 23.900000000000002
+          },
+          {
+            "word": "Is ",
+            "start": 23.900000000000002,
+            "end": 24.060000000000002
+          },
+          {
+            "word": "that ",
+            "start": 24.060000000000002,
+            "end": 24.220001
+          },
+          {
+            "word": "right?",
+            "start": 24.220001,
+            "end": 24.380000000000003
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "What is the best email address to send the cot request to? Baby cots and high chairs are available free of charge, and for Booking dot com stays you can arrange it by emailing [EMAIL_ADDRESS_REDACTED] before check in.",
+        "words": [
+          {
+            "word": "What ",
+            "start": 25.947958251953125,
+            "end": 26.129208251953123
+          },
+          {
+            "word": "is ",
+            "start": 26.129208251953123,
+            "end": 26.250041748046876
+          },
+          {
+            "word": "the ",
+            "start": 26.250041748046876,
+            "end": 26.359416748046876
+          },
+          {
+            "word": "best ",
+            "start": 26.359416748046876,
+            "end": 26.625041748046876
+          },
+          {
+            "word": "email ",
+            "start": 26.625041748046876,
+            "end": 26.891708251953126
+          },
+          {
+            "word": "address ",
+            "start": 26.891708251953126,
+            "end": 27.000041748046876
+          },
+          {
+            "word": "to ",
+            "start": 27.000041748046876,
+            "end": 27.327125
+          },
+          {
+            "word": "send ",
+            "start": 27.327125,
+            "end": 27.435458251953126
+          },
+          {
+            "word": "the ",
+            "start": 27.435458251953126,
+            "end": 27.629208251953123
+          },
+          {
+            "word": "cot ",
+            "start": 27.629208251953123,
+            "end": 27.738583251953123
+          },
+          {
+            "word": "request ",
+            "start": 27.738583251953123,
+            "end": 27.956291748046876
+          },
+          {
+            "word": "to?",
+            "start": 27.956291748046876,
+            "end": 28.391708251953126
+          },
+          {
+            "word": " Baby ",
+            "start": 28.888041748046874,
+            "end": 29.239083251953126
+          },
+          {
+            "word": "cots ",
+            "start": 29.239083251953126,
+            "end": 29.541166748046876
+          },
+          {
+            "word": "and ",
+            "start": 29.541166748046876,
+            "end": 29.685958251953124
+          },
+          {
+            "word": "high ",
+            "start": 29.685958251953124,
+            "end": 29.903666748046874
+          },
+          {
+            "word": "chairs ",
+            "start": 29.903666748046874,
+            "end": 30.303666748046876
+          },
+          {
+            "word": "are ",
+            "start": 30.303666748046876,
+            "end": 30.484916748046874
+          },
+          {
+            "word": "available ",
+            "start": 30.484916748046874,
+            "end": 31.113041748046875
+          },
+          {
+            "word": "free ",
+            "start": 31.113041748046875,
+            "end": 31.403666748046874
+          },
+          {
+            "word": "of ",
+            "start": 31.403666748046874,
+            "end": 31.513041748046874
+          },
+          {
+            "word": "charge, ",
+            "start": 31.513041748046874,
+            "end": 32.020333251953126
+          },
+          {
+            "word": "and ",
+            "start": 32.020333251953126,
+            "end": 32.21408325195313
+          },
+          {
+            "word": "for ",
+            "start": 32.21408325195313,
+            "end": 32.347416748046875
+          },
+          {
+            "word": "Booking ",
+            "start": 32.347416748046875,
+            "end": 32.69741674804688
+          },
+          {
+            "word": "dot ",
+            "start": 32.69741674804688,
+            "end": 32.879708251953126
+          },
+          {
+            "word": "com ",
+            "start": 32.879708251953126,
+            "end": 33.00054174804688
+          },
+          {
+            "word": "stays ",
+            "start": 33.00054174804688,
+            "end": 33.170333251953124
+          },
+          {
+            "word": "you ",
+            "start": 33.170333251953124,
+            "end": 33.677625
+          },
+          {
+            "word": "can ",
+            "start": 33.677625,
+            "end": 33.82241674804688
+          },
+          {
+            "word": "arrange ",
+            "start": 33.82241674804688,
+            "end": 33.99220825195312
+          },
+          {
+            "word": "it ",
+            "start": 33.99220825195312,
+            "end": 34.379708251953126
+          },
+          {
+            "word": "by ",
+            "start": 34.379708251953126,
+            "end": 34.54845825195312
+          },
+          {
+            "word": "emailing ",
+            "start": 34.54845825195312,
+            "end": 34.778666748046874
+          },
+          {
+            "word": "[URL_REDACTED]unswick",
+            "start": 34.778666748046874,
+            "end": 35.29845825195312
+          },
+          {
+            "word": "@[URL_REDACTED] ",
+            "start": 36.852958251953126,
+            "end": 37.08316674804688
+          },
+          {
+            "word": "before ",
+            "start": 37.08316674804688,
+            "end": 38.376916748046874
+          },
+          {
+            "word": "check ",
+            "start": 38.376916748046874,
+            "end": 38.618583251953126
+          },
+          {
+            "word": "in.",
+            "start": 38.618583251953126,
+            "end": 38.84879174804688
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Okay. That doesn't answer my question. Am I allowed to get two cots?",
+        "words": [
+          {
+            "word": "Okay. ",
+            "start": 43.72,
+            "end": 44.6
+          },
+          {
+            "word": "That ",
+            "start": 44.919999999999995,
+            "end": 45.239999999999995
+          },
+          {
+            "word": "doesn't ",
+            "start": 45.239999999999995,
+            "end": 45.48
+          },
+          {
+            "word": "answer ",
+            "start": 45.48,
+            "end": 45.72
+          },
+          {
+            "word": "my ",
+            "start": 45.72,
+            "end": 45.879999999999995
+          },
+          {
+            "word": "question. ",
+            "start": 45.879999999999995,
+            "end": 46.12
+          },
+          {
+            "word": "Am ",
+            "start": 46.12,
+            "end": 46.28
+          },
+          {
+            "word": "I ",
+            "start": 46.28,
+            "end": 46.36
+          },
+          {
+            "word": "allowed ",
+            "start": 46.36,
+            "end": 46.6
+          },
+          {
+            "word": "to ",
+            "start": 46.6,
+            "end": 46.76
+          },
+          {
+            "word": "get ",
+            "start": 46.76,
+            "end": 46.839999999999996
+          },
+          {
+            "word": "two ",
+            "start": 46.839999999999996,
+            "end": 47.08
+          },
+          {
+            "word": "cots?",
+            "start": 47.08,
+            "end": 47.32
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "the room? Or just the one?",
+        "words": [
+          {
+            "word": "the ",
+            "start": 48.08,
+            "end": 48.4
+          },
+          {
+            "word": "room? ",
+            "start": 48.4,
+            "end": 49.04
+          },
+          {
+            "word": "Or ",
+            "start": 49.04,
+            "end": 49.199999999999996
+          },
+          {
+            "word": "just ",
+            "start": 49.66,
+            "end": 49.98
+          },
+          {
+            "word": "the ",
+            "start": 49.98,
+            "end": 50.14
+          },
+          {
+            "word": "one?",
+            "start": 50.14,
+            "end": 50.3
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "We can provide a baby cot free of charge, but I do not have information on whether two cots can be provided in one apartment. I can connect you with our team to confirm availability and set that up for you.",
+        "words": [
+          {
+            "word": "We ",
+            "start": 52.340958251953126,
+            "end": 52.49825
+          },
+          {
+            "word": "can ",
+            "start": 52.49825,
+            "end": 52.65554174804687
+          },
+          {
+            "word": "provide ",
+            "start": 52.65554174804687,
+            "end": 53.067
+          },
+          {
+            "word": "a ",
+            "start": 53.067,
+            "end": 53.151375
+          },
+          {
+            "word": "baby ",
+            "start": 53.151375,
+            "end": 53.381583251953124
+          },
+          {
+            "word": "cot ",
+            "start": 53.381583251953124,
+            "end": 53.4295
+          },
+          {
+            "word": "free ",
+            "start": 53.4295,
+            "end": 53.647208251953124
+          },
+          {
+            "word": "of ",
+            "start": 53.647208251953124,
+            "end": 53.85345825195313
+          },
+          {
+            "word": "charge, ",
+            "start": 53.85345825195313,
+            "end": 53.96179174804688
+          },
+          {
+            "word": "but ",
+            "start": 53.96179174804688,
+            "end": 54.73575
+          },
+          {
+            "word": "I ",
+            "start": 54.73575,
+            "end": 54.942
+          },
+          {
+            "word": "do ",
+            "start": 54.942,
+            "end": 55.026375
+          },
+          {
+            "word": "not ",
+            "start": 55.026375,
+            "end": 55.183666748046875
+          },
+          {
+            "word": "have ",
+            "start": 55.183666748046875,
+            "end": 55.340958251953126
+          },
+          {
+            "word": "information ",
+            "start": 55.340958251953126,
+            "end": 55.50970825195313
+          },
+          {
+            "word": "on ",
+            "start": 55.50970825195313,
+            "end": 56.07845825195312
+          },
+          {
+            "word": "whether ",
+            "start": 56.07845825195312,
+            "end": 56.162833251953124
+          },
+          {
+            "word": "two ",
+            "start": 56.162833251953124,
+            "end": 56.44095825195313
+          },
+          {
+            "word": "cots ",
+            "start": 56.44095825195313,
+            "end": 56.63470825195313
+          },
+          {
+            "word": "can ",
+            "start": 56.63470825195313,
+            "end": 56.901375
+          },
+          {
+            "word": "be ",
+            "start": 56.901375,
+            "end": 57.070125
+          },
+          {
+            "word": "provided ",
+            "start": 57.070125,
+            "end": 57.19095825195313
+          },
+          {
+            "word": "in ",
+            "start": 57.19095825195313,
+            "end": 57.67533325195313
+          },
+          {
+            "word": "one ",
+            "start": 57.67533325195313,
+            "end": 57.88054174804687
+          },
+          {
+            "word": "apartment.",
+            "start": 57.88054174804687,
+            "end": 58.06179174804687
+          },
+          {
+            "word": " I ",
+            "start": 58.89758325195312,
+            "end": 59.018416748046874
+          },
+          {
+            "word": "can ",
+            "start": 59.018416748046874,
+            "end": 59.19966674804687
+          },
+          {
+            "word": "connect ",
+            "start": 59.19966674804687,
+            "end": 59.51425
+          },
+          {
+            "word": "you ",
+            "start": 59.51425,
+            "end": 59.67154174804688
+          },
+          {
+            "word": "with ",
+            "start": 59.67154174804688,
+            "end": 59.852791748046876
+          },
+          {
+            "word": "our ",
+            "start": 59.852791748046876,
+            "end": 60.02154174804687
+          },
+          {
+            "word": "team ",
+            "start": 60.02154174804687,
+            "end": 60.28820825195312
+          },
+          {
+            "word": "to ",
+            "start": 60.28820825195312,
+            "end": 60.39654174804687
+          },
+          {
+            "word": "confirm ",
+            "start": 60.39654174804687,
+            "end": 60.77154174804687
+          },
+          {
+            "word": "availability ",
+            "start": 60.77154174804687,
+            "end": 61.48508325195313
+          },
+          {
+            "word": "and ",
+            "start": 61.48508325195313,
+            "end": 61.629875
+          },
+          {
+            "word": "set ",
+            "start": 61.629875,
+            "end": 61.81216674804688
+          },
+          {
+            "word": "that ",
+            "start": 61.81216674804688,
+            "end": 61.993416748046876
+          },
+          {
+            "word": "up ",
+            "start": 61.993416748046876,
+            "end": 62.11425
+          },
+          {
+            "word": "for ",
+            "start": 62.11425,
+            "end": 62.259041748046876
+          },
+          {
+            "word": "you.",
+            "start": 62.259041748046876,
+            "end": 62.658
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      },
+      {
+        "role": "user",
+        "content": "Thank you.",
+        "words": [
+          {
+            "word": "Thank ",
+            "start": 63.62,
+            "end": 63.86
+          },
+          {
+            "word": "you.",
+            "start": 63.86,
+            "end": 64.02000000000001
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 66.08095825195312,
+            "end": 66.25075
+          },
+          {
+            "word": "me ",
+            "start": 66.25075,
+            "end": 66.35908325195312
+          },
+          {
+            "word": "connect ",
+            "start": 66.35908325195312,
+            "end": 66.697625
+          },
+          {
+            "word": "you ",
+            "start": 66.697625,
+            "end": 66.903875
+          },
+          {
+            "word": "with ",
+            "start": 66.903875,
+            "end": 66.97575
+          },
+          {
+            "word": "one ",
+            "start": 66.97575,
+            "end": 67.09658325195312
+          },
+          {
+            "word": "of ",
+            "start": 67.09658325195312,
+            "end": 67.241375
+          },
+          {
+            "word": "our ",
+            "start": 67.241375,
+            "end": 67.33825
+          },
+          {
+            "word": "team ",
+            "start": 67.33825,
+            "end": 67.48408325195312
+          },
+          {
+            "word": "members.",
+            "start": 67.48408325195312,
+            "end": 67.71325
+          }
+        ],
+        "metadata": {
+          "response_id": 6
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 81.78045825195312,
+            "end": 82.47004174804688
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Okay. Reception. How can I help you?",
+        "words": [
+          {
+            "word": "Okay. ",
+            "start": 82.29899997,
+            "end": 82.77899989999999
+          },
+          {
+            "word": "Reception. ",
+            "start": 82.77899989999999,
+            "end": 83.259
+          },
+          {
+            "word": "How ",
+            "start": 83.259,
+            "end": 83.339
+          },
+          {
+            "word": "can ",
+            "start": 83.339,
+            "end": 83.499
+          },
+          {
+            "word": "I ",
+            "start": 83.499,
+            "end": 83.579
+          },
+          {
+            "word": "help ",
+            "start": 83.579,
+            "end": 83.73899979999999
+          },
+          {
+            "word": "you?",
+            "start": 83.73899979999999,
+            "end": 83.81899999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a customer on the line who is booking a stay for three nights and wants to know if it is possible to have two baby cots in one apartment.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 85.46895825195313,
+            "end": 85.92833325195312
+          },
+          {
+            "word": "I ",
+            "start": 85.92833325195312,
+            "end": 86.03770825195312
+          },
+          {
+            "word": "have ",
+            "start": 86.03770825195312,
+            "end": 86.195
+          },
+          {
+            "word": "a ",
+            "start": 86.195,
+            "end": 86.266875
+          },
+          {
+            "word": "customer ",
+            "start": 86.266875,
+            "end": 86.473125
+          },
+          {
+            "word": "on ",
+            "start": 86.473125,
+            "end": 86.98145825195313
+          },
+          {
+            "word": "the ",
+            "start": 86.98145825195313,
+            "end": 87.15020825195313
+          },
+          {
+            "word": "line ",
+            "start": 87.15020825195313,
+            "end": 87.27104174804687
+          },
+          {
+            "word": "who ",
+            "start": 87.27104174804687,
+            "end": 87.56166674804687
+          },
+          {
+            "word": "is ",
+            "start": 87.56166674804687,
+            "end": 87.73041674804688
+          },
+          {
+            "word": "booking ",
+            "start": 87.73041674804688,
+            "end": 87.87625
+          },
+          {
+            "word": "a ",
+            "start": 87.87625,
+            "end": 88.19083325195312
+          },
+          {
+            "word": "stay ",
+            "start": 88.19083325195312,
+            "end": 88.26270825195313
+          },
+          {
+            "word": "for ",
+            "start": 88.26270825195313,
+            "end": 88.56583325195312
+          },
+          {
+            "word": "three ",
+            "start": 88.56583325195312,
+            "end": 88.73458325195313
+          },
+          {
+            "word": "nights ",
+            "start": 88.73458325195313,
+            "end": 89.01270825195313
+          },
+          {
+            "word": "and ",
+            "start": 89.01270825195313,
+            "end": 89.40020825195313
+          },
+          {
+            "word": "wants ",
+            "start": 89.40020825195313,
+            "end": 89.59291674804687
+          },
+          {
+            "word": "to ",
+            "start": 89.59291674804687,
+            "end": 89.79916674804687
+          },
+          {
+            "word": "know ",
+            "start": 89.79916674804687,
+            "end": 89.9075
+          },
+          {
+            "word": "if ",
+            "start": 89.9075,
+            "end": 90.02833325195313
+          },
+          {
+            "word": "it ",
+            "start": 90.02833325195313,
+            "end": 90.08875
+          },
+          {
+            "word": "is ",
+            "start": 90.08875,
+            "end": 90.198125
+          },
+          {
+            "word": "possible ",
+            "start": 90.198125,
+            "end": 90.30645825195313
+          },
+          {
+            "word": "to ",
+            "start": 90.30645825195313,
+            "end": 90.42729174804687
+          },
+          {
+            "word": "have ",
+            "start": 90.42729174804687,
+            "end": 90.85020825195312
+          },
+          {
+            "word": "two ",
+            "start": 90.85020825195312,
+            "end": 90.97208325195312
+          },
+          {
+            "word": "baby ",
+            "start": 90.97208325195312,
+            "end": 91.16479174804688
+          },
+          {
+            "word": "cots ",
+            "start": 91.16479174804688,
+            "end": 91.41895825195313
+          },
+          {
+            "word": "in ",
+            "start": 91.41895825195313,
+            "end": 91.70958325195312
+          },
+          {
+            "word": "one ",
+            "start": 91.70958325195312,
+            "end": 91.98770825195312
+          },
+          {
+            "word": "apartment.",
+            "start": 91.98770825195312,
+            "end": 92.1325
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.968958251953125,
+            "end": 1.223125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.223125,
+            "end": 1.51375
+          },
+          {
+            "word": "to ",
+            "start": 1.51375,
+            "end": 1.658541748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.658541748046875,
+            "end": 1.984583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.984583251953125,
+            "end": 2.129375
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.129375,
+            "end": 2.372083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.159083251953125,
+            "end": 3.316375
+          },
+          {
+            "word": "name ",
+            "start": 3.316375,
+            "end": 3.510125
+          },
+          {
+            "word": "is ",
+            "start": 3.510125,
+            "end": 3.607
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.607,
+            "end": 4.029916748046875
+          },
+          {
+            "word": "- ",
+            "start": 4.029916748046875,
+            "end": 4.477833251953125
+          },
+          {
+            "word": "how ",
+            "start": 4.477833251953125,
+            "end": 4.622625
+          },
+          {
+            "word": "can ",
+            "start": 4.622625,
+            "end": 4.695541748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.695541748046875,
+            "end": 4.852833251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.852833251953125,
+            "end": 4.973666748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.973666748046875,
+            "end": 5.529916748046875
+          },
+          {
+            "word": "today?",
+            "start": 5.511833251953125,
+            "end": 5.511833251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. I am looking at booking for the next three nights, I mean, my family. I'm just on Booking dot com, and I just had a few questions about firstly, the cot so that I could request a cot. Is that right?",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 6.8099997,
+            "end": 7.13
+          },
+          {
+            "word": "I ",
+            "start": 8.14,
+            "end": 8.459999999999999
+          },
+          {
+            "word": "am ",
+            "start": 8.459999999999999,
+            "end": 8.700001
+          },
+          {
+            "word": "looking ",
+            "start": 8.700001,
+            "end": 9.02
+          },
+          {
+            "word": "at ",
+            "start": 9.02,
+            "end": 9.18
+          },
+          {
+            "word": "booking ",
+            "start": 9.18,
+            "end": 9.58
+          },
+          {
+            "word": "for ",
+            "start": 11.48,
+            "end": 11.72
+          },
+          {
+            "word": "the ",
+            "start": 11.72,
+            "end": 11.879999999999999
+          },
+          {
+            "word": "next ",
+            "start": 11.879999999999999,
+            "end": 12.04
+          },
+          {
+            "word": "three ",
+            "start": 12.04,
+            "end": 12.2799995
+          },
+          {
+            "word": "nights, ",
+            "start": 12.2799995,
+            "end": 12.68
+          },
+          {
+            "word": "I ",
+            "start": 12.68,
+            "end": 12.76
+          },
+          {
+            "word": "mean, ",
+            "start": 12.76,
+            "end": 12.92
+          },
+          {
+            "word": "my ",
+            "start": 12.92,
+            "end": 13.16
+          },
+          {
+            "word": "family. ",
+            "start": 13.16,
+            "end": 13.72
+          },
+          {
+            "word": "I'm ",
+            "start": 15.129999999999999,
+            "end": 15.45
+          },
+          {
+            "word": "just ",
+            "start": 15.45,
+            "end": 15.61
+          },
+          {
+            "word": "on ",
+            "start": 15.61,
+            "end": 15.77
+          },
+          {
+            "word": "Booking ",
+            "start": 15.77,
+            "end": 16.01
+          },
+          {
+            "word": "dot ",
+            "start": 16.01,
+            "end": 16.25
+          },
+          {
+            "word": "com, ",
+            "start": 16.25,
+            "end": 16.490000000000002
+          },
+          {
+            "word": "and ",
+            "start": 17.25,
+            "end": 17.490000000000002
+          },
+          {
+            "word": "I ",
+            "start": 18.810000000000002,
+            "end": 19.129999
+          },
+          {
+            "word": "just ",
+            "start": 19.129999,
+            "end": 19.369999
+          },
+          {
+            "word": "had ",
+            "start": 19.369999,
+            "end": 19.53
+          },
+          {
+            "word": "a ",
+            "start": 19.53,
+            "end": 19.610000000000003
+          },
+          {
+            "word": "few ",
+            "start": 19.610000000000003,
+            "end": 19.770000000000003
+          },
+          {
+            "word": "questions ",
+            "start": 19.770000000000003,
+            "end": 20.25
+          },
+          {
+            "word": "about ",
+            "start": 20.25,
+            "end": 20.57
+          },
+          {
+            "word": "firstly, ",
+            "start": 21.42,
+            "end": 21.980001
+          },
+          {
+            "word": "the ",
+            "start": 21.980001,
+            "end": 22.060001000000003
+          },
+          {
+            "word": "cot ",
+            "start": 22.060001000000003,
+            "end": 22.380000000000003
+          },
+          {
+            "word": "so ",
+            "start": 22.380000000000003,
+            "end": 22.62
+          },
+          {
+            "word": "that ",
+            "start": 22.62,
+            "end": 22.78
+          },
+          {
+            "word": "I ",
+            "start": 22.78,
+            "end": 22.860000000000003
+          },
+          {
+            "word": "could ",
+            "start": 22.860000000000003,
+            "end": 23.020000000000003
+          },
+          {
+            "word": "request ",
+            "start": 23.020000000000003,
+            "end": 23.42
+          },
+          {
+            "word": "a ",
+            "start": 23.42,
+            "end": 23.580000000000002
+          },
+          {
+            "word": "cot. ",
+            "start": 23.580000000000002,
+            "end": 23.900000000000002
+          },
+          {
+            "word": "Is ",
+            "start": 23.900000000000002,
+            "end": 24.060000000000002
+          },
+          {
+            "word": "that ",
+            "start": 24.060000000000002,
+            "end": 24.220001
+          },
+          {
+            "word": "right?",
+            "start": 24.220001,
+            "end": 24.380000000000003
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "What is the best email address to send the cot request to? Baby cots and high chairs are available free of charge, and for Booking dot com stays you can arrange it by emailing [EMAIL_ADDRESS_REDACTED] before check in.",
+        "words": [
+          {
+            "word": "What ",
+            "start": 25.947958251953125,
+            "end": 26.129208251953123
+          },
+          {
+            "word": "is ",
+            "start": 26.129208251953123,
+            "end": 26.250041748046876
+          },
+          {
+            "word": "the ",
+            "start": 26.250041748046876,
+            "end": 26.359416748046876
+          },
+          {
+            "word": "best ",
+            "start": 26.359416748046876,
+            "end": 26.625041748046876
+          },
+          {
+            "word": "email ",
+            "start": 26.625041748046876,
+            "end": 26.891708251953126
+          },
+          {
+            "word": "address ",
+            "start": 26.891708251953126,
+            "end": 27.000041748046876
+          },
+          {
+            "word": "to ",
+            "start": 27.000041748046876,
+            "end": 27.327125
+          },
+          {
+            "word": "send ",
+            "start": 27.327125,
+            "end": 27.435458251953126
+          },
+          {
+            "word": "the ",
+            "start": 27.435458251953126,
+            "end": 27.629208251953123
+          },
+          {
+            "word": "cot ",
+            "start": 27.629208251953123,
+            "end": 27.738583251953123
+          },
+          {
+            "word": "request ",
+            "start": 27.738583251953123,
+            "end": 27.956291748046876
+          },
+          {
+            "word": "to?",
+            "start": 27.956291748046876,
+            "end": 28.391708251953126
+          },
+          {
+            "word": " Baby ",
+            "start": 28.888041748046874,
+            "end": 29.239083251953126
+          },
+          {
+            "word": "cots ",
+            "start": 29.239083251953126,
+            "end": 29.541166748046876
+          },
+          {
+            "word": "and ",
+            "start": 29.541166748046876,
+            "end": 29.685958251953124
+          },
+          {
+            "word": "high ",
+            "start": 29.685958251953124,
+            "end": 29.903666748046874
+          },
+          {
+            "word": "chairs ",
+            "start": 29.903666748046874,
+            "end": 30.303666748046876
+          },
+          {
+            "word": "are ",
+            "start": 30.303666748046876,
+            "end": 30.484916748046874
+          },
+          {
+            "word": "available ",
+            "start": 30.484916748046874,
+            "end": 31.113041748046875
+          },
+          {
+            "word": "free ",
+            "start": 31.113041748046875,
+            "end": 31.403666748046874
+          },
+          {
+            "word": "of ",
+            "start": 31.403666748046874,
+            "end": 31.513041748046874
+          },
+          {
+            "word": "charge, ",
+            "start": 31.513041748046874,
+            "end": 32.020333251953126
+          },
+          {
+            "word": "and ",
+            "start": 32.020333251953126,
+            "end": 32.21408325195313
+          },
+          {
+            "word": "for ",
+            "start": 32.21408325195313,
+            "end": 32.347416748046875
+          },
+          {
+            "word": "Booking ",
+            "start": 32.347416748046875,
+            "end": 32.69741674804688
+          },
+          {
+            "word": "dot ",
+            "start": 32.69741674804688,
+            "end": 32.879708251953126
+          },
+          {
+            "word": "com ",
+            "start": 32.879708251953126,
+            "end": 33.00054174804688
+          },
+          {
+            "word": "stays ",
+            "start": 33.00054174804688,
+            "end": 33.170333251953124
+          },
+          {
+            "word": "you ",
+            "start": 33.170333251953124,
+            "end": 33.677625
+          },
+          {
+            "word": "can ",
+            "start": 33.677625,
+            "end": 33.82241674804688
+          },
+          {
+            "word": "arrange ",
+            "start": 33.82241674804688,
+            "end": 33.99220825195312
+          },
+          {
+            "word": "it ",
+            "start": 33.99220825195312,
+            "end": 34.379708251953126
+          },
+          {
+            "word": "by ",
+            "start": 34.379708251953126,
+            "end": 34.54845825195312
+          },
+          {
+            "word": "emailing ",
+            "start": 34.54845825195312,
+            "end": 34.778666748046874
+          },
+          {
+            "word": "[URL_REDACTED]unswick",
+            "start": 34.778666748046874,
+            "end": 35.29845825195312
+          },
+          {
+            "word": "@[URL_REDACTED] ",
+            "start": 36.852958251953126,
+            "end": 37.08316674804688
+          },
+          {
+            "word": "before ",
+            "start": 37.08316674804688,
+            "end": 38.376916748046874
+          },
+          {
+            "word": "check ",
+            "start": 38.376916748046874,
+            "end": 38.618583251953126
+          },
+          {
+            "word": "in.",
+            "start": 38.618583251953126,
+            "end": 38.84879174804688
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Okay. That doesn't answer my question. Am I allowed to get two cots?",
+        "words": [
+          {
+            "word": "Okay. ",
+            "start": 43.72,
+            "end": 44.6
+          },
+          {
+            "word": "That ",
+            "start": 44.919999999999995,
+            "end": 45.239999999999995
+          },
+          {
+            "word": "doesn't ",
+            "start": 45.239999999999995,
+            "end": 45.48
+          },
+          {
+            "word": "answer ",
+            "start": 45.48,
+            "end": 45.72
+          },
+          {
+            "word": "my ",
+            "start": 45.72,
+            "end": 45.879999999999995
+          },
+          {
+            "word": "question. ",
+            "start": 45.879999999999995,
+            "end": 46.12
+          },
+          {
+            "word": "Am ",
+            "start": 46.12,
+            "end": 46.28
+          },
+          {
+            "word": "I ",
+            "start": 46.28,
+            "end": 46.36
+          },
+          {
+            "word": "allowed ",
+            "start": 46.36,
+            "end": 46.6
+          },
+          {
+            "word": "to ",
+            "start": 46.6,
+            "end": 46.76
+          },
+          {
+            "word": "get ",
+            "start": 46.76,
+            "end": 46.839999999999996
+          },
+          {
+            "word": "two ",
+            "start": 46.839999999999996,
+            "end": 47.08
+          },
+          {
+            "word": "cots?",
+            "start": 47.08,
+            "end": 47.32
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "the room? Or just the one?",
+        "words": [
+          {
+            "word": "the ",
+            "start": 48.08,
+            "end": 48.4
+          },
+          {
+            "word": "room? ",
+            "start": 48.4,
+            "end": 49.04
+          },
+          {
+            "word": "Or ",
+            "start": 49.04,
+            "end": 49.199999999999996
+          },
+          {
+            "word": "just ",
+            "start": 49.66,
+            "end": 49.98
+          },
+          {
+            "word": "the ",
+            "start": 49.98,
+            "end": 50.14
+          },
+          {
+            "word": "one?",
+            "start": 50.14,
+            "end": 50.3
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "We can provide a baby cot free of charge, but I do not have information on whether two cots can be provided in one apartment. I can connect you with our team to confirm availability and set that up for you.",
+        "words": [
+          {
+            "word": "We ",
+            "start": 52.340958251953126,
+            "end": 52.49825
+          },
+          {
+            "word": "can ",
+            "start": 52.49825,
+            "end": 52.65554174804687
+          },
+          {
+            "word": "provide ",
+            "start": 52.65554174804687,
+            "end": 53.067
+          },
+          {
+            "word": "a ",
+            "start": 53.067,
+            "end": 53.151375
+          },
+          {
+            "word": "baby ",
+            "start": 53.151375,
+            "end": 53.381583251953124
+          },
+          {
+            "word": "cot ",
+            "start": 53.381583251953124,
+            "end": 53.4295
+          },
+          {
+            "word": "free ",
+            "start": 53.4295,
+            "end": 53.647208251953124
+          },
+          {
+            "word": "of ",
+            "start": 53.647208251953124,
+            "end": 53.85345825195313
+          },
+          {
+            "word": "charge, ",
+            "start": 53.85345825195313,
+            "end": 53.96179174804688
+          },
+          {
+            "word": "but ",
+            "start": 53.96179174804688,
+            "end": 54.73575
+          },
+          {
+            "word": "I ",
+            "start": 54.73575,
+            "end": 54.942
+          },
+          {
+            "word": "do ",
+            "start": 54.942,
+            "end": 55.026375
+          },
+          {
+            "word": "not ",
+            "start": 55.026375,
+            "end": 55.183666748046875
+          },
+          {
+            "word": "have ",
+            "start": 55.183666748046875,
+            "end": 55.340958251953126
+          },
+          {
+            "word": "information ",
+            "start": 55.340958251953126,
+            "end": 55.50970825195313
+          },
+          {
+            "word": "on ",
+            "start": 55.50970825195313,
+            "end": 56.07845825195312
+          },
+          {
+            "word": "whether ",
+            "start": 56.07845825195312,
+            "end": 56.162833251953124
+          },
+          {
+            "word": "two ",
+            "start": 56.162833251953124,
+            "end": 56.44095825195313
+          },
+          {
+            "word": "cots ",
+            "start": 56.44095825195313,
+            "end": 56.63470825195313
+          },
+          {
+            "word": "can ",
+            "start": 56.63470825195313,
+            "end": 56.901375
+          },
+          {
+            "word": "be ",
+            "start": 56.901375,
+            "end": 57.070125
+          },
+          {
+            "word": "provided ",
+            "start": 57.070125,
+            "end": 57.19095825195313
+          },
+          {
+            "word": "in ",
+            "start": 57.19095825195313,
+            "end": 57.67533325195313
+          },
+          {
+            "word": "one ",
+            "start": 57.67533325195313,
+            "end": 57.88054174804687
+          },
+          {
+            "word": "apartment.",
+            "start": 57.88054174804687,
+            "end": 58.06179174804687
+          },
+          {
+            "word": " I ",
+            "start": 58.89758325195312,
+            "end": 59.018416748046874
+          },
+          {
+            "word": "can ",
+            "start": 59.018416748046874,
+            "end": 59.19966674804687
+          },
+          {
+            "word": "connect ",
+            "start": 59.19966674804687,
+            "end": 59.51425
+          },
+          {
+            "word": "you ",
+            "start": 59.51425,
+            "end": 59.67154174804688
+          },
+          {
+            "word": "with ",
+            "start": 59.67154174804688,
+            "end": 59.852791748046876
+          },
+          {
+            "word": "our ",
+            "start": 59.852791748046876,
+            "end": 60.02154174804687
+          },
+          {
+            "word": "team ",
+            "start": 60.02154174804687,
+            "end": 60.28820825195312
+          },
+          {
+            "word": "to ",
+            "start": 60.28820825195312,
+            "end": 60.39654174804687
+          },
+          {
+            "word": "confirm ",
+            "start": 60.39654174804687,
+            "end": 60.77154174804687
+          },
+          {
+            "word": "availability ",
+            "start": 60.77154174804687,
+            "end": 61.48508325195313
+          },
+          {
+            "word": "and ",
+            "start": 61.48508325195313,
+            "end": 61.629875
+          },
+          {
+            "word": "set ",
+            "start": 61.629875,
+            "end": 61.81216674804688
+          },
+          {
+            "word": "that ",
+            "start": 61.81216674804688,
+            "end": 61.993416748046876
+          },
+          {
+            "word": "up ",
+            "start": 61.993416748046876,
+            "end": 62.11425
+          },
+          {
+            "word": "for ",
+            "start": 62.11425,
+            "end": 62.259041748046876
+          },
+          {
+            "word": "you.",
+            "start": 62.259041748046876,
+            "end": 62.658
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      },
+      {
+        "role": "user",
+        "content": "Thank you.",
+        "words": [
+          {
+            "word": "Thank ",
+            "start": 63.62,
+            "end": 63.86
+          },
+          {
+            "word": "you.",
+            "start": 63.86,
+            "end": 64.02000000000001
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "e18ba8c98bc5c285",
+        "name": "transition_to_call_transfers",
+        "arguments": "{}",
+        "time_sec": 64.986
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 66.08095825195312,
+            "end": 66.25075
+          },
+          {
+            "word": "me ",
+            "start": 66.25075,
+            "end": 66.35908325195312
+          },
+          {
+            "word": "connect ",
+            "start": 66.35908325195312,
+            "end": 66.697625
+          },
+          {
+            "word": "you ",
+            "start": 66.697625,
+            "end": 66.903875
+          },
+          {
+            "word": "with ",
+            "start": 66.903875,
+            "end": 66.97575
+          },
+          {
+            "word": "one ",
+            "start": 66.97575,
+            "end": 67.09658325195312
+          },
+          {
+            "word": "of ",
+            "start": 67.09658325195312,
+            "end": 67.241375
+          },
+          {
+            "word": "our ",
+            "start": 67.241375,
+            "end": 67.33825
+          },
+          {
+            "word": "team ",
+            "start": 67.33825,
+            "end": 67.48408325195312
+          },
+          {
+            "word": "members.",
+            "start": 67.48408325195312,
+            "end": 67.71325
+          }
+        ],
+        "metadata": {
+          "response_id": 6
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "baec9849e4caebb2",
+        "name": "escalate_to_human",
+        "arguments": "{\"execution_message\": \"Let me connect you with one of our team members.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\", \"transfer_number_extension\": null}",
+        "time_sec": 68.44,
+        "type": "transfer_call"
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 81.78045825195312,
+            "end": 82.47004174804688
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Okay. Reception. How can I help you?",
+        "words": [
+          {
+            "word": "Okay. ",
+            "start": 82.29899997,
+            "end": 82.77899989999999
+          },
+          {
+            "word": "Reception. ",
+            "start": 82.77899989999999,
+            "end": 83.259
+          },
+          {
+            "word": "How ",
+            "start": 83.259,
+            "end": 83.339
+          },
+          {
+            "word": "can ",
+            "start": 83.339,
+            "end": 83.499
+          },
+          {
+            "word": "I ",
+            "start": 83.499,
+            "end": 83.579
+          },
+          {
+            "word": "help ",
+            "start": 83.579,
+            "end": 83.73899979999999
+          },
+          {
+            "word": "you?",
+            "start": 83.73899979999999,
+            "end": 83.81899999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a customer on the line who is booking a stay for three nights and wants to know if it is possible to have two baby cots in one apartment.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 85.46895825195313,
+            "end": 85.92833325195312
+          },
+          {
+            "word": "I ",
+            "start": 85.92833325195312,
+            "end": 86.03770825195312
+          },
+          {
+            "word": "have ",
+            "start": 86.03770825195312,
+            "end": 86.195
+          },
+          {
+            "word": "a ",
+            "start": 86.195,
+            "end": 86.266875
+          },
+          {
+            "word": "customer ",
+            "start": 86.266875,
+            "end": 86.473125
+          },
+          {
+            "word": "on ",
+            "start": 86.473125,
+            "end": 86.98145825195313
+          },
+          {
+            "word": "the ",
+            "start": 86.98145825195313,
+            "end": 87.15020825195313
+          },
+          {
+            "word": "line ",
+            "start": 87.15020825195313,
+            "end": 87.27104174804687
+          },
+          {
+            "word": "who ",
+            "start": 87.27104174804687,
+            "end": 87.56166674804687
+          },
+          {
+            "word": "is ",
+            "start": 87.56166674804687,
+            "end": 87.73041674804688
+          },
+          {
+            "word": "booking ",
+            "start": 87.73041674804688,
+            "end": 87.87625
+          },
+          {
+            "word": "a ",
+            "start": 87.87625,
+            "end": 88.19083325195312
+          },
+          {
+            "word": "stay ",
+            "start": 88.19083325195312,
+            "end": 88.26270825195313
+          },
+          {
+            "word": "for ",
+            "start": 88.26270825195313,
+            "end": 88.56583325195312
+          },
+          {
+            "word": "three ",
+            "start": 88.56583325195312,
+            "end": 88.73458325195313
+          },
+          {
+            "word": "nights ",
+            "start": 88.73458325195313,
+            "end": 89.01270825195313
+          },
+          {
+            "word": "and ",
+            "start": 89.01270825195313,
+            "end": 89.40020825195313
+          },
+          {
+            "word": "wants ",
+            "start": 89.40020825195313,
+            "end": 89.59291674804687
+          },
+          {
+            "word": "to ",
+            "start": 89.59291674804687,
+            "end": 89.79916674804687
+          },
+          {
+            "word": "know ",
+            "start": 89.79916674804687,
+            "end": 89.9075
+          },
+          {
+            "word": "if ",
+            "start": 89.9075,
+            "end": 90.02833325195313
+          },
+          {
+            "word": "it ",
+            "start": 90.02833325195313,
+            "end": 90.08875
+          },
+          {
+            "word": "is ",
+            "start": 90.08875,
+            "end": 90.198125
+          },
+          {
+            "word": "possible ",
+            "start": 90.198125,
+            "end": 90.30645825195313
+          },
+          {
+            "word": "to ",
+            "start": 90.30645825195313,
+            "end": 90.42729174804687
+          },
+          {
+            "word": "have ",
+            "start": 90.42729174804687,
+            "end": 90.85020825195312
+          },
+          {
+            "word": "two ",
+            "start": 90.85020825195312,
+            "end": 90.97208325195312
+          },
+          {
+            "word": "baby ",
+            "start": 90.97208325195312,
+            "end": 91.16479174804688
+          },
+          {
+            "word": "cots ",
+            "start": 91.16479174804688,
+            "end": 91.41895825195313
+          },
+          {
+            "word": "in ",
+            "start": 91.41895825195313,
+            "end": 91.70958325195312
+          },
+          {
+            "word": "one ",
+            "start": 91.70958325195312,
+            "end": 91.98770825195312
+          },
+          {
+            "word": "apartment.",
+            "start": 91.98770825195312,
+            "end": 92.1325
+          }
+        ]
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "baec9849e4caebb2",
+        "successful": true,
+        "content": "{\"status\": \"transferred successfully\"}",
+        "time_sec": 93.413
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "call_transfer",
+    "transfer_destination": "[PHONE_NUMBER_REDACTED]",
+    "latency": {
+      "llm": {
+        "p99": 1528.9,
+        "min": 1,
+        "max": 1542,
+        "p90": 1411,
+        "num": 6,
+        "values": [
+          1,
+          768,
+          751,
+          663,
+          1280,
+          1542
+        ],
+        "p50": 759.5,
+        "p95": 1476.5
+      },
+      "e2e": {
+        "p99": 2036.6,
+        "min": 1544,
+        "max": 2037,
+        "p90": 2033,
+        "num": 3,
+        "values": [
+          1544,
+          2017,
+          2037
+        ],
+        "p50": 2017,
+        "p95": 2035
+      },
+      "tts": {
+        "p99": 357.25,
+        "min": 163,
+        "max": 359,
+        "p90": 341.5,
+        "num": 8,
+        "values": [
+          291,
+          300,
+          258,
+          236,
+          334,
+          250,
+          163,
+          359
+        ],
+        "p50": 274.5,
+        "p95": 350.25
+      },
+      "knowledge_base": {
+        "p99": 300.24,
+        "min": 89,
+        "max": 305,
+        "p90": 262.2,
+        "num": 15,
+        "values": [
+          89,
+          130,
+          207,
+          238,
+          221,
+          271,
+          238,
+          247,
+          305,
+          249,
+          168,
+          163,
+          192,
+          248,
+          153
+        ],
+        "p50": 221,
+        "p95": 281.2
+      },
+      "asr": {
+        "p99": 49.99949999999893,
+        "min": 9.999999999998181,
+        "max": 49.9994999999999,
+        "p90": 40.00106999999552,
+        "num": 54,
+        "values": [
+          10,
+          19.999799999999595,
+          20.000599999999395,
+          20.00014999999985,
+          30,
+          30.000500000000102,
+          30.00014999999985,
+          9.999999999998181,
+          19.999499999999898,
+          40.0002999999997,
+          40,
+          49.9994999999999,
+          30,
+          39.99959999999919,
+          39.9994999999999,
+          20.000299999999697,
+          20.000800000001618,
+          29.99949999999808,
+          40,
+          29.99960000000283,
+          30.00050000000192,
+          19.99930000000313,
+          19.999800000001414,
+          30.000599999999395,
+          29.999199999998382,
+          20.000150000003487,
+          30.000899999999092,
+          29.99949999999808,
+          30.000299999999697,
+          30.000800000001618,
+          19.999500000001717,
+          30,
+          30.00050000000192,
+          30.001000000000204,
+          40,
+          10.001399999993737,
+          10,
+          20.001499999998487,
+          19.998499999994237,
+          10.001000000003842,
+          29.99949999999808,
+          20.00199999999313,
+          29.99899999999616,
+          40.00139999999374,
+          40,
+          40.00200000000041,
+          29.997699999999895,
+          49.9971000000005,
+          49.99949999999808,
+          29.996500000001106,
+          49.99659999999858,
+          20.001499999998487,
+          30.00014999999985,
+          30.002699999997276
+        ],
+        "p50": 29.999800000001414,
+        "p95": 49.99677499999925
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2575177,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 10.9666667
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 8.7733333
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 2.9000000000000004
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.7833333
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.7833333
+        }
+      ],
+      "combined_cost": 24.2066666,
+      "total_duration_seconds": 94
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Caller inquired about booking for a family and asked whether two baby cots can be provided in one apartment; agent explained policy (one cot free) but couldn't confirm two cots and transferred the call to a human team member for confirmation.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": true,
+        "action_details": "Confirm two cots availability",
+        "action_required": true,
+        "subject": "Two baby cots availability"
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        4710,
+        4704,
+        4777,
+        4783,
+        4841,
+        4826,
+        4080
+      ],
+      "average": 4674.428571428572,
+      "num_requests": 7
+    },
+    "tool_calls": [
+      {
+        "tool_call_id": "e18ba8c98bc5c285",
+        "name": "transition_to_call_transfers",
+        "start_time_sec": 64.986
+      },
+      {
+        "name": "escalate_to_human",
+        "start_time_sec": 68.44,
+        "tool_call_id": "baec9849e4caebb2",
+        "type": "transfer_call",
+        "latency_ms": 24973,
+        "success": true
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA211609b9e7dd872764e423d62cc6464c"
+    }
+  }
+}

@@ -1,0 +1,1919 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_376783a79840697cb8484747cfb",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 44,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"4:00 PM\", \"default_check_out_time\": \"11:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CAc181c9177a7a13833fd1ef8f3aa774c4",
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp",
+      "user_number": "{{ $('Retell Inbound')[URL_REDACTED]ll_[URL_REDACTED]om_number }}"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CAc181c9177a7a13833fd1ef8f3aa774c4",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769144323418,
+    "end_timestamp": 1769144381994,
+    "duration_ms": 58576,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: Parking.\nAgent: Are you parked now or just planning ahead? Parking is at 49 \nUser: Planning ahead.\nAgent: Parking is at [LOCATION_REDACTED], [LOCATION_REDACTED], at the back of the building, you can enter via [LOCATION_REDACTED] or [LOCATION_REDACTED], and it is undercover with a two point one metre clearance. If you booked directly, the first car is free and the second car is twenty dollars per night, and for [URL_REDACTED] or similar it is twenty dollars per night per car. Would you like me to text you the Google Maps pin?\nUser: No. Do I get in?\nAgent: Did you book directly with us or through [URL_REDACTED] or Airbnb? To get in \nUser: Directly.\nAgent: You can check in at reception between nine AM and seven PM, they will issue your access card and explain entry. If you arrive after \nUser: Checking with the reception.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.883958251953125,
+            "end": 1.162083251953125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.162083251953125,
+            "end": 1.440208251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.440208251953125,
+            "end": 1.561041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.561041748046875,
+            "end": 1.924583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.924583251953125,
+            "end": 1.985
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.985,
+            "end": 2.226666748046875
+          },
+          {
+            "word": "My ",
+            "start": 3.083208251953125,
+            "end": 3.2405
+          },
+          {
+            "word": "name ",
+            "start": 3.2405,
+            "end": 3.42175
+          },
+          {
+            "word": "is ",
+            "start": 3.42175,
+            "end": 3.518625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.518625,
+            "end": 3.917583251953125
+          },
+          {
+            "word": "- ",
+            "start": 3.917583251953125,
+            "end": 4.388416748046875
+          },
+          {
+            "word": "how ",
+            "start": 4.388416748046875,
+            "end": 4.570708251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.570708251953125,
+            "end": 4.642583251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.642583251953125,
+            "end": 4.823833251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.823833251953125,
+            "end": 4.969666748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.969666748046875,
+            "end": 5.489458251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.4785,
+            "end": 5.4785
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Parking.",
+        "words": [
+          {
+            "word": "Parking.",
+            "start": 6.377,
+            "end": 6.856999999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you parked now or just planning ahead? Parking is at 49 ",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 8.925958251953125,
+            "end": 9.071791748046875
+          },
+          {
+            "word": "you ",
+            "start": 9.071791748046875,
+            "end": 9.192625
+          },
+          {
+            "word": "parked ",
+            "start": 9.192625,
+            "end": 9.652
+          },
+          {
+            "word": "now ",
+            "start": 9.652,
+            "end": 9.857208251953125
+          },
+          {
+            "word": "or ",
+            "start": 9.857208251953125,
+            "end": 9.978041748046875
+          },
+          {
+            "word": "just ",
+            "start": 9.978041748046875,
+            "end": 10.111375
+          },
+          {
+            "word": "planning ",
+            "start": 10.111375,
+            "end": 10.305125
+          },
+          {
+            "word": "ahead?",
+            "start": 10.305125,
+            "end": 10.618666748046875
+          },
+          {
+            "word": " Parking ",
+            "start": 11.183291748046875,
+            "end": 11.703083251953124
+          },
+          {
+            "word": "is ",
+            "start": 11.703083251953124,
+            "end": 11.872875
+          },
+          {
+            "word": "at ",
+            "start": 11.872875,
+            "end": 12.017666748046874
+          },
+          {
+            "word": "49 ",
+            "start": 12.017666748046874,
+            "end": 12.356208251953126
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "user",
+        "content": "Planning ahead.",
+        "words": [
+          {
+            "word": "Planning ",
+            "start": 12.107,
+            "end": 12.507
+          },
+          {
+            "word": "ahead.",
+            "start": 12.507,
+            "end": 12.827001
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Parking is at [LOCATION_REDACTED], [LOCATION_REDACTED], at the back of the building, you can enter via [LOCATION_REDACTED] or [LOCATION_REDACTED], and it is undercover with a two point one metre clearance. If you booked directly, the first car is free and the second car is twenty dollars per night, and for [URL_REDACTED] or similar it is twenty dollars per night per car. Would you like me to text you the Google Maps pin?",
+        "words": [
+          {
+            "word": "Parking ",
+            "start": 14.691958251953125,
+            "end": 15.090916748046874
+          },
+          {
+            "word": "is ",
+            "start": 15.090916748046874,
+            "end": 15.23675
+          },
+          {
+            "word": "at ",
+            "start": 15.23675,
+            "end": 15.345083251953126
+          },
+          {
+            "word": "49 ",
+            "start": 15.345083251953126,
+            "end": 15.647166748046875
+          },
+          {
+            "word": "De ",
+            "start": 15.647166748046875,
+            "end": 15.732583251953125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 15.732583251953125,
+            "end": 15.950291748046874
+          },
+          {
+            "word": "[PERSON_REDACTED], ",
+            "start": 15.950291748046874,
+            "end": 16.083625
+          },
+          {
+            "word": "[LOCATION_REDACTED], ",
+            "start": 16.083625,
+            "end": 16.506541748046875
+          },
+          {
+            "word": "at ",
+            "start": 16.506541748046875,
+            "end": 17.002375
+          },
+          {
+            "word": "the ",
+            "start": 17.002375,
+            "end": 17.558625
+          },
+          {
+            "word": "back ",
+            "start": 17.558625,
+            "end": 17.679458251953125
+          },
+          {
+            "word": "of ",
+            "start": 17.679458251953125,
+            "end": 17.788833251953125
+          },
+          {
+            "word": "the ",
+            "start": 17.788833251953125,
+            "end": 17.994041748046875
+          },
+          {
+            "word": "building, ",
+            "start": 17.994041748046875,
+            "end": 18.090916748046876
+          },
+          {
+            "word": "you ",
+            "start": 18.090916748046876,
+            "end": 18.19925
+          },
+          {
+            "word": "can ",
+            "start": 18.19925,
+            "end": 18.659666748046874
+          },
+          {
+            "word": "enter ",
+            "start": 18.659666748046874,
+            "end": 18.7805
+          },
+          {
+            "word": "via ",
+            "start": 18.7805,
+            "end": 18.94925
+          },
+          {
+            "word": "[LOCATION_REDACTED] ",
+            "start": 18.94925,
+            "end": 19.190916748046874
+          },
+          {
+            "word": "Street ",
+            "start": 19.190916748046874,
+            "end": 19.408625
+          },
+          {
+            "word": "or ",
+            "start": 19.408625,
+            "end": 19.493
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 19.493,
+            "end": 19.928416748046875
+          },
+          {
+            "word": "Street, ",
+            "start": 19.928416748046875,
+            "end": 20.339875
+          },
+          {
+            "word": "and ",
+            "start": 20.339875,
+            "end": 20.509666748046875
+          },
+          {
+            "word": "it ",
+            "start": 20.509666748046875,
+            "end": 20.835708251953125
+          },
+          {
+            "word": "is ",
+            "start": 20.835708251953125,
+            "end": 21.331541748046874
+          },
+          {
+            "word": "undercover ",
+            "start": 21.331541748046874,
+            "end": 21.53675
+          },
+          {
+            "word": "with ",
+            "start": 21.53675,
+            "end": 21.633625
+          },
+          {
+            "word": "a ",
+            "start": 21.633625,
+            "end": 21.766958251953124
+          },
+          {
+            "word": "two ",
+            "start": 21.766958251953124,
+            "end": 22.226333251953125
+          },
+          {
+            "word": "point ",
+            "start": 22.226333251953125,
+            "end": 22.396125
+          },
+          {
+            "word": "one ",
+            "start": 22.396125,
+            "end": 22.468
+          },
+          {
+            "word": "metre ",
+            "start": 22.468,
+            "end": 22.67425
+          },
+          {
+            "word": "clearance.",
+            "start": 22.67425,
+            "end": 22.915916748046875
+          },
+          {
+            "word": " If ",
+            "start": 24.13575,
+            "end": 24.318041748046873
+          },
+          {
+            "word": "you ",
+            "start": 24.318041748046873,
+            "end": 24.450333251953126
+          },
+          {
+            "word": "booked ",
+            "start": 24.450333251953126,
+            "end": 24.837833251953125
+          },
+          {
+            "word": "directly, ",
+            "start": 24.837833251953125,
+            "end": 25.490958251953124
+          },
+          {
+            "word": "the ",
+            "start": 25.490958251953124,
+            "end": 25.62325
+          },
+          {
+            "word": "first ",
+            "start": 25.62325,
+            "end": 25.926375
+          },
+          {
+            "word": "car ",
+            "start": 25.926375,
+            "end": 26.2045
+          },
+          {
+            "word": "is ",
+            "start": 26.2045,
+            "end": 26.38575
+          },
+          {
+            "word": "free ",
+            "start": 26.38575,
+            "end": 27.062833251953126
+          },
+          {
+            "word": "and ",
+            "start": 27.062833251953126,
+            "end": 27.280541748046875
+          },
+          {
+            "word": "the ",
+            "start": 27.280541748046875,
+            "end": 27.389916748046875
+          },
+          {
+            "word": "second ",
+            "start": 27.389916748046875,
+            "end": 27.728458251953125
+          },
+          {
+            "word": "car ",
+            "start": 27.728458251953125,
+            "end": 28.067
+          },
+          {
+            "word": "is ",
+            "start": 28.067,
+            "end": 28.224291748046873
+          },
+          {
+            "word": "twenty ",
+            "start": 28.224291748046873,
+            "end": 28.442
+          },
+          {
+            "word": "dollars ",
+            "start": 28.442,
+            "end": 28.514916748046875
+          },
+          {
+            "word": "per ",
+            "start": 28.514916748046875,
+            "end": 28.864916748046873
+          },
+          {
+            "word": "night, ",
+            "start": 28.864916748046873,
+            "end": 29.071166748046874
+          },
+          {
+            "word": "and ",
+            "start": 29.071166748046874,
+            "end": 29.711791748046874
+          },
+          {
+            "word": "for ",
+            "start": 29.711791748046874,
+            "end": 29.893041748046876
+          },
+          {
+            "word": "[URL_REDACTED] ",
+            "start": 29.893041748046876,
+            "end": 30.026375
+          },
+          {
+            "word": "or ",
+            "start": 30.026375,
+            "end": 30.377416748046876
+          },
+          {
+            "word": "similar ",
+            "start": 30.377416748046876,
+            "end": 30.546166748046875
+          },
+          {
+            "word": "it ",
+            "start": 30.546166748046875,
+            "end": 30.800333251953123
+          },
+          {
+            "word": "is ",
+            "start": 30.800333251953123,
+            "end": 30.933666748046875
+          },
+          {
+            "word": "twenty ",
+            "start": 30.933666748046875,
+            "end": 31.369083251953125
+          },
+          {
+            "word": "dollars ",
+            "start": 31.369083251953125,
+            "end": 31.513875
+          },
+          {
+            "word": "per ",
+            "start": 31.513875,
+            "end": 31.671166748046875
+          },
+          {
+            "word": "night ",
+            "start": 31.671166748046875,
+            "end": 31.997208251953126
+          },
+          {
+            "word": "per ",
+            "start": 31.997208251953126,
+            "end": 32.34825
+          },
+          {
+            "word": "car.",
+            "start": 32.34825,
+            "end": 32.56595825195313
+          },
+          {
+            "word": " Would ",
+            "start": 33.55420825195313,
+            "end": 33.7365
+          },
+          {
+            "word": "you ",
+            "start": 33.7365,
+            "end": 33.868791748046874
+          },
+          {
+            "word": "like ",
+            "start": 33.868791748046874,
+            "end": 34.026083251953125
+          },
+          {
+            "word": "me ",
+            "start": 34.026083251953125,
+            "end": 34.135458251953125
+          },
+          {
+            "word": "to ",
+            "start": 34.135458251953125,
+            "end": 34.243791748046874
+          },
+          {
+            "word": "text ",
+            "start": 34.243791748046874,
+            "end": 34.53441674804687
+          },
+          {
+            "word": "you ",
+            "start": 34.53441674804687,
+            "end": 34.66775
+          },
+          {
+            "word": "the ",
+            "start": 34.66775,
+            "end": 34.78858325195313
+          },
+          {
+            "word": "Google ",
+            "start": 34.78858325195313,
+            "end": 35.103166748046874
+          },
+          {
+            "word": "Maps ",
+            "start": 35.103166748046874,
+            "end": 35.39275
+          },
+          {
+            "word": "pin?",
+            "start": 35.39275,
+            "end": 35.92504174804687
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "No. Do I get in?",
+        "words": [
+          {
+            "word": "No. ",
+            "start": 37.827,
+            "end": 38.067
+          },
+          {
+            "word": "Do ",
+            "start": 38.537,
+            "end": 38.777
+          },
+          {
+            "word": "I ",
+            "start": 38.777,
+            "end": 38.937
+          },
+          {
+            "word": "get ",
+            "start": 38.937,
+            "end": 39.016999999999996
+          },
+          {
+            "word": "in?",
+            "start": 39.016999999999996,
+            "end": 39.257
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Did you book directly with us or through [OTHER_ID_REDACTED] or Airbnb? To get in ",
+        "words": [
+          {
+            "word": "Did ",
+            "start": 42.95195825195312,
+            "end": 43.12175
+          },
+          {
+            "word": "you ",
+            "start": 43.12175,
+            "end": 43.230083251953126
+          },
+          {
+            "word": "book ",
+            "start": 43.230083251953126,
+            "end": 43.42383325195313
+          },
+          {
+            "word": "directly ",
+            "start": 43.42383325195313,
+            "end": 43.79883325195313
+          },
+          {
+            "word": "with ",
+            "start": 43.79883325195313,
+            "end": 43.83529174804688
+          },
+          {
+            "word": "us ",
+            "start": 43.83529174804688,
+            "end": 44.02904174804687
+          },
+          {
+            "word": "or ",
+            "start": 44.02904174804687,
+            "end": 44.21029174804688
+          },
+          {
+            "word": "through ",
+            "start": 44.21029174804688,
+            "end": 44.307166748046875
+          },
+          {
+            "word": "[URL_REDACTED] ",
+            "start": 44.307166748046875,
+            "end": 44.512375
+          },
+          {
+            "word": "or ",
+            "start": 44.512375,
+            "end": 44.85091674804688
+          },
+          {
+            "word": "Airbnb?",
+            "start": 44.85091674804688,
+            "end": 45.00820825195313
+          },
+          {
+            "word": " To ",
+            "start": 46.171458251953126,
+            "end": 46.36416674804688
+          },
+          {
+            "word": "get ",
+            "start": 46.36416674804688,
+            "end": 46.570416748046874
+          },
+          {
+            "word": "in ",
+            "start": 46.570416748046874,
+            "end": 46.82458325195312
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "Directly.",
+        "words": [
+          {
+            "word": "Directly.",
+            "start": 47.097,
+            "end": 47.577
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "You can check in at reception between nine AM and seven PM, they will issue your access card and explain entry. If you arrive after ",
+        "words": [
+          {
+            "word": "You ",
+            "start": 49.30295825195312,
+            "end": 49.423791748046874
+          },
+          {
+            "word": "can ",
+            "start": 49.423791748046874,
+            "end": 49.569625
+          },
+          {
+            "word": "check ",
+            "start": 49.569625,
+            "end": 49.76233325195312
+          },
+          {
+            "word": "in ",
+            "start": 49.76233325195312,
+            "end": 49.85920825195313
+          },
+          {
+            "word": "at ",
+            "start": 49.85920825195313,
+            "end": 49.96858325195313
+          },
+          {
+            "word": "reception ",
+            "start": 49.96858325195313,
+            "end": 50.00504174804688
+          },
+          {
+            "word": "between ",
+            "start": 50.00504174804688,
+            "end": 50.476916748046875
+          },
+          {
+            "word": "nine ",
+            "start": 50.476916748046875,
+            "end": 50.815458251953125
+          },
+          {
+            "word": "AM ",
+            "start": 50.815458251953125,
+            "end": 51.13004174804688
+          },
+          {
+            "word": "and ",
+            "start": 51.13004174804688,
+            "end": 51.50504174804688
+          },
+          {
+            "word": "seven ",
+            "start": 51.50504174804688,
+            "end": 51.673791748046874
+          },
+          {
+            "word": "PM, ",
+            "start": 51.673791748046874,
+            "end": 52.000875
+          },
+          {
+            "word": "they ",
+            "start": 52.000875,
+            "end": 52.87170825195312
+          },
+          {
+            "word": "will ",
+            "start": 52.87170825195312,
+            "end": 53.02795825195312
+          },
+          {
+            "word": "issue ",
+            "start": 53.02795825195312,
+            "end": 53.19775
+          },
+          {
+            "word": "your ",
+            "start": 53.19775,
+            "end": 53.463375
+          },
+          {
+            "word": "access ",
+            "start": 53.463375,
+            "end": 53.633166748046875
+          },
+          {
+            "word": "card ",
+            "start": 53.633166748046875,
+            "end": 54.056083251953126
+          },
+          {
+            "word": "and ",
+            "start": 54.056083251953126,
+            "end": 54.504
+          },
+          {
+            "word": "explain ",
+            "start": 54.504,
+            "end": 54.68525
+          },
+          {
+            "word": "entry.",
+            "start": 54.68525,
+            "end": 55.096708251953125
+          },
+          {
+            "word": " If ",
+            "start": 55.81945825195312,
+            "end": 55.98925
+          },
+          {
+            "word": "you ",
+            "start": 55.98925,
+            "end": 56.134041748046876
+          },
+          {
+            "word": "arrive ",
+            "start": 56.134041748046876,
+            "end": 56.436125
+          },
+          {
+            "word": "after ",
+            "start": 56.436125,
+            "end": 56.73925
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      },
+      {
+        "role": "user",
+        "content": "Checking with the reception.",
+        "words": [
+          {
+            "word": "Checking ",
+            "start": 56.547,
+            "end": 56.867
+          },
+          {
+            "word": "with ",
+            "start": 56.867,
+            "end": 57.027
+          },
+          {
+            "word": "the ",
+            "start": 57.027,
+            "end": 57.107
+          },
+          {
+            "word": "reception.",
+            "start": 57.107,
+            "end": 57.427
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.883958251953125,
+            "end": 1.162083251953125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.162083251953125,
+            "end": 1.440208251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.440208251953125,
+            "end": 1.561041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.561041748046875,
+            "end": 1.924583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.924583251953125,
+            "end": 1.985
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.985,
+            "end": 2.226666748046875
+          },
+          {
+            "word": "My ",
+            "start": 3.083208251953125,
+            "end": 3.2405
+          },
+          {
+            "word": "name ",
+            "start": 3.2405,
+            "end": 3.42175
+          },
+          {
+            "word": "is ",
+            "start": 3.42175,
+            "end": 3.518625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.518625,
+            "end": 3.917583251953125
+          },
+          {
+            "word": "- ",
+            "start": 3.917583251953125,
+            "end": 4.388416748046875
+          },
+          {
+            "word": "how ",
+            "start": 4.388416748046875,
+            "end": 4.570708251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.570708251953125,
+            "end": 4.642583251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.642583251953125,
+            "end": 4.823833251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.823833251953125,
+            "end": 4.969666748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.969666748046875,
+            "end": 5.489458251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.4785,
+            "end": 5.4785
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Parking.",
+        "words": [
+          {
+            "word": "Parking.",
+            "start": 6.377,
+            "end": 6.856999999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you parked now or just planning ahead? Parking is at 49 ",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 8.925958251953125,
+            "end": 9.071791748046875
+          },
+          {
+            "word": "you ",
+            "start": 9.071791748046875,
+            "end": 9.192625
+          },
+          {
+            "word": "parked ",
+            "start": 9.192625,
+            "end": 9.652
+          },
+          {
+            "word": "now ",
+            "start": 9.652,
+            "end": 9.857208251953125
+          },
+          {
+            "word": "or ",
+            "start": 9.857208251953125,
+            "end": 9.978041748046875
+          },
+          {
+            "word": "just ",
+            "start": 9.978041748046875,
+            "end": 10.111375
+          },
+          {
+            "word": "planning ",
+            "start": 10.111375,
+            "end": 10.305125
+          },
+          {
+            "word": "ahead?",
+            "start": 10.305125,
+            "end": 10.618666748046875
+          },
+          {
+            "word": " Parking ",
+            "start": 11.183291748046875,
+            "end": 11.703083251953124
+          },
+          {
+            "word": "is ",
+            "start": 11.703083251953124,
+            "end": 11.872875
+          },
+          {
+            "word": "at ",
+            "start": 11.872875,
+            "end": 12.017666748046874
+          },
+          {
+            "word": "49 ",
+            "start": 12.017666748046874,
+            "end": 12.356208251953126
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "user",
+        "content": "Planning ahead.",
+        "words": [
+          {
+            "word": "Planning ",
+            "start": 12.107,
+            "end": 12.507
+          },
+          {
+            "word": "ahead.",
+            "start": 12.507,
+            "end": 12.827001
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Parking is at [LOCATION_REDACTED], [LOCATION_REDACTED], at the back of the building, you can enter via [LOCATION_REDACTED] or [LOCATION_REDACTED], and it is undercover with a two point one metre clearance. If you booked directly, the first car is free and the second car is twenty dollars per night, and for [URL_REDACTED] or similar it is twenty dollars per night per car. Would you like me to text you the Google Maps pin?",
+        "words": [
+          {
+            "word": "Parking ",
+            "start": 14.691958251953125,
+            "end": 15.090916748046874
+          },
+          {
+            "word": "is ",
+            "start": 15.090916748046874,
+            "end": 15.23675
+          },
+          {
+            "word": "at ",
+            "start": 15.23675,
+            "end": 15.345083251953126
+          },
+          {
+            "word": "49 ",
+            "start": 15.345083251953126,
+            "end": 15.647166748046875
+          },
+          {
+            "word": "De ",
+            "start": 15.647166748046875,
+            "end": 15.732583251953125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 15.732583251953125,
+            "end": 15.950291748046874
+          },
+          {
+            "word": "[PERSON_REDACTED], ",
+            "start": 15.950291748046874,
+            "end": 16.083625
+          },
+          {
+            "word": "[LOCATION_REDACTED], ",
+            "start": 16.083625,
+            "end": 16.506541748046875
+          },
+          {
+            "word": "at ",
+            "start": 16.506541748046875,
+            "end": 17.002375
+          },
+          {
+            "word": "the ",
+            "start": 17.002375,
+            "end": 17.558625
+          },
+          {
+            "word": "back ",
+            "start": 17.558625,
+            "end": 17.679458251953125
+          },
+          {
+            "word": "of ",
+            "start": 17.679458251953125,
+            "end": 17.788833251953125
+          },
+          {
+            "word": "the ",
+            "start": 17.788833251953125,
+            "end": 17.994041748046875
+          },
+          {
+            "word": "building, ",
+            "start": 17.994041748046875,
+            "end": 18.090916748046876
+          },
+          {
+            "word": "you ",
+            "start": 18.090916748046876,
+            "end": 18.19925
+          },
+          {
+            "word": "can ",
+            "start": 18.19925,
+            "end": 18.659666748046874
+          },
+          {
+            "word": "enter ",
+            "start": 18.659666748046874,
+            "end": 18.7805
+          },
+          {
+            "word": "via ",
+            "start": 18.7805,
+            "end": 18.94925
+          },
+          {
+            "word": "[LOCATION_REDACTED] ",
+            "start": 18.94925,
+            "end": 19.190916748046874
+          },
+          {
+            "word": "Street ",
+            "start": 19.190916748046874,
+            "end": 19.408625
+          },
+          {
+            "word": "or ",
+            "start": 19.408625,
+            "end": 19.493
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 19.493,
+            "end": 19.928416748046875
+          },
+          {
+            "word": "Street, ",
+            "start": 19.928416748046875,
+            "end": 20.339875
+          },
+          {
+            "word": "and ",
+            "start": 20.339875,
+            "end": 20.509666748046875
+          },
+          {
+            "word": "it ",
+            "start": 20.509666748046875,
+            "end": 20.835708251953125
+          },
+          {
+            "word": "is ",
+            "start": 20.835708251953125,
+            "end": 21.331541748046874
+          },
+          {
+            "word": "undercover ",
+            "start": 21.331541748046874,
+            "end": 21.53675
+          },
+          {
+            "word": "with ",
+            "start": 21.53675,
+            "end": 21.633625
+          },
+          {
+            "word": "a ",
+            "start": 21.633625,
+            "end": 21.766958251953124
+          },
+          {
+            "word": "two ",
+            "start": 21.766958251953124,
+            "end": 22.226333251953125
+          },
+          {
+            "word": "point ",
+            "start": 22.226333251953125,
+            "end": 22.396125
+          },
+          {
+            "word": "one ",
+            "start": 22.396125,
+            "end": 22.468
+          },
+          {
+            "word": "metre ",
+            "start": 22.468,
+            "end": 22.67425
+          },
+          {
+            "word": "clearance.",
+            "start": 22.67425,
+            "end": 22.915916748046875
+          },
+          {
+            "word": " If ",
+            "start": 24.13575,
+            "end": 24.318041748046873
+          },
+          {
+            "word": "you ",
+            "start": 24.318041748046873,
+            "end": 24.450333251953126
+          },
+          {
+            "word": "booked ",
+            "start": 24.450333251953126,
+            "end": 24.837833251953125
+          },
+          {
+            "word": "directly, ",
+            "start": 24.837833251953125,
+            "end": 25.490958251953124
+          },
+          {
+            "word": "the ",
+            "start": 25.490958251953124,
+            "end": 25.62325
+          },
+          {
+            "word": "first ",
+            "start": 25.62325,
+            "end": 25.926375
+          },
+          {
+            "word": "car ",
+            "start": 25.926375,
+            "end": 26.2045
+          },
+          {
+            "word": "is ",
+            "start": 26.2045,
+            "end": 26.38575
+          },
+          {
+            "word": "free ",
+            "start": 26.38575,
+            "end": 27.062833251953126
+          },
+          {
+            "word": "and ",
+            "start": 27.062833251953126,
+            "end": 27.280541748046875
+          },
+          {
+            "word": "the ",
+            "start": 27.280541748046875,
+            "end": 27.389916748046875
+          },
+          {
+            "word": "second ",
+            "start": 27.389916748046875,
+            "end": 27.728458251953125
+          },
+          {
+            "word": "car ",
+            "start": 27.728458251953125,
+            "end": 28.067
+          },
+          {
+            "word": "is ",
+            "start": 28.067,
+            "end": 28.224291748046873
+          },
+          {
+            "word": "twenty ",
+            "start": 28.224291748046873,
+            "end": 28.442
+          },
+          {
+            "word": "dollars ",
+            "start": 28.442,
+            "end": 28.514916748046875
+          },
+          {
+            "word": "per ",
+            "start": 28.514916748046875,
+            "end": 28.864916748046873
+          },
+          {
+            "word": "night, ",
+            "start": 28.864916748046873,
+            "end": 29.071166748046874
+          },
+          {
+            "word": "and ",
+            "start": 29.071166748046874,
+            "end": 29.711791748046874
+          },
+          {
+            "word": "for ",
+            "start": 29.711791748046874,
+            "end": 29.893041748046876
+          },
+          {
+            "word": "[URL_REDACTED] ",
+            "start": 29.893041748046876,
+            "end": 30.026375
+          },
+          {
+            "word": "or ",
+            "start": 30.026375,
+            "end": 30.377416748046876
+          },
+          {
+            "word": "similar ",
+            "start": 30.377416748046876,
+            "end": 30.546166748046875
+          },
+          {
+            "word": "it ",
+            "start": 30.546166748046875,
+            "end": 30.800333251953123
+          },
+          {
+            "word": "is ",
+            "start": 30.800333251953123,
+            "end": 30.933666748046875
+          },
+          {
+            "word": "twenty ",
+            "start": 30.933666748046875,
+            "end": 31.369083251953125
+          },
+          {
+            "word": "dollars ",
+            "start": 31.369083251953125,
+            "end": 31.513875
+          },
+          {
+            "word": "per ",
+            "start": 31.513875,
+            "end": 31.671166748046875
+          },
+          {
+            "word": "night ",
+            "start": 31.671166748046875,
+            "end": 31.997208251953126
+          },
+          {
+            "word": "per ",
+            "start": 31.997208251953126,
+            "end": 32.34825
+          },
+          {
+            "word": "car.",
+            "start": 32.34825,
+            "end": 32.56595825195313
+          },
+          {
+            "word": " Would ",
+            "start": 33.55420825195313,
+            "end": 33.7365
+          },
+          {
+            "word": "you ",
+            "start": 33.7365,
+            "end": 33.868791748046874
+          },
+          {
+            "word": "like ",
+            "start": 33.868791748046874,
+            "end": 34.026083251953125
+          },
+          {
+            "word": "me ",
+            "start": 34.026083251953125,
+            "end": 34.135458251953125
+          },
+          {
+            "word": "to ",
+            "start": 34.135458251953125,
+            "end": 34.243791748046874
+          },
+          {
+            "word": "text ",
+            "start": 34.243791748046874,
+            "end": 34.53441674804687
+          },
+          {
+            "word": "you ",
+            "start": 34.53441674804687,
+            "end": 34.66775
+          },
+          {
+            "word": "the ",
+            "start": 34.66775,
+            "end": 34.78858325195313
+          },
+          {
+            "word": "Google ",
+            "start": 34.78858325195313,
+            "end": 35.103166748046874
+          },
+          {
+            "word": "Maps ",
+            "start": 35.103166748046874,
+            "end": 35.39275
+          },
+          {
+            "word": "pin?",
+            "start": 35.39275,
+            "end": 35.92504174804687
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "No. Do I get in?",
+        "words": [
+          {
+            "word": "No. ",
+            "start": 37.827,
+            "end": 38.067
+          },
+          {
+            "word": "Do ",
+            "start": 38.537,
+            "end": 38.777
+          },
+          {
+            "word": "I ",
+            "start": 38.777,
+            "end": 38.937
+          },
+          {
+            "word": "get ",
+            "start": 38.937,
+            "end": 39.016999999999996
+          },
+          {
+            "word": "in?",
+            "start": 39.016999999999996,
+            "end": 39.257
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Did you book directly with us or through [OTHER_ID_REDACTED] or Airbnb? To get in ",
+        "words": [
+          {
+            "word": "Did ",
+            "start": 42.95195825195312,
+            "end": 43.12175
+          },
+          {
+            "word": "you ",
+            "start": 43.12175,
+            "end": 43.230083251953126
+          },
+          {
+            "word": "book ",
+            "start": 43.230083251953126,
+            "end": 43.42383325195313
+          },
+          {
+            "word": "directly ",
+            "start": 43.42383325195313,
+            "end": 43.79883325195313
+          },
+          {
+            "word": "with ",
+            "start": 43.79883325195313,
+            "end": 43.83529174804688
+          },
+          {
+            "word": "us ",
+            "start": 43.83529174804688,
+            "end": 44.02904174804687
+          },
+          {
+            "word": "or ",
+            "start": 44.02904174804687,
+            "end": 44.21029174804688
+          },
+          {
+            "word": "through ",
+            "start": 44.21029174804688,
+            "end": 44.307166748046875
+          },
+          {
+            "word": "[URL_REDACTED] ",
+            "start": 44.307166748046875,
+            "end": 44.512375
+          },
+          {
+            "word": "or ",
+            "start": 44.512375,
+            "end": 44.85091674804688
+          },
+          {
+            "word": "Airbnb?",
+            "start": 44.85091674804688,
+            "end": 45.00820825195313
+          },
+          {
+            "word": " To ",
+            "start": 46.171458251953126,
+            "end": 46.36416674804688
+          },
+          {
+            "word": "get ",
+            "start": 46.36416674804688,
+            "end": 46.570416748046874
+          },
+          {
+            "word": "in ",
+            "start": 46.570416748046874,
+            "end": 46.82458325195312
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "Directly.",
+        "words": [
+          {
+            "word": "Directly.",
+            "start": 47.097,
+            "end": 47.577
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "You can check in at reception between nine AM and seven PM, they will issue your access card and explain entry. If you arrive after ",
+        "words": [
+          {
+            "word": "You ",
+            "start": 49.30295825195312,
+            "end": 49.423791748046874
+          },
+          {
+            "word": "can ",
+            "start": 49.423791748046874,
+            "end": 49.569625
+          },
+          {
+            "word": "check ",
+            "start": 49.569625,
+            "end": 49.76233325195312
+          },
+          {
+            "word": "in ",
+            "start": 49.76233325195312,
+            "end": 49.85920825195313
+          },
+          {
+            "word": "at ",
+            "start": 49.85920825195313,
+            "end": 49.96858325195313
+          },
+          {
+            "word": "reception ",
+            "start": 49.96858325195313,
+            "end": 50.00504174804688
+          },
+          {
+            "word": "between ",
+            "start": 50.00504174804688,
+            "end": 50.476916748046875
+          },
+          {
+            "word": "nine ",
+            "start": 50.476916748046875,
+            "end": 50.815458251953125
+          },
+          {
+            "word": "AM ",
+            "start": 50.815458251953125,
+            "end": 51.13004174804688
+          },
+          {
+            "word": "and ",
+            "start": 51.13004174804688,
+            "end": 51.50504174804688
+          },
+          {
+            "word": "seven ",
+            "start": 51.50504174804688,
+            "end": 51.673791748046874
+          },
+          {
+            "word": "PM, ",
+            "start": 51.673791748046874,
+            "end": 52.000875
+          },
+          {
+            "word": "they ",
+            "start": 52.000875,
+            "end": 52.87170825195312
+          },
+          {
+            "word": "will ",
+            "start": 52.87170825195312,
+            "end": 53.02795825195312
+          },
+          {
+            "word": "issue ",
+            "start": 53.02795825195312,
+            "end": 53.19775
+          },
+          {
+            "word": "your ",
+            "start": 53.19775,
+            "end": 53.463375
+          },
+          {
+            "word": "access ",
+            "start": 53.463375,
+            "end": 53.633166748046875
+          },
+          {
+            "word": "card ",
+            "start": 53.633166748046875,
+            "end": 54.056083251953126
+          },
+          {
+            "word": "and ",
+            "start": 54.056083251953126,
+            "end": 54.504
+          },
+          {
+            "word": "explain ",
+            "start": 54.504,
+            "end": 54.68525
+          },
+          {
+            "word": "entry.",
+            "start": 54.68525,
+            "end": 55.096708251953125
+          },
+          {
+            "word": " If ",
+            "start": 55.81945825195312,
+            "end": 55.98925
+          },
+          {
+            "word": "you ",
+            "start": 55.98925,
+            "end": 56.134041748046876
+          },
+          {
+            "word": "arrive ",
+            "start": 56.134041748046876,
+            "end": 56.436125
+          },
+          {
+            "word": "after ",
+            "start": 56.436125,
+            "end": 56.73925
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      },
+      {
+        "role": "user",
+        "content": "Checking with the reception.",
+        "words": [
+          {
+            "word": "Checking ",
+            "start": 56.547,
+            "end": 56.867
+          },
+          {
+            "word": "with ",
+            "start": 56.867,
+            "end": 57.027
+          },
+          {
+            "word": "the ",
+            "start": 57.027,
+            "end": 57.107
+          },
+          {
+            "word": "reception.",
+            "start": 57.107,
+            "end": 57.427
+          }
+        ]
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 3275.3500000000004,
+        "min": 4,
+        "max": 3384,
+        "p90": 2297.5,
+        "num": 6,
+        "values": [
+          4,
+          779,
+          1211,
+          706,
+          3384,
+          999
+        ],
+        "p50": 889,
+        "p95": 2840.75
+      },
+      "e2e": {
+        "p99": 3622.2199999999993,
+        "min": 1702,
+        "max": 3671,
+        "p90": 3183.2000000000003,
+        "num": 4,
+        "values": [
+          2045,
+          1840.9990234375,
+          3671,
+          1702
+        ],
+        "p50": 1942.99951171875,
+        "p95": 3427.0999999999995
+      },
+      "tts": {
+        "p99": 877.6500000000001,
+        "min": 239,
+        "max": 907,
+        "p90": 613.5,
+        "num": 6,
+        "values": [
+          239,
+          907,
+          320,
+          255,
+          259,
+          312
+        ],
+        "p50": 285.5,
+        "p95": 760.25
+      },
+      "knowledge_base": {
+        "p99": 249.73999999999998,
+        "min": 67,
+        "max": 251,
+        "p90": 238.4,
+        "num": 7,
+        "values": [
+          95,
+          67,
+          152,
+          230,
+          117,
+          190,
+          251
+        ],
+        "p50": 152,
+        "p95": 244.7
+      },
+      "asr": {
+        "p99": 38.80052799999946,
+        "min": 9.997699999999895,
+        "max": 40.000599999999395,
+        "p90": 30,
+        "num": 13,
+        "values": [
+          20,
+          30,
+          30,
+          10.000600000001214,
+          20.000299999999697,
+          20.002699999997276,
+          19.996950000000652,
+          9.997699999999895,
+          19.99899999999616,
+          19.998500000001513,
+          20.000999999996566,
+          19.99949999999808,
+          40.000599999999395
+        ],
+        "p50": 20,
+        "p95": 34.00023999999974
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.260565,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 6.8833333
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 5.5066667
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 2
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.4916667
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.4916667
+        }
+      ],
+      "combined_cost": 15.3733334,
+      "total_duration_seconds": 59
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "The user asked about parking and check-in details. The agent provided the parking location, rates, and entry details, and confirmed that for direct bookings check-in is at reception between 9 AM and 7 PM. The caller said they were checking with reception.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_required": false
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        4683,
+        4706,
+        4804,
+        4808,
+        4834,
+        4900
+      ],
+      "average": 4789.166666666667,
+      "num_requests": 6
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAc181c9177a7a13833fd1ef8f3aa774c4"
+    }
+  }
+}

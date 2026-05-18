@@ -1,0 +1,4016 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_8c494af4f082a1e2114668706fe",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 44,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"4:00 PM\", \"default_check_out_time\": \"11:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CAa57a9246ec2e7767121b7616ade44d00",
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp",
+      "user_number": "{{ $('Retell Inbound')[URL_REDACTED]ll_[URL_REDACTED]om_number }}"
+    },
+    "collected_dynamic_variables": {
+      "previous_agent_state": "main",
+      "current_agent_state": "call_transfers"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CAa57a9246ec2e7767121b7616ade44d00",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769302355631,
+    "end_timestamp": 1769302511494,
+    "duration_ms": 155863,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: I said the We just had an issue with our family member. So we want to check out early. Just wanted to check, is there any refund? Like, how do I apply for early checkout?\nAgent: Are you booked directly with us, or through [OTHER_ID_REDACTED] or Airbnb? If you check out early, any refund depends on the booking terms on your confirmation, but I can connect you with our team right now to help process the early checkout and confirm what is possible.\nUser: Whiskey's. I spoke directly with you.\nAgent: What is the first name on the booking? For direct bookings, I can verify your reservation and then connect you with reception to process the early checkout and advise on any refund based on your booking terms.\nUser: Does my voice name is [PERSON_REDACTED]? L I l y.\nAgent: Thanks, [PERSON_REDACTED], what is your check in date?\nUser: I already checked in. I'm currently staying here. So my check out is on eighth of May, but I want to check out tomorrow.\nUser: twenty sixth of Jan. Instead of eight o'clock.\nUser: Hello?\nAgent: One moment [OTHER_ID_REDACTED] moment [OTHER_ID_REDACTED] moment [OTHER_ID_REDACTED] \nAgent: moment please. I can help, but I need one detail to verify you, what was your check in date?\nUser: I I checked in on twenty sixth of December.\nAgent: One moment please. I am not finding the booking under [PERSON_REDACTED] with those dates, so I will connect you with our twenty four seven support team now to process the early checkout and confirm any refund options.\nUser: Sure. Thank you.\nAgent: Let me connect you with one of our team members.\nAgent: Hello.\nTransfer Target: Hi.\nTransfer Target: [PERSON_REDACTED]. How can I help you?\nAgent: Hello, I have a guest named [PERSON_REDACTED] who is currently staying with us and wants to check out early due to a family issue. She needs assistance with processing the early checkout and understanding any refund options based on her booking.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.880958251953125,
+            "end": 1.122625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.122625,
+            "end": 1.449708251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.449708251953125,
+            "end": 1.583041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.583041748046875,
+            "end": 1.921583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.921583251953125,
+            "end": 2.005958251953125
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.005958251953125,
+            "end": 2.212208251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.069083251953125,
+            "end": 3.202416748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.202416748046875,
+            "end": 3.372208251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.372208251953125,
+            "end": 3.480541748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.480541748046875,
+            "end": 3.928458251953125
+          },
+          {
+            "word": "- ",
+            "start": 3.928458251953125,
+            "end": 4.363875
+          },
+          {
+            "word": "how ",
+            "start": 4.363875,
+            "end": 4.521166748046875
+          },
+          {
+            "word": "can ",
+            "start": 4.521166748046875,
+            "end": 4.593041748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.593041748046875,
+            "end": 4.762833251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.762833251953125,
+            "end": 4.896166748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.896166748046875,
+            "end": 5.487833251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.474166748046875,
+            "end": 5.474166748046875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "I said the We just had an issue with our family member. So we want to check out early. Just wanted to check, is there any refund? Like, how do I apply for early checkout?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 6.688,
+            "end": 7.008
+          },
+          {
+            "word": "said ",
+            "start": 7.008,
+            "end": 7.248
+          },
+          {
+            "word": "the ",
+            "start": 7.248,
+            "end": 7.488
+          },
+          {
+            "word": "We ",
+            "start": 8.948001,
+            "end": 9.267999999999999
+          },
+          {
+            "word": "just ",
+            "start": 9.267999999999999,
+            "end": 9.508
+          },
+          {
+            "word": "had ",
+            "start": 9.508,
+            "end": 9.748
+          },
+          {
+            "word": "an ",
+            "start": 9.748,
+            "end": 9.828000999999999
+          },
+          {
+            "word": "issue ",
+            "start": 9.828000999999999,
+            "end": 10.228
+          },
+          {
+            "word": "with ",
+            "start": 10.228,
+            "end": 10.628001
+          },
+          {
+            "word": "our ",
+            "start": 10.628001,
+            "end": 10.948001
+          },
+          {
+            "word": "family ",
+            "start": 10.948001,
+            "end": 11.347999999999999
+          },
+          {
+            "word": "member. ",
+            "start": 11.347999999999999,
+            "end": 11.668
+          },
+          {
+            "word": "So ",
+            "start": 12.037999999999998,
+            "end": 12.357999
+          },
+          {
+            "word": "we ",
+            "start": 12.357999,
+            "end": 12.517999
+          },
+          {
+            "word": "want ",
+            "start": 12.517999,
+            "end": 12.758
+          },
+          {
+            "word": "to ",
+            "start": 12.758,
+            "end": 12.838
+          },
+          {
+            "word": "check ",
+            "start": 12.838,
+            "end": 13.078
+          },
+          {
+            "word": "out ",
+            "start": 13.078,
+            "end": 13.317998999999999
+          },
+          {
+            "word": "early. ",
+            "start": 13.317998999999999,
+            "end": 13.957999
+          },
+          {
+            "word": "Just ",
+            "start": 14.037999999999998,
+            "end": 14.2779995
+          },
+          {
+            "word": "wanted ",
+            "start": 14.2779995,
+            "end": 14.597999999999999
+          },
+          {
+            "word": "to ",
+            "start": 14.597999999999999,
+            "end": 14.838
+          },
+          {
+            "word": "check, ",
+            "start": 14.838,
+            "end": 15.158
+          },
+          {
+            "word": "is ",
+            "start": 15.158,
+            "end": 15.477998999999999
+          },
+          {
+            "word": "there ",
+            "start": 15.477998999999999,
+            "end": 15.637998999999999
+          },
+          {
+            "word": "any ",
+            "start": 15.637998999999999,
+            "end": 15.797999999999998
+          },
+          {
+            "word": "refund? ",
+            "start": 16.598,
+            "end": 17.157999999999998
+          },
+          {
+            "word": "Like, ",
+            "start": 17.157999999999998,
+            "end": 17.398001
+          },
+          {
+            "word": "how ",
+            "start": 17.398001,
+            "end": 17.478001
+          },
+          {
+            "word": "do ",
+            "start": 17.478001,
+            "end": 17.638001
+          },
+          {
+            "word": "I ",
+            "start": 17.638001,
+            "end": 17.798
+          },
+          {
+            "word": "apply ",
+            "start": 17.798,
+            "end": 18.118
+          },
+          {
+            "word": "for ",
+            "start": 18.118,
+            "end": 18.358
+          },
+          {
+            "word": "early ",
+            "start": 18.918,
+            "end": 19.238
+          },
+          {
+            "word": "checkout?",
+            "start": 19.238,
+            "end": 19.637999999999998
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you booked directly with us, or through [URL_REDACTED] or Airbnb? If you check out early, any refund depends on the booking terms on your confirmation, but I can connect you with our team right now to help process the early checkout and confirm what is possible.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 21.051958251953124,
+            "end": 21.197791748046875
+          },
+          {
+            "word": "you ",
+            "start": 21.197791748046875,
+            "end": 21.306125
+          },
+          {
+            "word": "booked ",
+            "start": 21.306125,
+            "end": 21.560291748046875
+          },
+          {
+            "word": "directly ",
+            "start": 21.560291748046875,
+            "end": 21.849875
+          },
+          {
+            "word": "with ",
+            "start": 21.849875,
+            "end": 21.983208251953126
+          },
+          {
+            "word": "us, ",
+            "start": 21.983208251953126,
+            "end": 22.188416748046876
+          },
+          {
+            "word": "or ",
+            "start": 22.188416748046876,
+            "end": 22.454041748046876
+          },
+          {
+            "word": "through ",
+            "start": 22.454041748046876,
+            "end": 22.599875
+          },
+          {
+            "word": "[URL_REDACTED] ",
+            "start": 22.599875,
+            "end": 22.841541748046875
+          },
+          {
+            "word": "or ",
+            "start": 22.841541748046875,
+            "end": 23.156125
+          },
+          {
+            "word": "Airbnb?",
+            "start": 23.156125,
+            "end": 23.349875
+          },
+          {
+            "word": " If ",
+            "start": 24.713708251953125,
+            "end": 24.871
+          },
+          {
+            "word": "you ",
+            "start": 24.871,
+            "end": 24.991833251953125
+          },
+          {
+            "word": "check ",
+            "start": 24.991833251953125,
+            "end": 25.209541748046874
+          },
+          {
+            "word": "out ",
+            "start": 25.209541748046874,
+            "end": 25.366833251953125
+          },
+          {
+            "word": "early, ",
+            "start": 25.366833251953125,
+            "end": 25.705375
+          },
+          {
+            "word": "any ",
+            "start": 25.705375,
+            "end": 25.959541748046874
+          },
+          {
+            "word": "refund ",
+            "start": 25.959541748046874,
+            "end": 26.431416748046875
+          },
+          {
+            "word": "depends ",
+            "start": 26.431416748046875,
+            "end": 26.782458251953123
+          },
+          {
+            "word": "on ",
+            "start": 26.782458251953123,
+            "end": 26.878291748046873
+          },
+          {
+            "word": "the ",
+            "start": 26.878291748046873,
+            "end": 26.987666748046873
+          },
+          {
+            "word": "booking ",
+            "start": 26.987666748046873,
+            "end": 27.30225
+          },
+          {
+            "word": "terms ",
+            "start": 27.30225,
+            "end": 27.580375
+          },
+          {
+            "word": "on ",
+            "start": 27.580375,
+            "end": 27.688708251953123
+          },
+          {
+            "word": "your ",
+            "start": 27.688708251953123,
+            "end": 27.822041748046875
+          },
+          {
+            "word": "confirmation, ",
+            "start": 27.822041748046875,
+            "end": 28.535583251953124
+          },
+          {
+            "word": "but ",
+            "start": 28.535583251953124,
+            "end": 29.018916748046873
+          },
+          {
+            "word": "I ",
+            "start": 29.018916748046873,
+            "end": 29.104333251953125
+          },
+          {
+            "word": "can ",
+            "start": 29.104333251953125,
+            "end": 29.273083251953125
+          },
+          {
+            "word": "connect ",
+            "start": 29.273083251953125,
+            "end": 29.636625
+          },
+          {
+            "word": "you ",
+            "start": 29.636625,
+            "end": 29.853291748046875
+          },
+          {
+            "word": "with ",
+            "start": 29.853291748046875,
+            "end": 30.059541748046875
+          },
+          {
+            "word": "our ",
+            "start": 30.059541748046875,
+            "end": 30.192875
+          },
+          {
+            "word": "team ",
+            "start": 30.192875,
+            "end": 30.506416748046874
+          },
+          {
+            "word": "right ",
+            "start": 30.506416748046874,
+            "end": 30.760583251953125
+          },
+          {
+            "word": "now ",
+            "start": 30.760583251953125,
+            "end": 31.292875
+          },
+          {
+            "word": "to ",
+            "start": 31.292875,
+            "end": 31.462666748046875
+          },
+          {
+            "word": "help ",
+            "start": 31.462666748046875,
+            "end": 31.643916748046873
+          },
+          {
+            "word": "process ",
+            "start": 31.643916748046873,
+            "end": 32.12725
+          },
+          {
+            "word": "the ",
+            "start": 32.12725,
+            "end": 32.26058325195312
+          },
+          {
+            "word": "early ",
+            "start": 32.26058325195312,
+            "end": 32.52620825195312
+          },
+          {
+            "word": "checkout ",
+            "start": 32.52620825195312,
+            "end": 32.998083251953126
+          },
+          {
+            "word": "and ",
+            "start": 32.998083251953126,
+            "end": 33.155375
+          },
+          {
+            "word": "confirm ",
+            "start": 33.155375,
+            "end": 33.65120825195312
+          },
+          {
+            "word": "what ",
+            "start": 33.65120825195312,
+            "end": 33.83245825195313
+          },
+          {
+            "word": "is ",
+            "start": 33.83245825195313,
+            "end": 33.98975
+          },
+          {
+            "word": "possible.",
+            "start": 33.98975,
+            "end": 34.80016674804688
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "Whiskey's. I spoke directly with you.",
+        "words": [
+          {
+            "word": "Whiskey's. ",
+            "start": 35.817998,
+            "end": 36.457997000000006
+          },
+          {
+            "word": "I ",
+            "start": 37.198002,
+            "end": 37.438
+          },
+          {
+            "word": "spoke ",
+            "start": 37.438,
+            "end": 37.678002
+          },
+          {
+            "word": "directly ",
+            "start": 37.678002,
+            "end": 38.078
+          },
+          {
+            "word": "with ",
+            "start": 38.078,
+            "end": 38.238
+          },
+          {
+            "word": "you.",
+            "start": 38.238,
+            "end": 38.398
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "What is the first name on the booking? For direct bookings, I can verify your reservation and then connect you with reception to process the early checkout and advise on any refund based on your booking terms.",
+        "words": [
+          {
+            "word": "What ",
+            "start": 39.64395825195312,
+            "end": 39.82520825195313
+          },
+          {
+            "word": "is ",
+            "start": 39.82520825195313,
+            "end": 39.94604174804687
+          },
+          {
+            "word": "the ",
+            "start": 39.94604174804687,
+            "end": 40.05541674804687
+          },
+          {
+            "word": "first ",
+            "start": 40.05541674804687,
+            "end": 40.30958325195313
+          },
+          {
+            "word": "name ",
+            "start": 40.30958325195313,
+            "end": 40.441875
+          },
+          {
+            "word": "on ",
+            "start": 40.441875,
+            "end": 40.514791748046875
+          },
+          {
+            "word": "the ",
+            "start": 40.514791748046875,
+            "end": 40.623125
+          },
+          {
+            "word": "booking?",
+            "start": 40.623125,
+            "end": 40.72
+          },
+          {
+            "word": " For ",
+            "start": 41.31320825195313,
+            "end": 41.50591674804687
+          },
+          {
+            "word": "direct ",
+            "start": 41.50591674804687,
+            "end": 41.80904174804687
+          },
+          {
+            "word": "bookings, ",
+            "start": 41.80904174804687,
+            "end": 42.32883325195313
+          },
+          {
+            "word": "I ",
+            "start": 42.32883325195313,
+            "end": 42.44966674804687
+          },
+          {
+            "word": "can ",
+            "start": 42.44966674804687,
+            "end": 42.606958251953124
+          },
+          {
+            "word": "verify ",
+            "start": 42.606958251953124,
+            "end": 43.00591674804687
+          },
+          {
+            "word": "your ",
+            "start": 43.00591674804687,
+            "end": 43.15070825195313
+          },
+          {
+            "word": "reservation ",
+            "start": 43.15070825195313,
+            "end": 43.816333251953125
+          },
+          {
+            "word": "and ",
+            "start": 43.816333251953125,
+            "end": 43.94966674804687
+          },
+          {
+            "word": "then ",
+            "start": 43.94966674804687,
+            "end": 44.13091674804687
+          },
+          {
+            "word": "connect ",
+            "start": 44.13091674804687,
+            "end": 44.493416748046876
+          },
+          {
+            "word": "you ",
+            "start": 44.493416748046876,
+            "end": 44.638208251953124
+          },
+          {
+            "word": "with ",
+            "start": 44.638208251953124,
+            "end": 44.73508325195313
+          },
+          {
+            "word": "reception ",
+            "start": 44.73508325195313,
+            "end": 44.81945825195312
+          },
+          {
+            "word": "to ",
+            "start": 44.81945825195312,
+            "end": 45.33925
+          },
+          {
+            "word": "process ",
+            "start": 45.33925,
+            "end": 45.448625
+          },
+          {
+            "word": "the ",
+            "start": 45.448625,
+            "end": 45.836125
+          },
+          {
+            "word": "early ",
+            "start": 45.836125,
+            "end": 45.96841674804688
+          },
+          {
+            "word": "checkout ",
+            "start": 45.96841674804688,
+            "end": 46.23508325195313
+          },
+          {
+            "word": "and ",
+            "start": 46.23508325195313,
+            "end": 46.68195825195313
+          },
+          {
+            "word": "advise ",
+            "start": 46.68195825195313,
+            "end": 46.815291748046874
+          },
+          {
+            "word": "on ",
+            "start": 46.815291748046874,
+            "end": 47.190291748046874
+          },
+          {
+            "word": "any ",
+            "start": 47.190291748046874,
+            "end": 47.311125
+          },
+          {
+            "word": "refund ",
+            "start": 47.311125,
+            "end": 47.54133325195313
+          },
+          {
+            "word": "based ",
+            "start": 47.54133325195313,
+            "end": 48.01216674804687
+          },
+          {
+            "word": "on ",
+            "start": 48.01216674804687,
+            "end": 48.30279174804687
+          },
+          {
+            "word": "your ",
+            "start": 48.30279174804687,
+            "end": 48.399666748046876
+          },
+          {
+            "word": "booking ",
+            "start": 48.399666748046876,
+            "end": 48.533
+          },
+          {
+            "word": "terms.",
+            "start": 48.533,
+            "end": 48.87154174804687
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "Does my voice name is [PERSON_REDACTED]? L I l y.",
+        "words": [
+          {
+            "word": "Does ",
+            "start": 51.078,
+            "end": 51.317998
+          },
+          {
+            "word": "my ",
+            "start": 51.317998,
+            "end": 51.477997
+          },
+          {
+            "word": "voice ",
+            "start": 51.477997,
+            "end": 51.718
+          },
+          {
+            "word": "name ",
+            "start": 51.788000000000004,
+            "end": 52.028000000000006
+          },
+          {
+            "word": "is ",
+            "start": 52.028000000000006,
+            "end": 52.428000000000004
+          },
+          {
+            "word": "Lily? ",
+            "start": 52.428000000000004,
+            "end": 52.828
+          },
+          {
+            "word": "L ",
+            "start": 53.148,
+            "end": 53.468
+          },
+          {
+            "word": "I ",
+            "start": 53.468,
+            "end": 53.708000000000006
+          },
+          {
+            "word": "l ",
+            "start": 53.708000000000006,
+            "end": 53.868
+          },
+          {
+            "word": "y.",
+            "start": 53.868,
+            "end": 54.028000000000006
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Thanks, [PERSON_REDACTED], what is your check in date?",
+        "words": [
+          {
+            "word": "Thanks, ",
+            "start": 59.11395825195312,
+            "end": 59.41604174804687
+          },
+          {
+            "word": "Lily, ",
+            "start": 59.41604174804687,
+            "end": 59.719166748046874
+          },
+          {
+            "word": "what ",
+            "start": 59.719166748046874,
+            "end": 59.876458251953125
+          },
+          {
+            "word": "is ",
+            "start": 59.876458251953125,
+            "end": 59.960833251953126
+          },
+          {
+            "word": "your ",
+            "start": 59.960833251953126,
+            "end": 59.99729174804688
+          },
+          {
+            "word": "check ",
+            "start": 59.99729174804688,
+            "end": 60.130625
+          },
+          {
+            "word": "in ",
+            "start": 60.130625,
+            "end": 60.359791748046874
+          },
+          {
+            "word": "date?",
+            "start": 60.359791748046874,
+            "end": 60.469166748046874
+          }
+        ],
+        "metadata": {
+          "response_id": 6
+        }
+      },
+      {
+        "role": "user",
+        "content": "I already checked in. I'm currently staying here. So my check out is on [OTHER_ID_REDACTED], but I want to check out tomorrow.",
+        "words": [
+          {
+            "word": "I ",
+            "start": 62.198,
+            "end": 62.678002
+          },
+          {
+            "word": "already ",
+            "start": 62.678002,
+            "end": 63.078
+          },
+          {
+            "word": "checked ",
+            "start": 63.078,
+            "end": 63.398
+          },
+          {
+            "word": "in. ",
+            "start": 63.398,
+            "end": 63.638000000000005
+          },
+          {
+            "word": "I'm ",
+            "start": 64.088,
+            "end": 64.488
+          },
+          {
+            "word": "currently ",
+            "start": 64.488,
+            "end": 64.88800499999999
+          },
+          {
+            "word": "staying ",
+            "start": 64.88800499999999,
+            "end": 65.368
+          },
+          {
+            "word": "here. ",
+            "start": 65.368,
+            "end": 65.768
+          },
+          {
+            "word": "So ",
+            "start": 66.21799999999999,
+            "end": 66.458
+          },
+          {
+            "word": "my ",
+            "start": 66.458,
+            "end": 66.698
+          },
+          {
+            "word": "check ",
+            "start": 66.698,
+            "end": 66.938
+          },
+          {
+            "word": "out ",
+            "start": 66.938,
+            "end": 67.098
+          },
+          {
+            "word": "is ",
+            "start": 67.098,
+            "end": 67.417996
+          },
+          {
+            "word": "on ",
+            "start": 67.417996,
+            "end": 67.818
+          },
+          {
+            "word": "eighth ",
+            "start": 67.818,
+            "end": 68.13799999999999
+          },
+          {
+            "word": "of ",
+            "start": 68.13799999999999,
+            "end": 68.377995
+          },
+          {
+            "word": "May, ",
+            "start": 68.377995,
+            "end": 68.938
+          },
+          {
+            "word": "but ",
+            "start": 69.178,
+            "end": 69.49799999999999
+          },
+          {
+            "word": "I ",
+            "start": 69.49799999999999,
+            "end": 69.737996
+          },
+          {
+            "word": "want ",
+            "start": 69.737996,
+            "end": 69.898
+          },
+          {
+            "word": "to ",
+            "start": 69.898,
+            "end": 70.05799499999999
+          },
+          {
+            "word": "check ",
+            "start": 70.05799499999999,
+            "end": 70.298
+          },
+          {
+            "word": "out ",
+            "start": 70.298,
+            "end": 70.458
+          },
+          {
+            "word": "tomorrow.",
+            "start": 70.848,
+            "end": 71.167996
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "[OTHER_ID_REDACTED]. Instead of eight o'clock.",
+        "words": [
+          {
+            "word": "twenty ",
+            "start": 71.917996,
+            "end": 72.157994
+          },
+          {
+            "word": "sixth ",
+            "start": 72.157994,
+            "end": 72.47798999999999
+          },
+          {
+            "word": "of ",
+            "start": 72.47798999999999,
+            "end": 72.63799999999999
+          },
+          {
+            "word": "Jan. ",
+            "start": 72.63799999999999,
+            "end": 72.958
+          },
+          {
+            "word": "Instead ",
+            "start": 73.38799999999999,
+            "end": 73.788
+          },
+          {
+            "word": "of ",
+            "start": 73.788,
+            "end": 73.868
+          },
+          {
+            "word": "eight ",
+            "start": 73.868,
+            "end": 74.10799999999999
+          },
+          {
+            "word": "o'clock.",
+            "start": 74.10799999999999,
+            "end": 74.428
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 86.338,
+            "end": 86.738
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment [URL_REDACTED] moment [URL_REDACTED] moment [URL_REDACTED] ",
+        "words": [
+          {
+            "word": "One ",
+            "start": 88.01045825195312,
+            "end": 88.19170825195313
+          },
+          {
+            "word": "moment ",
+            "start": 88.19170825195313,
+            "end": 88.49379174804687
+          },
+          {
+            "word": "please.",
+            "start": 88.49379174804687,
+            "end": 89.0865
+          },
+          {
+            "word": "One ",
+            "start": 89.12466674804688,
+            "end": 89.28195825195313
+          },
+          {
+            "word": "moment ",
+            "start": 89.28195825195313,
+            "end": 89.59654174804687
+          },
+          {
+            "word": "please.",
+            "start": 89.59654174804687,
+            "end": 90.18925
+          },
+          {
+            "word": "One ",
+            "start": 90.23020825195313,
+            "end": 90.36354174804687
+          },
+          {
+            "word": "moment ",
+            "start": 90.36354174804687,
+            "end": 90.665625
+          },
+          {
+            "word": "please.",
+            "start": 90.665625,
+            "end": 91.246875
+          },
+          {
+            "word": "One ",
+            "start": 91.250125,
+            "end": 91.40741674804687
+          }
+        ],
+        "metadata": {
+          "response_id": 14
+        }
+      },
+      {
+        "role": "agent",
+        "content": "moment please. I can help, but I need one detail to verify you, what was your check in date?",
+        "words": [
+          {
+            "word": "moment ",
+            "start": 91.40741674804687,
+            "end": 91.697
+          },
+          {
+            "word": "please.",
+            "start": 91.697,
+            "end": 92.30220825195312
+          },
+          {
+            "word": " I ",
+            "start": 92.34075,
+            "end": 92.462625
+          },
+          {
+            "word": "can ",
+            "start": 92.462625,
+            "end": 92.618875
+          },
+          {
+            "word": "help, ",
+            "start": 92.618875,
+            "end": 92.88554174804688
+          },
+          {
+            "word": "but ",
+            "start": 92.88554174804688,
+            "end": 93.03033325195312
+          },
+          {
+            "word": "I ",
+            "start": 93.03033325195312,
+            "end": 93.11470825195312
+          },
+          {
+            "word": "need ",
+            "start": 93.11470825195312,
+            "end": 93.33241674804688
+          },
+          {
+            "word": "one ",
+            "start": 93.33241674804688,
+            "end": 93.50220825195312
+          },
+          {
+            "word": "detail ",
+            "start": 93.50220825195312,
+            "end": 93.86470825195312
+          },
+          {
+            "word": "to ",
+            "start": 93.86470825195312,
+            "end": 93.97408325195312
+          },
+          {
+            "word": "verify ",
+            "start": 93.97408325195312,
+            "end": 94.493875
+          },
+          {
+            "word": "you, ",
+            "start": 94.493875,
+            "end": 94.675125
+          },
+          {
+            "word": "what ",
+            "start": 94.675125,
+            "end": 94.81991674804688
+          },
+          {
+            "word": "was ",
+            "start": 94.81991674804688,
+            "end": 94.94179174804688
+          },
+          {
+            "word": "your ",
+            "start": 94.94179174804688,
+            "end": 95.07408325195313
+          },
+          {
+            "word": "check ",
+            "start": 95.07408325195313,
+            "end": 95.28033325195312
+          },
+          {
+            "word": "in ",
+            "start": 95.28033325195312,
+            "end": 95.38866674804687
+          },
+          {
+            "word": "date?",
+            "start": 95.38866674804687,
+            "end": 95.87304174804687
+          }
+        ],
+        "metadata": {
+          "response_id": 14
+        }
+      },
+      {
+        "role": "user",
+        "content": "I I checked in on [OTHER_ID_REDACTED].",
+        "words": [
+          {
+            "word": "I ",
+            "start": 97.838,
+            "end": 98.07799999999999
+          },
+          {
+            "word": "I ",
+            "start": 98.07799999999999,
+            "end": 98.478
+          },
+          {
+            "word": "checked ",
+            "start": 98.478,
+            "end": 98.798
+          },
+          {
+            "word": "in ",
+            "start": 98.798,
+            "end": 98.958005
+          },
+          {
+            "word": "on ",
+            "start": 98.958005,
+            "end": 99.278004
+          },
+          {
+            "word": "twenty ",
+            "start": 99.278004,
+            "end": 99.59800399999999
+          },
+          {
+            "word": "sixth ",
+            "start": 99.59800399999999,
+            "end": 99.838
+          },
+          {
+            "word": "of ",
+            "start": 99.838,
+            "end": 100.07799999999999
+          },
+          {
+            "word": "December.",
+            "start": 100.07799999999999,
+            "end": 100.398
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment please. I am not finding the booking under [PERSON_REDACTED] with those dates, so I will connect you with our twenty four seven support team now to process the early checkout and confirm any refund options.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 115.90245825195312,
+            "end": 116.08370825195313
+          },
+          {
+            "word": "moment ",
+            "start": 116.08370825195313,
+            "end": 116.40975
+          },
+          {
+            "word": "please.",
+            "start": 116.40975,
+            "end": 117.02745825195312
+          },
+          {
+            "word": " I ",
+            "start": 117.06766674804688,
+            "end": 117.2135
+          },
+          {
+            "word": "am ",
+            "start": 117.2135,
+            "end": 117.37079174804687
+          },
+          {
+            "word": "not ",
+            "start": 117.37079174804687,
+            "end": 117.55204174804688
+          },
+          {
+            "word": "finding ",
+            "start": 117.55204174804688,
+            "end": 117.841625
+          },
+          {
+            "word": "the ",
+            "start": 117.841625,
+            "end": 117.951
+          },
+          {
+            "word": "booking ",
+            "start": 117.951,
+            "end": 118.326
+          },
+          {
+            "word": "under ",
+            "start": 118.326,
+            "end": 118.58016674804688
+          },
+          {
+            "word": "Lily ",
+            "start": 118.58016674804688,
+            "end": 118.83329174804688
+          },
+          {
+            "word": "with ",
+            "start": 118.83329174804688,
+            "end": 118.99058325195313
+          },
+          {
+            "word": "those ",
+            "start": 118.99058325195313,
+            "end": 119.24475
+          },
+          {
+            "word": "dates, ",
+            "start": 119.24475,
+            "end": 119.58329174804688
+          },
+          {
+            "word": "so ",
+            "start": 119.58329174804688,
+            "end": 119.77704174804687
+          },
+          {
+            "word": "I ",
+            "start": 119.77704174804687,
+            "end": 119.88641674804687
+          },
+          {
+            "word": "will ",
+            "start": 119.88641674804687,
+            "end": 120.091625
+          },
+          {
+            "word": "connect ",
+            "start": 120.091625,
+            "end": 120.38225
+          },
+          {
+            "word": "you ",
+            "start": 120.38225,
+            "end": 120.454125
+          },
+          {
+            "word": "with ",
+            "start": 120.454125,
+            "end": 120.50204174804688
+          },
+          {
+            "word": "our ",
+            "start": 120.50204174804688,
+            "end": 120.68433325195312
+          },
+          {
+            "word": "twenty ",
+            "start": 120.68433325195312,
+            "end": 120.829125
+          },
+          {
+            "word": "four ",
+            "start": 120.829125,
+            "end": 121.08329174804688
+          },
+          {
+            "word": "seven ",
+            "start": 121.08329174804688,
+            "end": 121.2885
+          },
+          {
+            "word": "support ",
+            "start": 121.2885,
+            "end": 121.60308325195312
+          },
+          {
+            "word": "team ",
+            "start": 121.60308325195312,
+            "end": 122.00204174804688
+          },
+          {
+            "word": "now ",
+            "start": 122.00204174804688,
+            "end": 122.316625
+          },
+          {
+            "word": "to ",
+            "start": 122.316625,
+            "end": 122.55829174804687
+          },
+          {
+            "word": "process ",
+            "start": 122.55829174804687,
+            "end": 122.70308325195313
+          },
+          {
+            "word": "the ",
+            "start": 122.70308325195313,
+            "end": 123.1635
+          },
+          {
+            "word": "early ",
+            "start": 123.1635,
+            "end": 123.28433325195313
+          },
+          {
+            "word": "checkout ",
+            "start": 123.28433325195313,
+            "end": 123.54995825195313
+          },
+          {
+            "word": "and ",
+            "start": 123.54995825195313,
+            "end": 124.06975
+          },
+          {
+            "word": "confirm ",
+            "start": 124.06975,
+            "end": 124.2635
+          },
+          {
+            "word": "any ",
+            "start": 124.2635,
+            "end": 124.747875
+          },
+          {
+            "word": "refund ",
+            "start": 124.747875,
+            "end": 124.96558325195312
+          },
+          {
+            "word": "options.",
+            "start": 124.96558325195312,
+            "end": 125.376
+          }
+        ],
+        "metadata": {
+          "response_id": 15
+        }
+      },
+      {
+        "role": "user",
+        "content": "Sure. Thank you.",
+        "words": [
+          {
+            "word": "Sure. ",
+            "start": 127.038,
+            "end": 127.517995
+          },
+          {
+            "word": "Thank ",
+            "start": 127.517995,
+            "end": 127.678
+          },
+          {
+            "word": "you.",
+            "start": 127.678,
+            "end": 127.838
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 130.48495825195312,
+            "end": 130.65475
+          },
+          {
+            "word": "me ",
+            "start": 130.65475,
+            "end": 130.76308325195313
+          },
+          {
+            "word": "connect ",
+            "start": 130.76308325195313,
+            "end": 131.07766674804688
+          },
+          {
+            "word": "you ",
+            "start": 131.07766674804688,
+            "end": 131.211
+          },
+          {
+            "word": "with ",
+            "start": 131.211,
+            "end": 131.282875
+          },
+          {
+            "word": "one ",
+            "start": 131.282875,
+            "end": 131.39120825195312
+          },
+          {
+            "word": "of ",
+            "start": 131.39120825195312,
+            "end": 131.53704174804687
+          },
+          {
+            "word": "our ",
+            "start": 131.53704174804687,
+            "end": 131.6339167480469
+          },
+          {
+            "word": "team ",
+            "start": 131.6339167480469,
+            "end": 131.77870825195313
+          },
+          {
+            "word": "members.",
+            "start": 131.77870825195313,
+            "end": 132.020375
+          }
+        ],
+        "metadata": {
+          "response_id": 17
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 141.09845825195313,
+            "end": 141.78804174804688
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi.",
+        "words": [
+          {
+            "word": "Hi.",
+            "start": 141.59699997,
+            "end": 141.917
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "[PERSON_REDACTED]. How can I help you?",
+        "words": [
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 142.407,
+            "end": 142.7269999
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 142.7269999,
+            "end": 143.047
+          },
+          {
+            "word": "How ",
+            "start": 143.047,
+            "end": 143.20700000000002
+          },
+          {
+            "word": "can ",
+            "start": 143.20700000000002,
+            "end": 143.28699980000002
+          },
+          {
+            "word": "I ",
+            "start": 143.28699980000002,
+            "end": 143.36700000000002
+          },
+          {
+            "word": "help ",
+            "start": 143.36700000000002,
+            "end": 143.447
+          },
+          {
+            "word": "you?",
+            "start": 143.447,
+            "end": 143.52700000000002
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a guest named [PERSON_REDACTED] who is currently staying with us and wants to check out early due to a family issue. She needs assistance with processing the early checkout and understanding any refund options based on her booking.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 143.64895825195313,
+            "end": 144.13333325195313
+          },
+          {
+            "word": "I ",
+            "start": 144.13333325195313,
+            "end": 144.25416674804688
+          },
+          {
+            "word": "have ",
+            "start": 144.25416674804688,
+            "end": 144.42291674804687
+          },
+          {
+            "word": "a ",
+            "start": 144.42291674804687,
+            "end": 144.49583325195312
+          },
+          {
+            "word": "guest ",
+            "start": 144.49583325195312,
+            "end": 144.68958325195314
+          },
+          {
+            "word": "named ",
+            "start": 144.68958325195314,
+            "end": 144.7375
+          },
+          {
+            "word": "Lily ",
+            "start": 144.7375,
+            "end": 144.96770825195313
+          },
+          {
+            "word": "who ",
+            "start": 144.96770825195313,
+            "end": 145.33020825195314
+          },
+          {
+            "word": "is ",
+            "start": 145.33020825195314,
+            "end": 145.52395825195313
+          },
+          {
+            "word": "currently ",
+            "start": 145.52395825195313,
+            "end": 145.65729174804687
+          },
+          {
+            "word": "staying ",
+            "start": 145.65729174804687,
+            "end": 146.06875
+          },
+          {
+            "word": "with ",
+            "start": 146.06875,
+            "end": 146.35833325195313
+          },
+          {
+            "word": "us ",
+            "start": 146.35833325195313,
+            "end": 146.528125
+          },
+          {
+            "word": "and ",
+            "start": 146.528125,
+            "end": 146.72083325195314
+          },
+          {
+            "word": "wants ",
+            "start": 146.72083325195314,
+            "end": 146.878125
+          },
+          {
+            "word": "to ",
+            "start": 146.878125,
+            "end": 147.10833325195313
+          },
+          {
+            "word": "check ",
+            "start": 147.10833325195313,
+            "end": 147.21666674804686
+          },
+          {
+            "word": "out ",
+            "start": 147.21666674804686,
+            "end": 147.446875
+          },
+          {
+            "word": "early ",
+            "start": 147.446875,
+            "end": 147.61666674804687
+          },
+          {
+            "word": "due ",
+            "start": 147.61666674804687,
+            "end": 148.03958325195313
+          },
+          {
+            "word": "to ",
+            "start": 148.03958325195313,
+            "end": 148.25729174804687
+          },
+          {
+            "word": "a ",
+            "start": 148.25729174804687,
+            "end": 148.378125
+          },
+          {
+            "word": "family ",
+            "start": 148.378125,
+            "end": 148.4875
+          },
+          {
+            "word": "issue.",
+            "start": 148.4875,
+            "end": 148.89791674804687
+          },
+          {
+            "word": " She ",
+            "start": 149.56175,
+            "end": 149.7555
+          },
+          {
+            "word": "needs ",
+            "start": 149.7555,
+            "end": 149.99716674804688
+          },
+          {
+            "word": "assistance ",
+            "start": 149.99716674804688,
+            "end": 150.56591674804687
+          },
+          {
+            "word": "with ",
+            "start": 150.56591674804687,
+            "end": 150.75966674804687
+          },
+          {
+            "word": "processing ",
+            "start": 150.75966674804687,
+            "end": 151.38883325195312
+          },
+          {
+            "word": "the ",
+            "start": 151.38883325195312,
+            "end": 151.521125
+          },
+          {
+            "word": "early ",
+            "start": 151.521125,
+            "end": 151.77529174804687
+          },
+          {
+            "word": "checkout ",
+            "start": 151.77529174804687,
+            "end": 152.271125
+          },
+          {
+            "word": "and ",
+            "start": 152.271125,
+            "end": 152.464875
+          },
+          {
+            "word": "understanding ",
+            "start": 152.464875,
+            "end": 153.06904174804689
+          },
+          {
+            "word": "any ",
+            "start": 153.06904174804689,
+            "end": 153.31175
+          },
+          {
+            "word": "refund ",
+            "start": 153.31175,
+            "end": 153.73466674804686
+          },
+          {
+            "word": "options ",
+            "start": 153.73466674804686,
+            "end": 154.218
+          },
+          {
+            "word": "based ",
+            "start": 154.218,
+            "end": 154.53258325195313
+          },
+          {
+            "word": "on ",
+            "start": 154.53258325195313,
+            "end": 154.677375
+          },
+          {
+            "word": "her ",
+            "start": 154.677375,
+            "end": 154.82320825195313
+          },
+          {
+            "word": "booking.",
+            "start": 154.82320825195313,
+            "end": 155.46383325195313
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.880958251953125,
+            "end": 1.122625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.122625,
+            "end": 1.449708251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.449708251953125,
+            "end": 1.583041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.583041748046875,
+            "end": 1.921583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.921583251953125,
+            "end": 2.005958251953125
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.005958251953125,
+            "end": 2.212208251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.069083251953125,
+            "end": 3.202416748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.202416748046875,
+            "end": 3.372208251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.372208251953125,
+            "end": 3.480541748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.480541748046875,
+            "end": 3.928458251953125
+          },
+          {
+            "word": "- ",
+            "start": 3.928458251953125,
+            "end": 4.363875
+          },
+          {
+            "word": "how ",
+            "start": 4.363875,
+            "end": 4.521166748046875
+          },
+          {
+            "word": "can ",
+            "start": 4.521166748046875,
+            "end": 4.593041748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.593041748046875,
+            "end": 4.762833251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.762833251953125,
+            "end": 4.896166748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.896166748046875,
+            "end": 5.487833251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.474166748046875,
+            "end": 5.474166748046875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "I said the We just had an issue with our family member. So we want to check out early. Just wanted to check, is there any refund? Like, how do I apply for early checkout?",
+        "words": [
+          {
+            "word": "I ",
+            "start": 6.688,
+            "end": 7.008
+          },
+          {
+            "word": "said ",
+            "start": 7.008,
+            "end": 7.248
+          },
+          {
+            "word": "the ",
+            "start": 7.248,
+            "end": 7.488
+          },
+          {
+            "word": "We ",
+            "start": 8.948001,
+            "end": 9.267999999999999
+          },
+          {
+            "word": "just ",
+            "start": 9.267999999999999,
+            "end": 9.508
+          },
+          {
+            "word": "had ",
+            "start": 9.508,
+            "end": 9.748
+          },
+          {
+            "word": "an ",
+            "start": 9.748,
+            "end": 9.828000999999999
+          },
+          {
+            "word": "issue ",
+            "start": 9.828000999999999,
+            "end": 10.228
+          },
+          {
+            "word": "with ",
+            "start": 10.228,
+            "end": 10.628001
+          },
+          {
+            "word": "our ",
+            "start": 10.628001,
+            "end": 10.948001
+          },
+          {
+            "word": "family ",
+            "start": 10.948001,
+            "end": 11.347999999999999
+          },
+          {
+            "word": "member. ",
+            "start": 11.347999999999999,
+            "end": 11.668
+          },
+          {
+            "word": "So ",
+            "start": 12.037999999999998,
+            "end": 12.357999
+          },
+          {
+            "word": "we ",
+            "start": 12.357999,
+            "end": 12.517999
+          },
+          {
+            "word": "want ",
+            "start": 12.517999,
+            "end": 12.758
+          },
+          {
+            "word": "to ",
+            "start": 12.758,
+            "end": 12.838
+          },
+          {
+            "word": "check ",
+            "start": 12.838,
+            "end": 13.078
+          },
+          {
+            "word": "out ",
+            "start": 13.078,
+            "end": 13.317998999999999
+          },
+          {
+            "word": "early. ",
+            "start": 13.317998999999999,
+            "end": 13.957999
+          },
+          {
+            "word": "Just ",
+            "start": 14.037999999999998,
+            "end": 14.2779995
+          },
+          {
+            "word": "wanted ",
+            "start": 14.2779995,
+            "end": 14.597999999999999
+          },
+          {
+            "word": "to ",
+            "start": 14.597999999999999,
+            "end": 14.838
+          },
+          {
+            "word": "check, ",
+            "start": 14.838,
+            "end": 15.158
+          },
+          {
+            "word": "is ",
+            "start": 15.158,
+            "end": 15.477998999999999
+          },
+          {
+            "word": "there ",
+            "start": 15.477998999999999,
+            "end": 15.637998999999999
+          },
+          {
+            "word": "any ",
+            "start": 15.637998999999999,
+            "end": 15.797999999999998
+          },
+          {
+            "word": "refund? ",
+            "start": 16.598,
+            "end": 17.157999999999998
+          },
+          {
+            "word": "Like, ",
+            "start": 17.157999999999998,
+            "end": 17.398001
+          },
+          {
+            "word": "how ",
+            "start": 17.398001,
+            "end": 17.478001
+          },
+          {
+            "word": "do ",
+            "start": 17.478001,
+            "end": 17.638001
+          },
+          {
+            "word": "I ",
+            "start": 17.638001,
+            "end": 17.798
+          },
+          {
+            "word": "apply ",
+            "start": 17.798,
+            "end": 18.118
+          },
+          {
+            "word": "for ",
+            "start": 18.118,
+            "end": 18.358
+          },
+          {
+            "word": "early ",
+            "start": 18.918,
+            "end": 19.238
+          },
+          {
+            "word": "checkout?",
+            "start": 19.238,
+            "end": 19.637999999999998
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Are you booked directly with us, or through [URL_REDACTED] or Airbnb? If you check out early, any refund depends on the booking terms on your confirmation, but I can connect you with our team right now to help process the early checkout and confirm what is possible.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 21.051958251953124,
+            "end": 21.197791748046875
+          },
+          {
+            "word": "you ",
+            "start": 21.197791748046875,
+            "end": 21.306125
+          },
+          {
+            "word": "booked ",
+            "start": 21.306125,
+            "end": 21.560291748046875
+          },
+          {
+            "word": "directly ",
+            "start": 21.560291748046875,
+            "end": 21.849875
+          },
+          {
+            "word": "with ",
+            "start": 21.849875,
+            "end": 21.983208251953126
+          },
+          {
+            "word": "us, ",
+            "start": 21.983208251953126,
+            "end": 22.188416748046876
+          },
+          {
+            "word": "or ",
+            "start": 22.188416748046876,
+            "end": 22.454041748046876
+          },
+          {
+            "word": "through ",
+            "start": 22.454041748046876,
+            "end": 22.599875
+          },
+          {
+            "word": "[URL_REDACTED] ",
+            "start": 22.599875,
+            "end": 22.841541748046875
+          },
+          {
+            "word": "or ",
+            "start": 22.841541748046875,
+            "end": 23.156125
+          },
+          {
+            "word": "Airbnb?",
+            "start": 23.156125,
+            "end": 23.349875
+          },
+          {
+            "word": " If ",
+            "start": 24.713708251953125,
+            "end": 24.871
+          },
+          {
+            "word": "you ",
+            "start": 24.871,
+            "end": 24.991833251953125
+          },
+          {
+            "word": "check ",
+            "start": 24.991833251953125,
+            "end": 25.209541748046874
+          },
+          {
+            "word": "out ",
+            "start": 25.209541748046874,
+            "end": 25.366833251953125
+          },
+          {
+            "word": "early, ",
+            "start": 25.366833251953125,
+            "end": 25.705375
+          },
+          {
+            "word": "any ",
+            "start": 25.705375,
+            "end": 25.959541748046874
+          },
+          {
+            "word": "refund ",
+            "start": 25.959541748046874,
+            "end": 26.431416748046875
+          },
+          {
+            "word": "depends ",
+            "start": 26.431416748046875,
+            "end": 26.782458251953123
+          },
+          {
+            "word": "on ",
+            "start": 26.782458251953123,
+            "end": 26.878291748046873
+          },
+          {
+            "word": "the ",
+            "start": 26.878291748046873,
+            "end": 26.987666748046873
+          },
+          {
+            "word": "booking ",
+            "start": 26.987666748046873,
+            "end": 27.30225
+          },
+          {
+            "word": "terms ",
+            "start": 27.30225,
+            "end": 27.580375
+          },
+          {
+            "word": "on ",
+            "start": 27.580375,
+            "end": 27.688708251953123
+          },
+          {
+            "word": "your ",
+            "start": 27.688708251953123,
+            "end": 27.822041748046875
+          },
+          {
+            "word": "confirmation, ",
+            "start": 27.822041748046875,
+            "end": 28.535583251953124
+          },
+          {
+            "word": "but ",
+            "start": 28.535583251953124,
+            "end": 29.018916748046873
+          },
+          {
+            "word": "I ",
+            "start": 29.018916748046873,
+            "end": 29.104333251953125
+          },
+          {
+            "word": "can ",
+            "start": 29.104333251953125,
+            "end": 29.273083251953125
+          },
+          {
+            "word": "connect ",
+            "start": 29.273083251953125,
+            "end": 29.636625
+          },
+          {
+            "word": "you ",
+            "start": 29.636625,
+            "end": 29.853291748046875
+          },
+          {
+            "word": "with ",
+            "start": 29.853291748046875,
+            "end": 30.059541748046875
+          },
+          {
+            "word": "our ",
+            "start": 30.059541748046875,
+            "end": 30.192875
+          },
+          {
+            "word": "team ",
+            "start": 30.192875,
+            "end": 30.506416748046874
+          },
+          {
+            "word": "right ",
+            "start": 30.506416748046874,
+            "end": 30.760583251953125
+          },
+          {
+            "word": "now ",
+            "start": 30.760583251953125,
+            "end": 31.292875
+          },
+          {
+            "word": "to ",
+            "start": 31.292875,
+            "end": 31.462666748046875
+          },
+          {
+            "word": "help ",
+            "start": 31.462666748046875,
+            "end": 31.643916748046873
+          },
+          {
+            "word": "process ",
+            "start": 31.643916748046873,
+            "end": 32.12725
+          },
+          {
+            "word": "the ",
+            "start": 32.12725,
+            "end": 32.26058325195312
+          },
+          {
+            "word": "early ",
+            "start": 32.26058325195312,
+            "end": 32.52620825195312
+          },
+          {
+            "word": "checkout ",
+            "start": 32.52620825195312,
+            "end": 32.998083251953126
+          },
+          {
+            "word": "and ",
+            "start": 32.998083251953126,
+            "end": 33.155375
+          },
+          {
+            "word": "confirm ",
+            "start": 33.155375,
+            "end": 33.65120825195312
+          },
+          {
+            "word": "what ",
+            "start": 33.65120825195312,
+            "end": 33.83245825195313
+          },
+          {
+            "word": "is ",
+            "start": 33.83245825195313,
+            "end": 33.98975
+          },
+          {
+            "word": "possible.",
+            "start": 33.98975,
+            "end": 34.80016674804688
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "Whiskey's. I spoke directly with you.",
+        "words": [
+          {
+            "word": "Whiskey's. ",
+            "start": 35.817998,
+            "end": 36.457997000000006
+          },
+          {
+            "word": "I ",
+            "start": 37.198002,
+            "end": 37.438
+          },
+          {
+            "word": "spoke ",
+            "start": 37.438,
+            "end": 37.678002
+          },
+          {
+            "word": "directly ",
+            "start": 37.678002,
+            "end": 38.078
+          },
+          {
+            "word": "with ",
+            "start": 38.078,
+            "end": 38.238
+          },
+          {
+            "word": "you.",
+            "start": 38.238,
+            "end": 38.398
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "What is the first name on the booking? For direct bookings, I can verify your reservation and then connect you with reception to process the early checkout and advise on any refund based on your booking terms.",
+        "words": [
+          {
+            "word": "What ",
+            "start": 39.64395825195312,
+            "end": 39.82520825195313
+          },
+          {
+            "word": "is ",
+            "start": 39.82520825195313,
+            "end": 39.94604174804687
+          },
+          {
+            "word": "the ",
+            "start": 39.94604174804687,
+            "end": 40.05541674804687
+          },
+          {
+            "word": "first ",
+            "start": 40.05541674804687,
+            "end": 40.30958325195313
+          },
+          {
+            "word": "name ",
+            "start": 40.30958325195313,
+            "end": 40.441875
+          },
+          {
+            "word": "on ",
+            "start": 40.441875,
+            "end": 40.514791748046875
+          },
+          {
+            "word": "the ",
+            "start": 40.514791748046875,
+            "end": 40.623125
+          },
+          {
+            "word": "booking?",
+            "start": 40.623125,
+            "end": 40.72
+          },
+          {
+            "word": " For ",
+            "start": 41.31320825195313,
+            "end": 41.50591674804687
+          },
+          {
+            "word": "direct ",
+            "start": 41.50591674804687,
+            "end": 41.80904174804687
+          },
+          {
+            "word": "bookings, ",
+            "start": 41.80904174804687,
+            "end": 42.32883325195313
+          },
+          {
+            "word": "I ",
+            "start": 42.32883325195313,
+            "end": 42.44966674804687
+          },
+          {
+            "word": "can ",
+            "start": 42.44966674804687,
+            "end": 42.606958251953124
+          },
+          {
+            "word": "verify ",
+            "start": 42.606958251953124,
+            "end": 43.00591674804687
+          },
+          {
+            "word": "your ",
+            "start": 43.00591674804687,
+            "end": 43.15070825195313
+          },
+          {
+            "word": "reservation ",
+            "start": 43.15070825195313,
+            "end": 43.816333251953125
+          },
+          {
+            "word": "and ",
+            "start": 43.816333251953125,
+            "end": 43.94966674804687
+          },
+          {
+            "word": "then ",
+            "start": 43.94966674804687,
+            "end": 44.13091674804687
+          },
+          {
+            "word": "connect ",
+            "start": 44.13091674804687,
+            "end": 44.493416748046876
+          },
+          {
+            "word": "you ",
+            "start": 44.493416748046876,
+            "end": 44.638208251953124
+          },
+          {
+            "word": "with ",
+            "start": 44.638208251953124,
+            "end": 44.73508325195313
+          },
+          {
+            "word": "reception ",
+            "start": 44.73508325195313,
+            "end": 44.81945825195312
+          },
+          {
+            "word": "to ",
+            "start": 44.81945825195312,
+            "end": 45.33925
+          },
+          {
+            "word": "process ",
+            "start": 45.33925,
+            "end": 45.448625
+          },
+          {
+            "word": "the ",
+            "start": 45.448625,
+            "end": 45.836125
+          },
+          {
+            "word": "early ",
+            "start": 45.836125,
+            "end": 45.96841674804688
+          },
+          {
+            "word": "checkout ",
+            "start": 45.96841674804688,
+            "end": 46.23508325195313
+          },
+          {
+            "word": "and ",
+            "start": 46.23508325195313,
+            "end": 46.68195825195313
+          },
+          {
+            "word": "advise ",
+            "start": 46.68195825195313,
+            "end": 46.815291748046874
+          },
+          {
+            "word": "on ",
+            "start": 46.815291748046874,
+            "end": 47.190291748046874
+          },
+          {
+            "word": "any ",
+            "start": 47.190291748046874,
+            "end": 47.311125
+          },
+          {
+            "word": "refund ",
+            "start": 47.311125,
+            "end": 47.54133325195313
+          },
+          {
+            "word": "based ",
+            "start": 47.54133325195313,
+            "end": 48.01216674804687
+          },
+          {
+            "word": "on ",
+            "start": 48.01216674804687,
+            "end": 48.30279174804687
+          },
+          {
+            "word": "your ",
+            "start": 48.30279174804687,
+            "end": 48.399666748046876
+          },
+          {
+            "word": "booking ",
+            "start": 48.399666748046876,
+            "end": 48.533
+          },
+          {
+            "word": "terms.",
+            "start": 48.533,
+            "end": 48.87154174804687
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "Does my voice name is [PERSON_REDACTED]? L I l y.",
+        "words": [
+          {
+            "word": "Does ",
+            "start": 51.078,
+            "end": 51.317998
+          },
+          {
+            "word": "my ",
+            "start": 51.317998,
+            "end": 51.477997
+          },
+          {
+            "word": "voice ",
+            "start": 51.477997,
+            "end": 51.718
+          },
+          {
+            "word": "name ",
+            "start": 51.788000000000004,
+            "end": 52.028000000000006
+          },
+          {
+            "word": "is ",
+            "start": 52.028000000000006,
+            "end": 52.428000000000004
+          },
+          {
+            "word": "Lily? ",
+            "start": 52.428000000000004,
+            "end": 52.828
+          },
+          {
+            "word": "L ",
+            "start": 53.148,
+            "end": 53.468
+          },
+          {
+            "word": "I ",
+            "start": 53.468,
+            "end": 53.708000000000006
+          },
+          {
+            "word": "l ",
+            "start": 53.708000000000006,
+            "end": 53.868
+          },
+          {
+            "word": "y.",
+            "start": 53.868,
+            "end": 54.028000000000006
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Thanks, [PERSON_REDACTED], what is your check in date?",
+        "words": [
+          {
+            "word": "Thanks, ",
+            "start": 59.11395825195312,
+            "end": 59.41604174804687
+          },
+          {
+            "word": "Lily, ",
+            "start": 59.41604174804687,
+            "end": 59.719166748046874
+          },
+          {
+            "word": "what ",
+            "start": 59.719166748046874,
+            "end": 59.876458251953125
+          },
+          {
+            "word": "is ",
+            "start": 59.876458251953125,
+            "end": 59.960833251953126
+          },
+          {
+            "word": "your ",
+            "start": 59.960833251953126,
+            "end": 59.99729174804688
+          },
+          {
+            "word": "check ",
+            "start": 59.99729174804688,
+            "end": 60.130625
+          },
+          {
+            "word": "in ",
+            "start": 60.130625,
+            "end": 60.359791748046874
+          },
+          {
+            "word": "date?",
+            "start": 60.359791748046874,
+            "end": 60.469166748046874
+          }
+        ],
+        "metadata": {
+          "response_id": 6
+        }
+      },
+      {
+        "role": "user",
+        "content": "I already checked in. I'm currently staying here. So my check out is on [OTHER_ID_REDACTED], but I want to check out tomorrow.",
+        "words": [
+          {
+            "word": "I ",
+            "start": 62.198,
+            "end": 62.678002
+          },
+          {
+            "word": "already ",
+            "start": 62.678002,
+            "end": 63.078
+          },
+          {
+            "word": "checked ",
+            "start": 63.078,
+            "end": 63.398
+          },
+          {
+            "word": "in. ",
+            "start": 63.398,
+            "end": 63.638000000000005
+          },
+          {
+            "word": "I'm ",
+            "start": 64.088,
+            "end": 64.488
+          },
+          {
+            "word": "currently ",
+            "start": 64.488,
+            "end": 64.88800499999999
+          },
+          {
+            "word": "staying ",
+            "start": 64.88800499999999,
+            "end": 65.368
+          },
+          {
+            "word": "here. ",
+            "start": 65.368,
+            "end": 65.768
+          },
+          {
+            "word": "So ",
+            "start": 66.21799999999999,
+            "end": 66.458
+          },
+          {
+            "word": "my ",
+            "start": 66.458,
+            "end": 66.698
+          },
+          {
+            "word": "check ",
+            "start": 66.698,
+            "end": 66.938
+          },
+          {
+            "word": "out ",
+            "start": 66.938,
+            "end": 67.098
+          },
+          {
+            "word": "is ",
+            "start": 67.098,
+            "end": 67.417996
+          },
+          {
+            "word": "on ",
+            "start": 67.417996,
+            "end": 67.818
+          },
+          {
+            "word": "eighth ",
+            "start": 67.818,
+            "end": 68.13799999999999
+          },
+          {
+            "word": "of ",
+            "start": 68.13799999999999,
+            "end": 68.377995
+          },
+          {
+            "word": "May, ",
+            "start": 68.377995,
+            "end": 68.938
+          },
+          {
+            "word": "but ",
+            "start": 69.178,
+            "end": 69.49799999999999
+          },
+          {
+            "word": "I ",
+            "start": 69.49799999999999,
+            "end": 69.737996
+          },
+          {
+            "word": "want ",
+            "start": 69.737996,
+            "end": 69.898
+          },
+          {
+            "word": "to ",
+            "start": 69.898,
+            "end": 70.05799499999999
+          },
+          {
+            "word": "check ",
+            "start": 70.05799499999999,
+            "end": 70.298
+          },
+          {
+            "word": "out ",
+            "start": 70.298,
+            "end": 70.458
+          },
+          {
+            "word": "tomorrow.",
+            "start": 70.848,
+            "end": 71.167996
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "[OTHER_ID_REDACTED]. Instead of eight o'clock.",
+        "words": [
+          {
+            "word": "twenty ",
+            "start": 71.917996,
+            "end": 72.157994
+          },
+          {
+            "word": "sixth ",
+            "start": 72.157994,
+            "end": 72.47798999999999
+          },
+          {
+            "word": "of ",
+            "start": 72.47798999999999,
+            "end": 72.63799999999999
+          },
+          {
+            "word": "Jan. ",
+            "start": 72.63799999999999,
+            "end": 72.958
+          },
+          {
+            "word": "Instead ",
+            "start": 73.38799999999999,
+            "end": 73.788
+          },
+          {
+            "word": "of ",
+            "start": 73.788,
+            "end": 73.868
+          },
+          {
+            "word": "eight ",
+            "start": 73.868,
+            "end": 74.10799999999999
+          },
+          {
+            "word": "o'clock.",
+            "start": 74.10799999999999,
+            "end": 74.428
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "9bf2f4b77527cd44",
+        "name": "verify_user",
+        "arguments": "{\"booking_number\": \"\", \"reference_id\": \"\", \"first_name\": \"Lily\", \"check_in_date\": \"2026-01-25\", \"check_out_date\": \"2026-05-08\"}",
+        "time_sec": 75.946,
+        "type": "mcp"
+      },
+      {
+        "role": "user",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 86.338,
+            "end": 86.738
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment [URL_REDACTED] moment [URL_REDACTED] moment [URL_REDACTED] ",
+        "words": [
+          {
+            "word": "One ",
+            "start": 88.01045825195312,
+            "end": 88.19170825195313
+          },
+          {
+            "word": "moment ",
+            "start": 88.19170825195313,
+            "end": 88.49379174804687
+          },
+          {
+            "word": "please.",
+            "start": 88.49379174804687,
+            "end": 89.0865
+          },
+          {
+            "word": "One ",
+            "start": 89.12466674804688,
+            "end": 89.28195825195313
+          },
+          {
+            "word": "moment ",
+            "start": 89.28195825195313,
+            "end": 89.59654174804687
+          },
+          {
+            "word": "please.",
+            "start": 89.59654174804687,
+            "end": 90.18925
+          },
+          {
+            "word": "One ",
+            "start": 90.23020825195313,
+            "end": 90.36354174804687
+          },
+          {
+            "word": "moment ",
+            "start": 90.36354174804687,
+            "end": 90.665625
+          },
+          {
+            "word": "please.",
+            "start": 90.665625,
+            "end": 91.246875
+          },
+          {
+            "word": "One ",
+            "start": 91.250125,
+            "end": 91.40741674804687
+          }
+        ],
+        "metadata": {
+          "response_id": 14
+        }
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "9bf2f4b77527cd44",
+        "content": "\"[{\\\"result\\\":\\\"No booking found for the provided name and dates\\\"}]\"",
+        "time_sec": 91.281
+      },
+      {
+        "role": "agent",
+        "content": "moment please. I can help, but I need one detail to verify you, what was your check in date?",
+        "words": [
+          {
+            "word": "moment ",
+            "start": 91.40741674804687,
+            "end": 91.697
+          },
+          {
+            "word": "please.",
+            "start": 91.697,
+            "end": 92.30220825195312
+          },
+          {
+            "word": " I ",
+            "start": 92.34075,
+            "end": 92.462625
+          },
+          {
+            "word": "can ",
+            "start": 92.462625,
+            "end": 92.618875
+          },
+          {
+            "word": "help, ",
+            "start": 92.618875,
+            "end": 92.88554174804688
+          },
+          {
+            "word": "but ",
+            "start": 92.88554174804688,
+            "end": 93.03033325195312
+          },
+          {
+            "word": "I ",
+            "start": 93.03033325195312,
+            "end": 93.11470825195312
+          },
+          {
+            "word": "need ",
+            "start": 93.11470825195312,
+            "end": 93.33241674804688
+          },
+          {
+            "word": "one ",
+            "start": 93.33241674804688,
+            "end": 93.50220825195312
+          },
+          {
+            "word": "detail ",
+            "start": 93.50220825195312,
+            "end": 93.86470825195312
+          },
+          {
+            "word": "to ",
+            "start": 93.86470825195312,
+            "end": 93.97408325195312
+          },
+          {
+            "word": "verify ",
+            "start": 93.97408325195312,
+            "end": 94.493875
+          },
+          {
+            "word": "you, ",
+            "start": 94.493875,
+            "end": 94.675125
+          },
+          {
+            "word": "what ",
+            "start": 94.675125,
+            "end": 94.81991674804688
+          },
+          {
+            "word": "was ",
+            "start": 94.81991674804688,
+            "end": 94.94179174804688
+          },
+          {
+            "word": "your ",
+            "start": 94.94179174804688,
+            "end": 95.07408325195313
+          },
+          {
+            "word": "check ",
+            "start": 95.07408325195313,
+            "end": 95.28033325195312
+          },
+          {
+            "word": "in ",
+            "start": 95.28033325195312,
+            "end": 95.38866674804687
+          },
+          {
+            "word": "date?",
+            "start": 95.38866674804687,
+            "end": 95.87304174804687
+          }
+        ],
+        "metadata": {
+          "response_id": 14
+        }
+      },
+      {
+        "role": "user",
+        "content": "I I checked in on [OTHER_ID_REDACTED].",
+        "words": [
+          {
+            "word": "I ",
+            "start": 97.838,
+            "end": 98.07799999999999
+          },
+          {
+            "word": "I ",
+            "start": 98.07799999999999,
+            "end": 98.478
+          },
+          {
+            "word": "checked ",
+            "start": 98.478,
+            "end": 98.798
+          },
+          {
+            "word": "in ",
+            "start": 98.798,
+            "end": 98.958005
+          },
+          {
+            "word": "on ",
+            "start": 98.958005,
+            "end": 99.278004
+          },
+          {
+            "word": "twenty ",
+            "start": 99.278004,
+            "end": 99.59800399999999
+          },
+          {
+            "word": "sixth ",
+            "start": 99.59800399999999,
+            "end": 99.838
+          },
+          {
+            "word": "of ",
+            "start": 99.838,
+            "end": 100.07799999999999
+          },
+          {
+            "word": "December.",
+            "start": 100.07799999999999,
+            "end": 100.398
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "[PERSON_REDACTED]",
+        "name": "verify_user",
+        "arguments": "{\"booking_number\": \"\", \"reference_id\": \"\", \"first_name\": \"Lily\", \"check_in_date\": \"2025-12-26\", \"check_out_date\": \"2026-05-08\"}",
+        "time_sec": 101.699,
+        "type": "mcp"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "[PERSON_REDACTED]",
+        "content": "\"[{\\\"result\\\":\\\"No booking found for the provided name and dates\\\"}]\"",
+        "time_sec": 114.989
+      },
+      {
+        "role": "agent",
+        "content": "One moment please. I am not finding the booking under [PERSON_REDACTED] with those dates, so I will connect you with our twenty four seven support team now to process the early checkout and confirm any refund options.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 115.90245825195312,
+            "end": 116.08370825195313
+          },
+          {
+            "word": "moment ",
+            "start": 116.08370825195313,
+            "end": 116.40975
+          },
+          {
+            "word": "please.",
+            "start": 116.40975,
+            "end": 117.02745825195312
+          },
+          {
+            "word": " I ",
+            "start": 117.06766674804688,
+            "end": 117.2135
+          },
+          {
+            "word": "am ",
+            "start": 117.2135,
+            "end": 117.37079174804687
+          },
+          {
+            "word": "not ",
+            "start": 117.37079174804687,
+            "end": 117.55204174804688
+          },
+          {
+            "word": "finding ",
+            "start": 117.55204174804688,
+            "end": 117.841625
+          },
+          {
+            "word": "the ",
+            "start": 117.841625,
+            "end": 117.951
+          },
+          {
+            "word": "booking ",
+            "start": 117.951,
+            "end": 118.326
+          },
+          {
+            "word": "under ",
+            "start": 118.326,
+            "end": 118.58016674804688
+          },
+          {
+            "word": "Lily ",
+            "start": 118.58016674804688,
+            "end": 118.83329174804688
+          },
+          {
+            "word": "with ",
+            "start": 118.83329174804688,
+            "end": 118.99058325195313
+          },
+          {
+            "word": "those ",
+            "start": 118.99058325195313,
+            "end": 119.24475
+          },
+          {
+            "word": "dates, ",
+            "start": 119.24475,
+            "end": 119.58329174804688
+          },
+          {
+            "word": "so ",
+            "start": 119.58329174804688,
+            "end": 119.77704174804687
+          },
+          {
+            "word": "I ",
+            "start": 119.77704174804687,
+            "end": 119.88641674804687
+          },
+          {
+            "word": "will ",
+            "start": 119.88641674804687,
+            "end": 120.091625
+          },
+          {
+            "word": "connect ",
+            "start": 120.091625,
+            "end": 120.38225
+          },
+          {
+            "word": "you ",
+            "start": 120.38225,
+            "end": 120.454125
+          },
+          {
+            "word": "with ",
+            "start": 120.454125,
+            "end": 120.50204174804688
+          },
+          {
+            "word": "our ",
+            "start": 120.50204174804688,
+            "end": 120.68433325195312
+          },
+          {
+            "word": "twenty ",
+            "start": 120.68433325195312,
+            "end": 120.829125
+          },
+          {
+            "word": "four ",
+            "start": 120.829125,
+            "end": 121.08329174804688
+          },
+          {
+            "word": "seven ",
+            "start": 121.08329174804688,
+            "end": 121.2885
+          },
+          {
+            "word": "support ",
+            "start": 121.2885,
+            "end": 121.60308325195312
+          },
+          {
+            "word": "team ",
+            "start": 121.60308325195312,
+            "end": 122.00204174804688
+          },
+          {
+            "word": "now ",
+            "start": 122.00204174804688,
+            "end": 122.316625
+          },
+          {
+            "word": "to ",
+            "start": 122.316625,
+            "end": 122.55829174804687
+          },
+          {
+            "word": "process ",
+            "start": 122.55829174804687,
+            "end": 122.70308325195313
+          },
+          {
+            "word": "the ",
+            "start": 122.70308325195313,
+            "end": 123.1635
+          },
+          {
+            "word": "early ",
+            "start": 123.1635,
+            "end": 123.28433325195313
+          },
+          {
+            "word": "checkout ",
+            "start": 123.28433325195313,
+            "end": 123.54995825195313
+          },
+          {
+            "word": "and ",
+            "start": 123.54995825195313,
+            "end": 124.06975
+          },
+          {
+            "word": "confirm ",
+            "start": 124.06975,
+            "end": 124.2635
+          },
+          {
+            "word": "any ",
+            "start": 124.2635,
+            "end": 124.747875
+          },
+          {
+            "word": "refund ",
+            "start": 124.747875,
+            "end": 124.96558325195312
+          },
+          {
+            "word": "options.",
+            "start": 124.96558325195312,
+            "end": 125.376
+          }
+        ],
+        "metadata": {
+          "response_id": 15
+        }
+      },
+      {
+        "role": "user",
+        "content": "Sure. Thank you.",
+        "words": [
+          {
+            "word": "Sure. ",
+            "start": 127.038,
+            "end": 127.517995
+          },
+          {
+            "word": "Thank ",
+            "start": 127.517995,
+            "end": 127.678
+          },
+          {
+            "word": "you.",
+            "start": 127.678,
+            "end": 127.838
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "[PERSON_REDACTED]",
+        "name": "transition_to_call_transfers",
+        "arguments": "{}",
+        "time_sec": 128.894
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 130.48495825195312,
+            "end": 130.65475
+          },
+          {
+            "word": "me ",
+            "start": 130.65475,
+            "end": 130.76308325195313
+          },
+          {
+            "word": "connect ",
+            "start": 130.76308325195313,
+            "end": 131.07766674804688
+          },
+          {
+            "word": "you ",
+            "start": 131.07766674804688,
+            "end": 131.211
+          },
+          {
+            "word": "with ",
+            "start": 131.211,
+            "end": 131.282875
+          },
+          {
+            "word": "one ",
+            "start": 131.282875,
+            "end": 131.39120825195312
+          },
+          {
+            "word": "of ",
+            "start": 131.39120825195312,
+            "end": 131.53704174804687
+          },
+          {
+            "word": "our ",
+            "start": 131.53704174804687,
+            "end": 131.6339167480469
+          },
+          {
+            "word": "team ",
+            "start": 131.6339167480469,
+            "end": 131.77870825195313
+          },
+          {
+            "word": "members.",
+            "start": 131.77870825195313,
+            "end": 132.020375
+          }
+        ],
+        "metadata": {
+          "response_id": 17
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "0374fbd7075c357b",
+        "name": "escalate_to_human",
+        "arguments": "{\"execution_message\": \"Let me connect you with one of our team members.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\", \"transfer_number_extension\": null}",
+        "time_sec": 132.797,
+        "type": "transfer_call"
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 141.09845825195313,
+            "end": 141.78804174804688
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi.",
+        "words": [
+          {
+            "word": "Hi.",
+            "start": 141.59699997,
+            "end": 141.917
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "[PERSON_REDACTED]. How can I help you?",
+        "words": [
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 142.407,
+            "end": 142.7269999
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 142.7269999,
+            "end": 143.047
+          },
+          {
+            "word": "How ",
+            "start": 143.047,
+            "end": 143.20700000000002
+          },
+          {
+            "word": "can ",
+            "start": 143.20700000000002,
+            "end": 143.28699980000002
+          },
+          {
+            "word": "I ",
+            "start": 143.28699980000002,
+            "end": 143.36700000000002
+          },
+          {
+            "word": "help ",
+            "start": 143.36700000000002,
+            "end": 143.447
+          },
+          {
+            "word": "you?",
+            "start": 143.447,
+            "end": 143.52700000000002
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a guest named [PERSON_REDACTED] who is currently staying with us and wants to check out early due to a family issue. She needs assistance with processing the early checkout and understanding any refund options based on her booking.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 143.64895825195313,
+            "end": 144.13333325195313
+          },
+          {
+            "word": "I ",
+            "start": 144.13333325195313,
+            "end": 144.25416674804688
+          },
+          {
+            "word": "have ",
+            "start": 144.25416674804688,
+            "end": 144.42291674804687
+          },
+          {
+            "word": "a ",
+            "start": 144.42291674804687,
+            "end": 144.49583325195312
+          },
+          {
+            "word": "guest ",
+            "start": 144.49583325195312,
+            "end": 144.68958325195314
+          },
+          {
+            "word": "named ",
+            "start": 144.68958325195314,
+            "end": 144.7375
+          },
+          {
+            "word": "Lily ",
+            "start": 144.7375,
+            "end": 144.96770825195313
+          },
+          {
+            "word": "who ",
+            "start": 144.96770825195313,
+            "end": 145.33020825195314
+          },
+          {
+            "word": "is ",
+            "start": 145.33020825195314,
+            "end": 145.52395825195313
+          },
+          {
+            "word": "currently ",
+            "start": 145.52395825195313,
+            "end": 145.65729174804687
+          },
+          {
+            "word": "staying ",
+            "start": 145.65729174804687,
+            "end": 146.06875
+          },
+          {
+            "word": "with ",
+            "start": 146.06875,
+            "end": 146.35833325195313
+          },
+          {
+            "word": "us ",
+            "start": 146.35833325195313,
+            "end": 146.528125
+          },
+          {
+            "word": "and ",
+            "start": 146.528125,
+            "end": 146.72083325195314
+          },
+          {
+            "word": "wants ",
+            "start": 146.72083325195314,
+            "end": 146.878125
+          },
+          {
+            "word": "to ",
+            "start": 146.878125,
+            "end": 147.10833325195313
+          },
+          {
+            "word": "check ",
+            "start": 147.10833325195313,
+            "end": 147.21666674804686
+          },
+          {
+            "word": "out ",
+            "start": 147.21666674804686,
+            "end": 147.446875
+          },
+          {
+            "word": "early ",
+            "start": 147.446875,
+            "end": 147.61666674804687
+          },
+          {
+            "word": "due ",
+            "start": 147.61666674804687,
+            "end": 148.03958325195313
+          },
+          {
+            "word": "to ",
+            "start": 148.03958325195313,
+            "end": 148.25729174804687
+          },
+          {
+            "word": "a ",
+            "start": 148.25729174804687,
+            "end": 148.378125
+          },
+          {
+            "word": "family ",
+            "start": 148.378125,
+            "end": 148.4875
+          },
+          {
+            "word": "issue.",
+            "start": 148.4875,
+            "end": 148.89791674804687
+          },
+          {
+            "word": " She ",
+            "start": 149.56175,
+            "end": 149.7555
+          },
+          {
+            "word": "needs ",
+            "start": 149.7555,
+            "end": 149.99716674804688
+          },
+          {
+            "word": "assistance ",
+            "start": 149.99716674804688,
+            "end": 150.56591674804687
+          },
+          {
+            "word": "with ",
+            "start": 150.56591674804687,
+            "end": 150.75966674804687
+          },
+          {
+            "word": "processing ",
+            "start": 150.75966674804687,
+            "end": 151.38883325195312
+          },
+          {
+            "word": "the ",
+            "start": 151.38883325195312,
+            "end": 151.521125
+          },
+          {
+            "word": "early ",
+            "start": 151.521125,
+            "end": 151.77529174804687
+          },
+          {
+            "word": "checkout ",
+            "start": 151.77529174804687,
+            "end": 152.271125
+          },
+          {
+            "word": "and ",
+            "start": 152.271125,
+            "end": 152.464875
+          },
+          {
+            "word": "understanding ",
+            "start": 152.464875,
+            "end": 153.06904174804689
+          },
+          {
+            "word": "any ",
+            "start": 153.06904174804689,
+            "end": 153.31175
+          },
+          {
+            "word": "refund ",
+            "start": 153.31175,
+            "end": 153.73466674804686
+          },
+          {
+            "word": "options ",
+            "start": 153.73466674804686,
+            "end": 154.218
+          },
+          {
+            "word": "based ",
+            "start": 154.218,
+            "end": 154.53258325195313
+          },
+          {
+            "word": "on ",
+            "start": 154.53258325195313,
+            "end": 154.677375
+          },
+          {
+            "word": "her ",
+            "start": 154.677375,
+            "end": 154.82320825195313
+          },
+          {
+            "word": "booking.",
+            "start": 154.82320825195313,
+            "end": 155.46383325195313
+          }
+        ]
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "0374fbd7075c357b",
+        "successful": true,
+        "content": "{\"status\": \"transferred successfully\"}",
+        "time_sec": 155.855
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[OTHER_ID_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "call_transfer",
+    "transfer_destination": "[PHONE_NUMBER_REDACTED]",
+    "latency": {
+      "llm": {
+        "p99": 13303.999999999987,
+        "min": 3,
+        "max": 14852,
+        "p90": 1812.0000000000005,
+        "num": 13,
+        "values": [
+          3,
+          658,
+          655,
+          672,
+          749,
+          613,
+          975,
+          695,
+          708,
+          1252,
+          607,
+          14852,
+          1952
+        ],
+        "p50": 695,
+        "p95": 7111.999999999982
+      },
+      "e2e": {
+        "p99": 14733.239999999994,
+        "min": 1222,
+        "max": 15468,
+        "p90": 8120.400000000004,
+        "num": 7,
+        "values": [
+          1390,
+          1222,
+          3222,
+          1223.00390625,
+          1236,
+          15468,
+          2063
+        ],
+        "p50": 1390,
+        "p95": 11794.199999999992
+      },
+      "tts": {
+        "p99": 331.32,
+        "min": 167,
+        "max": 333,
+        "p90": 319,
+        "num": 15,
+        "values": [
+          237,
+          272,
+          277,
+          179,
+          242,
+          178,
+          333,
+          238,
+          248,
+          167,
+          167,
+          228,
+          321,
+          169,
+          316
+        ],
+        "p50": 238,
+        "p95": 324.59999999999997
+      },
+      "knowledge_base": {
+        "p99": 280.78,
+        "min": 91,
+        "max": 284,
+        "p90": 260.7,
+        "num": 24,
+        "values": [
+          91,
+          167,
+          163,
+          194,
+          218,
+          249,
+          220,
+          215,
+          203,
+          144,
+          171,
+          226,
+          260,
+          192,
+          261,
+          226,
+          209,
+          253,
+          284,
+          242,
+          270,
+          145,
+          199,
+          167
+        ],
+        "p50": 212,
+        "p95": 268.65
+      },
+      "asr": {
+        "p99": 1176.600537,
+        "min": 9.997600000002421,
+        "max": 1389.9985000000088,
+        "p90": 59.9985400000005,
+        "num": 98,
+        "values": [
+          29.999499999999898,
+          20.00014999999985,
+          29.99999999999818,
+          30.000499999998283,
+          20.000299999999697,
+          20,
+          20.00039999999899,
+          20,
+          20.000500000000102,
+          19.99999999999818,
+          30,
+          20.000500000000102,
+          30.00029999999788,
+          30.001000000000204,
+          50.00039999999899,
+          1170.0005999999994,
+          159.9999000000007,
+          69.9997000000003,
+          29.999799999999595,
+          39.9997000000003,
+          40.000200000000405,
+          49.999400000000605,
+          50,
+          30.00039999999899,
+          40.00015000000349,
+          70.00089999999909,
+          29.999500000001717,
+          40.0002999999997,
+          30.000800000001618,
+          40.00140000000101,
+          20.00075999999899,
+          29.99959999999919,
+          30.00014999999985,
+          19.998200000001816,
+          59.997699999999895,
+          10.000149999999849,
+          20.000899999999092,
+          19.99949999999808,
+          20.000299999999697,
+          19.99949999999808,
+          19.998200000001816,
+          9.998999999996158,
+          9.997600000002421,
+          10,
+          970.0002999999924,
+          49.99969999999303,
+          60.00050000000192,
+          20.00076000000263,
+          19.997699999999895,
+          20.00014999999985,
+          19.999000000003434,
+          20.001500000005763,
+          9.998500000001513,
+          10.000999999996566,
+          9.99949999999808,
+          9.998200000001816,
+          20.002699999997276,
+          49.997599999995145,
+          19.999999999992724,
+          1389.9985000000088,
+          50.00150000000576,
+          40.004000000000815,
+          19.996950000000652,
+          19.996340000012424,
+          80.00089999999909,
+          49.99570000001404,
+          20.00030000001425,
+          20.002700000011828,
+          29.99760000000242,
+          40,
+          49.997300000002724,
+          60.001800000012736,
+          59.99659999999858,
+          29.995999999999185,
+          39.99695000000065,
+          19.996339999997872,
+          19.99330000000191,
+          49.99569999999949,
+          40.00149999999849,
+          29.996339999997872,
+          40.00089999999909,
+          70.00209999999788,
+          20.005999999993946,
+          10.001000000003842,
+          20,
+          40.00429999998596,
+          19.99899999999616,
+          20.001499999998487,
+          9.998499999986961,
+          20.00100000000384,
+          20.00340000000142,
+          9.998199999987264,
+          30.002699999997276,
+          30.005000000004657,
+          29.99659999999858,
+          9.998999999996158,
+          40.00150000001304,
+          30.00920000000042
+        ],
+        "p50": 29.9971000000005,
+        "p95": 71.50191999999798
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2612821,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 18.2
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 14.56
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 5.4
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 1.3
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 1.3
+        }
+      ],
+      "combined_cost": 40.76,
+      "total_duration_seconds": 156
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Guest [PERSON_REDACTED] called to request an early checkout due to a family issue and asked about refund eligibility. The agent attempted to verify the booking twice but could not find a reservation under [PERSON_REDACTED], then escalated and transferred the call to human 24/7 support to process the early checkout and confirm refund options.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": true,
+        "action_details": "Process early checkout and refund",
+        "action_required": true,
+        "subject": "Early checkout and refund inquiry",
+        "user_name": "Lily"
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        4542,
+        4257,
+        4778,
+        4846,
+        4405,
+        4760,
+        4907,
+        4912,
+        4989,
+        4940,
+        4949,
+        4970,
+        4976,
+        4073,
+        4989,
+        5076,
+        5191,
+        5194,
+        4437
+      ],
+      "average": 4799.526315789473,
+      "num_requests": 19
+    },
+    "tool_calls": [
+      {
+        "name": "verify_user",
+        "start_time_sec": 75.946,
+        "tool_call_id": "9bf2f4b77527cd44",
+        "type": "mcp",
+        "latency_ms": 15335.000000000007,
+        "success": false
+      },
+      {
+        "name": "verify_user",
+        "start_time_sec": 101.699,
+        "tool_call_id": "[PERSON_REDACTED]",
+        "type": "mcp",
+        "latency_ms": 13290.000000000005,
+        "success": false
+      },
+      {
+        "tool_call_id": "[PERSON_REDACTED]",
+        "name": "transition_to_call_transfers",
+        "start_time_sec": 128.894
+      },
+      {
+        "name": "escalate_to_human",
+        "start_time_sec": 132.797,
+        "tool_call_id": "0374fbd7075c357b",
+        "type": "transfer_call",
+        "latency_ms": 23057.999999999993,
+        "success": true
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAa57a9246ec2e7767121b7616ade44d00"
+    }
+  }
+}

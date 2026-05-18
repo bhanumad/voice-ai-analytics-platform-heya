@@ -1,0 +1,283 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_81a47232755c5b91f3af63cfd6f",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 44,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"4:00 PM\", \"default_check_out_time\": \"11:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA6e876548cdb98e506707f7c5fea46f2e",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ==",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp",
+      "user_number": "{{ $('Retell Inbound')[URL_REDACTED]ll_[URL_REDACTED]om_number }}"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA6e876548cdb98e506707f7c5fea46f2e",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ=="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769143156425,
+    "end_timestamp": 1769143162115,
+    "duration_ms": 5690,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.933958251953125,
+            "end": 1.200625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.200625,
+            "end": 1.550625
+          },
+          {
+            "word": "to ",
+            "start": 1.550625,
+            "end": 1.696458251953125
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.696458251953125,
+            "end": 1.974583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.974583251953125,
+            "end": 2.107916748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.107916748046875,
+            "end": 2.362083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.246291748046875,
+            "end": 3.427541748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.427541748046875,
+            "end": 3.621291748046875
+          },
+          {
+            "word": "is ",
+            "start": 3.621291748046875,
+            "end": 3.730666748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.730666748046875,
+            "end": 4.237958251953125
+          },
+          {
+            "word": "- ",
+            "start": 4.237958251953125,
+            "end": 4.673375
+          },
+          {
+            "word": "how ",
+            "start": 4.673375,
+            "end": 4.819208251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.819208251953125,
+            "end": 4.891083251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.891083251953125,
+            "end": 5.048375
+          },
+          {
+            "word": "help ",
+            "start": 5.048375,
+            "end": 5.169208251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.933958251953125,
+            "end": 1.200625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.200625,
+            "end": 1.550625
+          },
+          {
+            "word": "to ",
+            "start": 1.550625,
+            "end": 1.696458251953125
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.696458251953125,
+            "end": 1.974583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.974583251953125,
+            "end": 2.107916748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.107916748046875,
+            "end": 2.362083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.246291748046875,
+            "end": 3.427541748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.427541748046875,
+            "end": 3.621291748046875
+          },
+          {
+            "word": "is ",
+            "start": 3.621291748046875,
+            "end": 3.730666748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.730666748046875,
+            "end": 4.237958251953125
+          },
+          {
+            "word": "- ",
+            "start": 4.237958251953125,
+            "end": 4.673375
+          },
+          {
+            "word": "how ",
+            "start": 4.673375,
+            "end": 4.819208251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.819208251953125,
+            "end": 4.891083251953125
+          },
+          {
+            "word": "I ",
+            "start": 4.891083251953125,
+            "end": 5.048375
+          },
+          {
+            "word": "help ",
+            "start": 5.048375,
+            "end": 5.169208251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 1,
+        "min": 1,
+        "max": 1,
+        "p90": 1,
+        "num": 1,
+        "values": [
+          1
+        ],
+        "p50": 1,
+        "p95": 1
+      },
+      "tts": {
+        "p99": 287,
+        "min": 287,
+        "max": 287,
+        "p90": 287,
+        "num": 1,
+        "values": [
+          287
+        ],
+        "p50": 287,
+        "p95": 287
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2266667,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 0.7
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 0.56
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.05
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.05
+        }
+      ],
+      "combined_cost": 1.36,
+      "total_duration_seconds": 6
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Agent greeted the caller and offered assistance; no user response or further interaction captured in the transcript.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_required": false
+      },
+      "call_successful": false
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA6e876548cdb98e506707f7c5fea46f2e"
+    }
+  }
+}

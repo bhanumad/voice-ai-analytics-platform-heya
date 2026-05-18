@@ -1,0 +1,944 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_ebf4c4e97f13125c7ac1cafa549",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 44,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"4:00 PM\", \"default_check_out_time\": \"11:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA8457f120db7f3cc31a3c1c4c4bffd182",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ==",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp",
+      "user_number": "{{ $('Retell Inbound')[URL_REDACTED]ll_[URL_REDACTED]om_number }}"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA8457f120db7f3cc31a3c1c4c4bffd182",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ=="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769305504749,
+    "end_timestamp": 1769305533500,
+    "duration_ms": 28751,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: Hi, [PERSON_REDACTED]. I'm checking out tomorrow. Can I request a check out?\nAgent: What time are you hoping to check out? Standard check out is ten AM, and if you need a late check out after ten AM it is subject to availability, so please contact reception between nine AM and seven PM to arrange it.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.882958251953125,
+            "end": 1.149625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.149625,
+            "end": 1.463166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.463166748046875,
+            "end": 1.572541748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.572541748046875,
+            "end": 1.874625
+          },
+          {
+            "word": "AI ",
+            "start": 1.874625,
+            "end": 1.947541748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.947541748046875,
+            "end": 2.16525
+          },
+          {
+            "word": "My ",
+            "start": 3.082375,
+            "end": 3.251125
+          },
+          {
+            "word": "name ",
+            "start": 3.251125,
+            "end": 3.420916748046875
+          },
+          {
+            "word": "is ",
+            "start": 3.420916748046875,
+            "end": 3.517791748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.517791748046875,
+            "end": 3.90425
+          },
+          {
+            "word": "- ",
+            "start": 3.90425,
+            "end": 4.339666748046875
+          },
+          {
+            "word": "how ",
+            "start": 4.339666748046875,
+            "end": 4.484458251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.484458251953125,
+            "end": 4.557375
+          },
+          {
+            "word": "I ",
+            "start": 4.557375,
+            "end": 4.702166748046875
+          },
+          {
+            "word": "help ",
+            "start": 4.702166748046875,
+            "end": 4.823
+          },
+          {
+            "word": "you ",
+            "start": 4.823,
+            "end": 5.343833251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.327625,
+            "end": 5.327625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi, [PERSON_REDACTED]. I'm checking out tomorrow. Can I request a check out?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 6.365,
+            "end": 6.7649998
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 6.7649998,
+            "end": 7.405
+          },
+          {
+            "word": "I'm ",
+            "start": 7.645,
+            "end": 7.965
+          },
+          {
+            "word": "checking ",
+            "start": 7.965,
+            "end": 8.205
+          },
+          {
+            "word": "out ",
+            "start": 8.205,
+            "end": 8.445
+          },
+          {
+            "word": "tomorrow. ",
+            "start": 8.445,
+            "end": 8.925
+          },
+          {
+            "word": "Can ",
+            "start": 8.925,
+            "end": 9.085
+          },
+          {
+            "word": "I ",
+            "start": 9.085,
+            "end": 9.245000000000001
+          },
+          {
+            "word": "request ",
+            "start": 9.245000000000001,
+            "end": 9.564999
+          },
+          {
+            "word": "a ",
+            "start": 9.564999,
+            "end": 9.724999
+          },
+          {
+            "word": "check ",
+            "start": 9.724999,
+            "end": 9.965000000000002
+          },
+          {
+            "word": "out?",
+            "start": 9.965000000000002,
+            "end": 10.045
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "What time are you hoping to check out? Standard check out is ten AM, and if you need a late check out after ten AM it is subject to availability, so please contact reception between nine AM and seven PM to arrange it.",
+        "words": [
+          {
+            "word": "What ",
+            "start": 11.562958251953125,
+            "end": 11.769208251953126
+          },
+          {
+            "word": "time ",
+            "start": 11.769208251953126,
+            "end": 11.974416748046876
+          },
+          {
+            "word": "are ",
+            "start": 11.974416748046876,
+            "end": 12.09525
+          },
+          {
+            "word": "you ",
+            "start": 12.09525,
+            "end": 12.228583251953125
+          },
+          {
+            "word": "hoping ",
+            "start": 12.228583251953125,
+            "end": 12.409833251953126
+          },
+          {
+            "word": "to ",
+            "start": 12.409833251953126,
+            "end": 12.567125
+          },
+          {
+            "word": "check ",
+            "start": 12.567125,
+            "end": 12.687958251953125
+          },
+          {
+            "word": "out?",
+            "start": 12.687958251953125,
+            "end": 12.953583251953125
+          },
+          {
+            "word": " Standard ",
+            "start": 13.463083251953124,
+            "end": 13.863083251953125
+          },
+          {
+            "word": "check ",
+            "start": 13.863083251953125,
+            "end": 14.080791748046876
+          },
+          {
+            "word": "out ",
+            "start": 14.080791748046876,
+            "end": 14.249541748046875
+          },
+          {
+            "word": "is ",
+            "start": 14.249541748046875,
+            "end": 14.406833251953126
+          },
+          {
+            "word": "ten ",
+            "start": 14.406833251953126,
+            "end": 14.672458251953126
+          },
+          {
+            "word": "AM, ",
+            "start": 14.672458251953126,
+            "end": 15.120375
+          },
+          {
+            "word": "and ",
+            "start": 15.120375,
+            "end": 15.314125
+          },
+          {
+            "word": "if ",
+            "start": 15.314125,
+            "end": 15.422458251953126
+          },
+          {
+            "word": "you ",
+            "start": 15.422458251953126,
+            "end": 15.543291748046874
+          },
+          {
+            "word": "need ",
+            "start": 15.543291748046874,
+            "end": 15.725583251953125
+          },
+          {
+            "word": "a ",
+            "start": 15.725583251953125,
+            "end": 15.809958251953125
+          },
+          {
+            "word": "late ",
+            "start": 15.809958251953125,
+            "end": 16.027666748046876
+          },
+          {
+            "word": "check ",
+            "start": 16.027666748046876,
+            "end": 16.281833251953124
+          },
+          {
+            "word": "out ",
+            "start": 16.281833251953124,
+            "end": 16.474541748046875
+          },
+          {
+            "word": "after ",
+            "start": 16.474541748046875,
+            "end": 16.752666748046874
+          },
+          {
+            "word": "ten ",
+            "start": 16.752666748046874,
+            "end": 16.995375
+          },
+          {
+            "word": "AM ",
+            "start": 16.995375,
+            "end": 17.793291748046876
+          },
+          {
+            "word": "it ",
+            "start": 17.793291748046876,
+            "end": 17.962041748046875
+          },
+          {
+            "word": "is ",
+            "start": 17.962041748046875,
+            "end": 17.9985
+          },
+          {
+            "word": "subject ",
+            "start": 17.9985,
+            "end": 18.058916748046876
+          },
+          {
+            "word": "to ",
+            "start": 18.058916748046876,
+            "end": 18.446416748046875
+          },
+          {
+            "word": "availability, ",
+            "start": 18.446416748046875,
+            "end": 18.602666748046875
+          },
+          {
+            "word": "so ",
+            "start": 18.602666748046875,
+            "end": 19.4985
+          },
+          {
+            "word": "please ",
+            "start": 19.4985,
+            "end": 19.703708251953124
+          },
+          {
+            "word": "contact ",
+            "start": 19.703708251953124,
+            "end": 20.005791748046875
+          },
+          {
+            "word": "reception ",
+            "start": 20.005791748046875,
+            "end": 20.42975
+          },
+          {
+            "word": "between ",
+            "start": 20.42975,
+            "end": 20.937041748046877
+          },
+          {
+            "word": "nine ",
+            "start": 20.937041748046877,
+            "end": 21.312041748046877
+          },
+          {
+            "word": "AM ",
+            "start": 21.312041748046877,
+            "end": 21.590166748046876
+          },
+          {
+            "word": "and ",
+            "start": 21.590166748046876,
+            "end": 22.014125
+          },
+          {
+            "word": "seven ",
+            "start": 22.014125,
+            "end": 22.243291748046875
+          },
+          {
+            "word": "PM ",
+            "start": 22.243291748046875,
+            "end": 22.570375
+          },
+          {
+            "word": "to ",
+            "start": 22.570375,
+            "end": 22.969333251953124
+          },
+          {
+            "word": "arrange ",
+            "start": 22.969333251953124,
+            "end": 23.174541748046874
+          },
+          {
+            "word": "it.",
+            "start": 23.174541748046874,
+            "end": 23.622458251953127
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.882958251953125,
+            "end": 1.149625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.149625,
+            "end": 1.463166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.463166748046875,
+            "end": 1.572541748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.572541748046875,
+            "end": 1.874625
+          },
+          {
+            "word": "AI ",
+            "start": 1.874625,
+            "end": 1.947541748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.947541748046875,
+            "end": 2.16525
+          },
+          {
+            "word": "My ",
+            "start": 3.082375,
+            "end": 3.251125
+          },
+          {
+            "word": "name ",
+            "start": 3.251125,
+            "end": 3.420916748046875
+          },
+          {
+            "word": "is ",
+            "start": 3.420916748046875,
+            "end": 3.517791748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.517791748046875,
+            "end": 3.90425
+          },
+          {
+            "word": "- ",
+            "start": 3.90425,
+            "end": 4.339666748046875
+          },
+          {
+            "word": "how ",
+            "start": 4.339666748046875,
+            "end": 4.484458251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.484458251953125,
+            "end": 4.557375
+          },
+          {
+            "word": "I ",
+            "start": 4.557375,
+            "end": 4.702166748046875
+          },
+          {
+            "word": "help ",
+            "start": 4.702166748046875,
+            "end": 4.823
+          },
+          {
+            "word": "you ",
+            "start": 4.823,
+            "end": 5.343833251953125
+          },
+          {
+            "word": "today?",
+            "start": 5.327625,
+            "end": 5.327625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi, [PERSON_REDACTED]. I'm checking out tomorrow. Can I request a check out?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 6.365,
+            "end": 6.7649998
+          },
+          {
+            "word": "[PERSON_REDACTED]. ",
+            "start": 6.7649998,
+            "end": 7.405
+          },
+          {
+            "word": "I'm ",
+            "start": 7.645,
+            "end": 7.965
+          },
+          {
+            "word": "checking ",
+            "start": 7.965,
+            "end": 8.205
+          },
+          {
+            "word": "out ",
+            "start": 8.205,
+            "end": 8.445
+          },
+          {
+            "word": "tomorrow. ",
+            "start": 8.445,
+            "end": 8.925
+          },
+          {
+            "word": "Can ",
+            "start": 8.925,
+            "end": 9.085
+          },
+          {
+            "word": "I ",
+            "start": 9.085,
+            "end": 9.245000000000001
+          },
+          {
+            "word": "request ",
+            "start": 9.245000000000001,
+            "end": 9.564999
+          },
+          {
+            "word": "a ",
+            "start": 9.564999,
+            "end": 9.724999
+          },
+          {
+            "word": "check ",
+            "start": 9.724999,
+            "end": 9.965000000000002
+          },
+          {
+            "word": "out?",
+            "start": 9.965000000000002,
+            "end": 10.045
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "What time are you hoping to check out? Standard check out is ten AM, and if you need a late check out after ten AM it is subject to availability, so please contact reception between nine AM and seven PM to arrange it.",
+        "words": [
+          {
+            "word": "What ",
+            "start": 11.562958251953125,
+            "end": 11.769208251953126
+          },
+          {
+            "word": "time ",
+            "start": 11.769208251953126,
+            "end": 11.974416748046876
+          },
+          {
+            "word": "are ",
+            "start": 11.974416748046876,
+            "end": 12.09525
+          },
+          {
+            "word": "you ",
+            "start": 12.09525,
+            "end": 12.228583251953125
+          },
+          {
+            "word": "hoping ",
+            "start": 12.228583251953125,
+            "end": 12.409833251953126
+          },
+          {
+            "word": "to ",
+            "start": 12.409833251953126,
+            "end": 12.567125
+          },
+          {
+            "word": "check ",
+            "start": 12.567125,
+            "end": 12.687958251953125
+          },
+          {
+            "word": "out?",
+            "start": 12.687958251953125,
+            "end": 12.953583251953125
+          },
+          {
+            "word": " Standard ",
+            "start": 13.463083251953124,
+            "end": 13.863083251953125
+          },
+          {
+            "word": "check ",
+            "start": 13.863083251953125,
+            "end": 14.080791748046876
+          },
+          {
+            "word": "out ",
+            "start": 14.080791748046876,
+            "end": 14.249541748046875
+          },
+          {
+            "word": "is ",
+            "start": 14.249541748046875,
+            "end": 14.406833251953126
+          },
+          {
+            "word": "ten ",
+            "start": 14.406833251953126,
+            "end": 14.672458251953126
+          },
+          {
+            "word": "AM, ",
+            "start": 14.672458251953126,
+            "end": 15.120375
+          },
+          {
+            "word": "and ",
+            "start": 15.120375,
+            "end": 15.314125
+          },
+          {
+            "word": "if ",
+            "start": 15.314125,
+            "end": 15.422458251953126
+          },
+          {
+            "word": "you ",
+            "start": 15.422458251953126,
+            "end": 15.543291748046874
+          },
+          {
+            "word": "need ",
+            "start": 15.543291748046874,
+            "end": 15.725583251953125
+          },
+          {
+            "word": "a ",
+            "start": 15.725583251953125,
+            "end": 15.809958251953125
+          },
+          {
+            "word": "late ",
+            "start": 15.809958251953125,
+            "end": 16.027666748046876
+          },
+          {
+            "word": "check ",
+            "start": 16.027666748046876,
+            "end": 16.281833251953124
+          },
+          {
+            "word": "out ",
+            "start": 16.281833251953124,
+            "end": 16.474541748046875
+          },
+          {
+            "word": "after ",
+            "start": 16.474541748046875,
+            "end": 16.752666748046874
+          },
+          {
+            "word": "ten ",
+            "start": 16.752666748046874,
+            "end": 16.995375
+          },
+          {
+            "word": "AM ",
+            "start": 16.995375,
+            "end": 17.793291748046876
+          },
+          {
+            "word": "it ",
+            "start": 17.793291748046876,
+            "end": 17.962041748046875
+          },
+          {
+            "word": "is ",
+            "start": 17.962041748046875,
+            "end": 17.9985
+          },
+          {
+            "word": "subject ",
+            "start": 17.9985,
+            "end": 18.058916748046876
+          },
+          {
+            "word": "to ",
+            "start": 18.058916748046876,
+            "end": 18.446416748046875
+          },
+          {
+            "word": "availability, ",
+            "start": 18.446416748046875,
+            "end": 18.602666748046875
+          },
+          {
+            "word": "so ",
+            "start": 18.602666748046875,
+            "end": 19.4985
+          },
+          {
+            "word": "please ",
+            "start": 19.4985,
+            "end": 19.703708251953124
+          },
+          {
+            "word": "contact ",
+            "start": 19.703708251953124,
+            "end": 20.005791748046875
+          },
+          {
+            "word": "reception ",
+            "start": 20.005791748046875,
+            "end": 20.42975
+          },
+          {
+            "word": "between ",
+            "start": 20.42975,
+            "end": 20.937041748046877
+          },
+          {
+            "word": "nine ",
+            "start": 20.937041748046877,
+            "end": 21.312041748046877
+          },
+          {
+            "word": "AM ",
+            "start": 21.312041748046877,
+            "end": 21.590166748046876
+          },
+          {
+            "word": "and ",
+            "start": 21.590166748046876,
+            "end": 22.014125
+          },
+          {
+            "word": "seven ",
+            "start": 22.014125,
+            "end": 22.243291748046875
+          },
+          {
+            "word": "PM ",
+            "start": 22.243291748046875,
+            "end": 22.570375
+          },
+          {
+            "word": "to ",
+            "start": 22.570375,
+            "end": 22.969333251953124
+          },
+          {
+            "word": "arrange ",
+            "start": 22.969333251953124,
+            "end": 23.174541748046874
+          },
+          {
+            "word": "it.",
+            "start": 23.174541748046874,
+            "end": 23.622458251953127
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[OTHER_ID_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 924.68,
+        "min": 2,
+        "max": 934,
+        "p90": 840.8,
+        "num": 2,
+        "values": [
+          2,
+          934
+        ],
+        "p50": 468,
+        "p95": 887.4
+      },
+      "e2e": {
+        "p99": 1494,
+        "min": 1494,
+        "max": 1494,
+        "p90": 1494,
+        "num": 1,
+        "values": [
+          1494
+        ],
+        "p50": 1494,
+        "p95": 1494
+      },
+      "tts": {
+        "p99": 241.96,
+        "min": 238,
+        "max": 242,
+        "p90": 241.6,
+        "num": 2,
+        "values": [
+          238,
+          242
+        ],
+        "p50": 240,
+        "p95": 241.8
+      },
+      "knowledge_base": {
+        "p99": 156.82,
+        "min": 139,
+        "max": 157,
+        "p90": 155.2,
+        "num": 3,
+        "values": [
+          139,
+          157,
+          148
+        ],
+        "p50": 148,
+        "p95": 156.1
+      },
+      "asr": {
+        "p99": 29.999999999999854,
+        "min": 10,
+        "max": 30,
+        "p90": 29.999999999998543,
+        "num": 9,
+        "values": [
+          20,
+          10,
+          29.999499999999898,
+          10,
+          19.99959999999919,
+          30,
+          29.99949999999808,
+          29.99999999999818,
+          20
+        ],
+        "p50": 20,
+        "p95": 29.99999999999927
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2577012,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 3.3833333
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 2.7066667
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 0.9
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.2416667
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.2416667
+        }
+      ],
+      "combined_cost": 7.4733334,
+      "total_duration_seconds": 29
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Guest called to request a checkout for tomorrow and asked about late checkout policy; agent informed standard checkout time and instructed guest to contact reception between 9 AM and 7 PM to arrange late checkout. ",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_details": "Request late checkout arrangement",
+        "action_required": true
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        4671
+      ],
+      "average": 4671,
+      "num_requests": 1
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA8457f120db7f3cc31a3c1c4c4bffd182"
+    }
+  }
+}

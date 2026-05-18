@@ -1,0 +1,12 @@
+CREATE TABLE clients(
+	id VARCHAR(100) PRIMARY KEY,
+	name VARCHAR(255) NOT NULL,
+	folder_name VARCHAR(255) UNIQUE NOT NULL,
+	created_at TIMESTAMP,
+	updated_at TIMESTAMP
+);
+
+
+
+
+

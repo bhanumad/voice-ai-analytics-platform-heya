@@ -1,0 +1,235 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_4986239d0144ba5694284155990",
+    "call_type": "web_call",
+    "agent_id": "agent_8fb2cb8871f7bf640534f0607a",
+    "agent_version": 28,
+    "agent_name": "(Outbound) At Fault Driver Caller - MVAA app",
+    "call_status": "ended",
+    "start_timestamp": 1769574996371,
+    "end_timestamp": 1769575000115,
+    "duration_ms": 3744,
+    "transcript": "Agent: Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. Am I speaking with \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from M V A A legal. Am I speaking with ",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.678697998046875,
+            "end": 0.963603759765625
+          },
+          {
+            "word": "this ",
+            "start": 0.963603759765625,
+            "end": 1.149452880859375
+          },
+          {
+            "word": "is ",
+            "start": 1.149452880859375,
+            "end": 1.226811279296875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.226811279296875,
+            "end": 1.489075439453125
+          },
+          {
+            "word": "from ",
+            "start": 1.489075439453125,
+            "end": 1.576811279296875
+          },
+          {
+            "word": "M ",
+            "start": 1.576811279296875,
+            "end": 1.69756591796875
+          },
+          {
+            "word": "V ",
+            "start": 1.69756591796875,
+            "end": 1.828697998046875
+          },
+          {
+            "word": "A ",
+            "start": 1.828697998046875,
+            "end": 2.004169921875
+          },
+          {
+            "word": "A ",
+            "start": 2.004169921875,
+            "end": 2.123981201171875
+          },
+          {
+            "word": "legal. ",
+            "start": 2.123981201171875,
+            "end": 2.26643408203125
+          },
+          {
+            "word": "Am ",
+            "start": 2.85543798828125,
+            "end": 3.03090966796875
+          },
+          {
+            "word": "I ",
+            "start": 3.03090966796875,
+            "end": 3.1186455078125
+          },
+          {
+            "word": "speaking ",
+            "start": 3.1186455078125,
+            "end": 3.4695888671875
+          },
+          {
+            "word": "with ",
+            "start": 3.4695888671875,
+            "end": 3.600720947265625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from M V A A legal. Am I speaking with ",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.678697998046875,
+            "end": 0.963603759765625
+          },
+          {
+            "word": "this ",
+            "start": 0.963603759765625,
+            "end": 1.149452880859375
+          },
+          {
+            "word": "is ",
+            "start": 1.149452880859375,
+            "end": 1.226811279296875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.226811279296875,
+            "end": 1.489075439453125
+          },
+          {
+            "word": "from ",
+            "start": 1.489075439453125,
+            "end": 1.576811279296875
+          },
+          {
+            "word": "M ",
+            "start": 1.576811279296875,
+            "end": 1.69756591796875
+          },
+          {
+            "word": "V ",
+            "start": 1.69756591796875,
+            "end": 1.828697998046875
+          },
+          {
+            "word": "A ",
+            "start": 1.828697998046875,
+            "end": 2.004169921875
+          },
+          {
+            "word": "A ",
+            "start": 2.004169921875,
+            "end": 2.123981201171875
+          },
+          {
+            "word": "legal. ",
+            "start": 2.123981201171875,
+            "end": 2.26643408203125
+          },
+          {
+            "word": "Am ",
+            "start": 2.85543798828125,
+            "end": 3.03090966796875
+          },
+          {
+            "word": "I ",
+            "start": 3.03090966796875,
+            "end": 3.1186455078125
+          },
+          {
+            "word": "speaking ",
+            "start": 3.1186455078125,
+            "end": 3.4695888671875
+          },
+          {
+            "word": "with ",
+            "start": 3.4695888671875,
+            "end": 3.600720947265625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 3,
+        "p90": 3,
+        "p95": 3,
+        "p99": 3,
+        "min": 3,
+        "max": 3,
+        "num": 1,
+        "values": [
+          3
+        ]
+      },
+      "tts": {
+        "p50": 242,
+        "p90": 242,
+        "p95": 242,
+        "p99": 242,
+        "min": 242,
+        "max": 242,
+        "num": 1,
+        "values": [
+          242
+        ]
+      }
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.4666667
+        },
+        {
+          "product": "gpt_5",
+          "unit_price": 0.0666667,
+          "cost": 0.2666667
+        }
+      ],
+      "total_duration_unit_price": 0.1833334,
+      "total_duration_seconds": 4,
+      "combined_cost": 0.7333334
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated by the agent but was disconnected by the user almost immediately, resulting in no meaningful conversation.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {}
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "access_token": "eyJhbGciOiJIUzI1NiJ9.eyJ2aWRlbyI6eyJyb29tSm9pbiI6dHJ1ZSwicm9vbSI6IndlYl9jYWxsXzQ5ODYyMzlkMDE0NGJhNTY5NDI4NDE1NTk5MCJ9LCJpc3MiOiJBUEl3UkNGdVBCYXdtMmgiLCJleHAiOjE3Njk1NzU1OTUsIm5iZiI6MCwic3ViIjoiY2xpZW50In0.xHlq3Fc9KzJ9ZQjSk1FrEGHMLdmuFz1Bu2gb6IejCFQ"
+  }
+}

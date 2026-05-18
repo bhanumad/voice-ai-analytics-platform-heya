@@ -1,0 +1,220 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_7c3bf4ebe782857111369e47a4a",
+    "call_type": "web_call",
+    "agent_id": "agent_68e9c67435f72930e32b668b6a",
+    "agent_version": 15,
+    "agent_name": "(Inbound) Follow-up Emailer - MVAA app",
+    "call_status": "ended",
+    "start_timestamp": 1769574955707,
+    "end_timestamp": 1769574959046,
+    "duration_ms": 3339,
+    "transcript": "Agent: Hello, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED]. Am I \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED]. Am I ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.686697998046875,
+            "end": 0.982924560546875
+          },
+          {
+            "word": "this ",
+            "start": 0.982924560546875,
+            "end": 1.157452880859375
+          },
+          {
+            "word": "is ",
+            "start": 1.157452880859375,
+            "end": 1.267830078125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.267830078125,
+            "end": 1.584811279296875
+          },
+          {
+            "word": "from ",
+            "start": 1.584811279296875,
+            "end": 1.672547119140625
+          },
+          {
+            "word": "M ",
+            "start": 1.672547119140625,
+            "end": 1.869717041015625
+          },
+          {
+            "word": "V ",
+            "start": 1.869717041015625,
+            "end": 2.00084912109375
+          },
+          {
+            "word": "A ",
+            "start": 2.00084912109375,
+            "end": 2.143302001953125
+          },
+          {
+            "word": "A ",
+            "start": 2.143302001953125,
+            "end": 2.209339599609375
+          },
+          {
+            "word": "Legal. ",
+            "start": 2.209339599609375,
+            "end": 2.32915087890625
+          },
+          {
+            "word": "Am ",
+            "start": 2.902727294921875,
+            "end": 3.078198974609375
+          },
+          {
+            "word": "I ",
+            "start": 3.078198974609375,
+            "end": 3.154614013671875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED]. Am I ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.686697998046875,
+            "end": 0.982924560546875
+          },
+          {
+            "word": "this ",
+            "start": 0.982924560546875,
+            "end": 1.157452880859375
+          },
+          {
+            "word": "is ",
+            "start": 1.157452880859375,
+            "end": 1.267830078125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.267830078125,
+            "end": 1.584811279296875
+          },
+          {
+            "word": "from ",
+            "start": 1.584811279296875,
+            "end": 1.672547119140625
+          },
+          {
+            "word": "M ",
+            "start": 1.672547119140625,
+            "end": 1.869717041015625
+          },
+          {
+            "word": "V ",
+            "start": 1.869717041015625,
+            "end": 2.00084912109375
+          },
+          {
+            "word": "A ",
+            "start": 2.00084912109375,
+            "end": 2.143302001953125
+          },
+          {
+            "word": "A ",
+            "start": 2.143302001953125,
+            "end": 2.209339599609375
+          },
+          {
+            "word": "Legal. ",
+            "start": 2.209339599609375,
+            "end": 2.32915087890625
+          },
+          {
+            "word": "Am ",
+            "start": 2.902727294921875,
+            "end": 3.078198974609375
+          },
+          {
+            "word": "I ",
+            "start": 3.078198974609375,
+            "end": 3.154614013671875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 2,
+        "p90": 2,
+        "p95": 2,
+        "p99": 2,
+        "min": 2,
+        "max": 2,
+        "num": 1,
+        "values": [
+          2
+        ]
+      },
+      "tts": {
+        "p50": 244,
+        "p90": 244,
+        "p95": 244,
+        "p99": 244,
+        "min": 244,
+        "max": 244,
+        "num": 1,
+        "values": [
+          244
+        ]
+      }
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.4666667
+        },
+        {
+          "product": "gpt_5",
+          "unit_price": 0.0666667,
+          "cost": 0.2666667
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.0333333
+        }
+      ],
+      "total_duration_unit_price": 0.1916667,
+      "total_duration_seconds": 4,
+      "combined_cost": 0.7666667
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated by the agent but was disconnected by the user almost immediately, resulting in no meaningful conversation.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {}
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "access_token": "[URL_REDACTED]HOGYnHjPzQ10YiB2g0CqqPjflW6Mnm8W4C0GgcJpw"
+  }
+}

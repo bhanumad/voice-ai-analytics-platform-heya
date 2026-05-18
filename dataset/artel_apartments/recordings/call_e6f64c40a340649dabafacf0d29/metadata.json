@@ -1,0 +1,197 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_e6f64c40a340649dabafacf0d29",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 72,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"3:00 PM to 7:00 PM\", \"default_check_out_time\": \"10:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA01a052e8d0c8f4bc8157b73fbad69af8",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjEQvNMCGAI=",
+      "twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "lk-transport": "tcp"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA01a052e8d0c8f4bc8157b73fbad69af8",
+      "x-lk-transport": "tcp",
+      "x-twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjEQvNMCGAI="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1773198537041,
+    "end_timestamp": 1773198539903,
+    "duration_ms": 2862,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.869958251953125,
+            "end": 1.172041748046875
+          },
+          {
+            "word": "welcome ",
+            "start": 1.172041748046875,
+            "end": 1.511625
+          },
+          {
+            "word": "to ",
+            "start": 1.511625,
+            "end": 1.643916748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.643916748046875,
+            "end": 1.898083251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.898083251953125,
+            "end": 2.091833251953125
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.091833251953125,
+            "end": 2.346
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.869958251953125,
+            "end": 1.172041748046875
+          },
+          {
+            "word": "welcome ",
+            "start": 1.172041748046875,
+            "end": 1.511625
+          },
+          {
+            "word": "to ",
+            "start": 1.511625,
+            "end": 1.643916748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.643916748046875,
+            "end": 1.898083251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.898083251953125,
+            "end": 2.091833251953125
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.091833251953125,
+            "end": 2.346
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 2,
+        "min": 2,
+        "max": 2,
+        "p90": 2,
+        "num": 1,
+        "values": [
+          2
+        ],
+        "p50": 2,
+        "p95": 2
+      },
+      "tts": {
+        "p99": 228,
+        "min": 228,
+        "max": 228,
+        "p90": 228,
+        "num": 1,
+        "values": [
+          228
+        ],
+        "p50": 228,
+        "p95": 228
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.1783333,
+      "product_costs": [
+        {
+          "unit_price": 0.0916667,
+          "product": "retell_voice_engine",
+          "cost": 0.275
+        },
+        {
+          "unit_price": 0.025,
+          "product": "elevenlabs_tts_new",
+          "cost": 0.075
+        },
+        {
+          "unit_price": 0.045,
+          "product": "gemini_3_0_flash",
+          "cost": 0.135
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.025
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.025
+        }
+      ],
+      "combined_cost": 0.535,
+      "total_duration_seconds": 3
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Inbound caller connected but hung up immediately after the agent greeting; no information was exchanged or actions taken.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_required": false
+      },
+      "call_successful": false
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA01a052e8d0c8f4bc8157b73fbad69af8"
+    }
+  }
+}

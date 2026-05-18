@@ -1,0 +1,747 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_f310fb936e18361e3e021c506e0",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 22,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA62722894557e50af6e3750792676b329"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA62722894557e50af6e3750792676b329"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1765252729942,
+    "end_timestamp": 1765252747261,
+    "duration_ms": 17319,
+    "transcript": "Agent: Hello, this is \nUser: Oh, it's \nAgent: [PERSON_REDACTED] the A I \nUser: [PERSON_REDACTED].\nUser: You still got an apple?\nUser: Hello?\nAgent: Good afternoon [PERSON_REDACTED], thank you for calling [OTHER_ID_REDACTED].I did not catch your last question clearly, could you please tell me how I can help you today?\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.428115478515625,
+            "end": 0.796384521484375
+          },
+          {
+            "word": "this ",
+            "start": 0.796384521484375,
+            "end": 0.9636923828125
+          },
+          {
+            "word": "is ",
+            "start": 0.9636923828125,
+            "end": 1.108884521484375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Oh, it's ",
+        "words": [
+          {
+            "word": "Oh, ",
+            "start": 1.3289999,
+            "end": 1.7289999999999999
+          },
+          {
+            "word": "it's ",
+            "start": 1.7289999999999999,
+            "end": 1.9689999999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "[PERSON_REDACTED] the A I ",
+        "words": [
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.108884521484375,
+            "end": 1.3886923828125
+          },
+          {
+            "word": "the ",
+            "start": 1.3886923828125,
+            "end": 1.6011923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.6011923828125,
+            "end": 1.779076904296875
+          },
+          {
+            "word": "I ",
+            "start": 1.779076904296875,
+            "end": 2.0136923828125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "[PERSON_REDACTED].",
+        "words": [
+          {
+            "word": "[PERSON_REDACTED].",
+            "start": 1.9689999999999999,
+            "end": 2.209
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "You still got an apple?",
+        "words": [
+          {
+            "word": "You ",
+            "start": 3.1090001,
+            "end": 3.3490002
+          },
+          {
+            "word": "still ",
+            "start": 3.3490002,
+            "end": 3.589
+          },
+          {
+            "word": "got ",
+            "start": 3.589,
+            "end": 3.669
+          },
+          {
+            "word": "an ",
+            "start": 3.669,
+            "end": 3.8290002
+          },
+          {
+            "word": "apple?",
+            "start": 3.8290002,
+            "end": 3.989
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 5.009,
+            "end": 5.328999700000001
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Good afternoon [PERSON_REDACTED], thank you for calling [OTHER_ID_REDACTED].I did not catch your last question clearly, could you please tell me how I can help you today?",
+        "words": [
+          {
+            "word": "Good ",
+            "start": 7.612115478515625,
+            "end": 7.8025
+          },
+          {
+            "word": "afternoon ",
+            "start": 7.8025,
+            "end": 8.18134619140625
+          },
+          {
+            "word": "[PERSON_REDACTED], ",
+            "start": 8.18134619140625,
+            "end": 8.438076904296874
+          },
+          {
+            "word": "thank ",
+            "start": 8.438076904296874,
+            "end": 8.6726923828125
+          },
+          {
+            "word": "you ",
+            "start": 8.6726923828125,
+            "end": 8.784230712890626
+          },
+          {
+            "word": "for ",
+            "start": 8.784230712890626,
+            "end": 8.9073076171875
+          },
+          {
+            "word": "calling ",
+            "start": 8.9073076171875,
+            "end": 9.26403857421875
+          },
+          {
+            "word": "M ",
+            "start": 9.26403857421875,
+            "end": 9.442884521484375
+          },
+          {
+            "word": "V ",
+            "start": 9.442884521484375,
+            "end": 9.6101923828125
+          },
+          {
+            "word": "A ",
+            "start": 9.6101923828125,
+            "end": 9.88903857421875
+          },
+          {
+            "word": "A ",
+            "start": 9.88903857421875,
+            "end": 10.02365380859375
+          },
+          {
+            "word": "Legal.",
+            "start": 10.02365380859375,
+            "end": 10.58134619140625
+          },
+          {
+            "word": "I ",
+            "start": 10.6178974609375,
+            "end": 10.740974365234376
+          },
+          {
+            "word": "did ",
+            "start": 10.740974365234376,
+            "end": 10.874628173828125
+          },
+          {
+            "word": "not ",
+            "start": 10.874628173828125,
+            "end": 11.00924365234375
+          },
+          {
+            "word": "catch ",
+            "start": 11.00924365234375,
+            "end": 11.24385888671875
+          },
+          {
+            "word": "your ",
+            "start": 11.24385888671875,
+            "end": 11.377512939453124
+          },
+          {
+            "word": "last ",
+            "start": 11.377512939453124,
+            "end": 11.566935791015625
+          },
+          {
+            "word": "question ",
+            "start": 11.566935791015625,
+            "end": 11.91308984375
+          },
+          {
+            "word": "clearly, ",
+            "start": 11.91308984375,
+            "end": 12.32655126953125
+          },
+          {
+            "word": "could ",
+            "start": 12.32655126953125,
+            "end": 12.515974365234374
+          },
+          {
+            "word": "you ",
+            "start": 12.515974365234374,
+            "end": 12.627512939453124
+          },
+          {
+            "word": "please ",
+            "start": 12.627512939453124,
+            "end": 12.9178974609375
+          },
+          {
+            "word": "tell ",
+            "start": 12.9178974609375,
+            "end": 13.11885888671875
+          },
+          {
+            "word": "me ",
+            "start": 13.11885888671875,
+            "end": 13.252512939453124
+          },
+          {
+            "word": "how ",
+            "start": 13.252512939453124,
+            "end": 13.50924365234375
+          },
+          {
+            "word": "I ",
+            "start": 13.50924365234375,
+            "end": 13.598666748046876
+          },
+          {
+            "word": "can ",
+            "start": 13.598666748046876,
+            "end": 13.74385888671875
+          },
+          {
+            "word": "help ",
+            "start": 13.74385888671875,
+            "end": 13.944820556640625
+          },
+          {
+            "word": "you ",
+            "start": 13.944820556640625,
+            "end": 14.079435791015625
+          },
+          {
+            "word": "today?",
+            "start": 14.079435791015625,
+            "end": 14.5928974609375
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.428115478515625,
+            "end": 0.796384521484375
+          },
+          {
+            "word": "this ",
+            "start": 0.796384521484375,
+            "end": 0.9636923828125
+          },
+          {
+            "word": "is ",
+            "start": 0.9636923828125,
+            "end": 1.108884521484375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Oh, it's ",
+        "words": [
+          {
+            "word": "Oh, ",
+            "start": 1.3289999,
+            "end": 1.7289999999999999
+          },
+          {
+            "word": "it's ",
+            "start": 1.7289999999999999,
+            "end": 1.9689999999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "[PERSON_REDACTED] the A I ",
+        "words": [
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.108884521484375,
+            "end": 1.3886923828125
+          },
+          {
+            "word": "the ",
+            "start": 1.3886923828125,
+            "end": 1.6011923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.6011923828125,
+            "end": 1.779076904296875
+          },
+          {
+            "word": "I ",
+            "start": 1.779076904296875,
+            "end": 2.0136923828125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "[PERSON_REDACTED].",
+        "words": [
+          {
+            "word": "[PERSON_REDACTED].",
+            "start": 1.9689999999999999,
+            "end": 2.209
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "You still got an apple?",
+        "words": [
+          {
+            "word": "You ",
+            "start": 3.1090001,
+            "end": 3.3490002
+          },
+          {
+            "word": "still ",
+            "start": 3.3490002,
+            "end": 3.589
+          },
+          {
+            "word": "got ",
+            "start": 3.589,
+            "end": 3.669
+          },
+          {
+            "word": "an ",
+            "start": 3.669,
+            "end": 3.8290002
+          },
+          {
+            "word": "apple?",
+            "start": 3.8290002,
+            "end": 3.989
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 5.009,
+            "end": 5.328999700000001
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Good afternoon [PERSON_REDACTED], thank you for calling [OTHER_ID_REDACTED].I did not catch your last question clearly, could you please tell me how I can help you today?",
+        "words": [
+          {
+            "word": "Good ",
+            "start": 7.612115478515625,
+            "end": 7.8025
+          },
+          {
+            "word": "afternoon ",
+            "start": 7.8025,
+            "end": 8.18134619140625
+          },
+          {
+            "word": "[PERSON_REDACTED], ",
+            "start": 8.18134619140625,
+            "end": 8.438076904296874
+          },
+          {
+            "word": "thank ",
+            "start": 8.438076904296874,
+            "end": 8.6726923828125
+          },
+          {
+            "word": "you ",
+            "start": 8.6726923828125,
+            "end": 8.784230712890626
+          },
+          {
+            "word": "for ",
+            "start": 8.784230712890626,
+            "end": 8.9073076171875
+          },
+          {
+            "word": "calling ",
+            "start": 8.9073076171875,
+            "end": 9.26403857421875
+          },
+          {
+            "word": "M ",
+            "start": 9.26403857421875,
+            "end": 9.442884521484375
+          },
+          {
+            "word": "V ",
+            "start": 9.442884521484375,
+            "end": 9.6101923828125
+          },
+          {
+            "word": "A ",
+            "start": 9.6101923828125,
+            "end": 9.88903857421875
+          },
+          {
+            "word": "A ",
+            "start": 9.88903857421875,
+            "end": 10.02365380859375
+          },
+          {
+            "word": "Legal.",
+            "start": 10.02365380859375,
+            "end": 10.58134619140625
+          },
+          {
+            "word": "I ",
+            "start": 10.6178974609375,
+            "end": 10.740974365234376
+          },
+          {
+            "word": "did ",
+            "start": 10.740974365234376,
+            "end": 10.874628173828125
+          },
+          {
+            "word": "not ",
+            "start": 10.874628173828125,
+            "end": 11.00924365234375
+          },
+          {
+            "word": "catch ",
+            "start": 11.00924365234375,
+            "end": 11.24385888671875
+          },
+          {
+            "word": "your ",
+            "start": 11.24385888671875,
+            "end": 11.377512939453124
+          },
+          {
+            "word": "last ",
+            "start": 11.377512939453124,
+            "end": 11.566935791015625
+          },
+          {
+            "word": "question ",
+            "start": 11.566935791015625,
+            "end": 11.91308984375
+          },
+          {
+            "word": "clearly, ",
+            "start": 11.91308984375,
+            "end": 12.32655126953125
+          },
+          {
+            "word": "could ",
+            "start": 12.32655126953125,
+            "end": 12.515974365234374
+          },
+          {
+            "word": "you ",
+            "start": 12.515974365234374,
+            "end": 12.627512939453124
+          },
+          {
+            "word": "please ",
+            "start": 12.627512939453124,
+            "end": 12.9178974609375
+          },
+          {
+            "word": "tell ",
+            "start": 12.9178974609375,
+            "end": 13.11885888671875
+          },
+          {
+            "word": "me ",
+            "start": 13.11885888671875,
+            "end": 13.252512939453124
+          },
+          {
+            "word": "how ",
+            "start": 13.252512939453124,
+            "end": 13.50924365234375
+          },
+          {
+            "word": "I ",
+            "start": 13.50924365234375,
+            "end": 13.598666748046876
+          },
+          {
+            "word": "can ",
+            "start": 13.598666748046876,
+            "end": 13.74385888671875
+          },
+          {
+            "word": "help ",
+            "start": 13.74385888671875,
+            "end": 13.944820556640625
+          },
+          {
+            "word": "you ",
+            "start": 13.944820556640625,
+            "end": 14.079435791015625
+          },
+          {
+            "word": "today?",
+            "start": 14.079435791015625,
+            "end": 14.5928974609375
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[OTHER_ID_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 775.5,
+        "p90": 1392.6999999999998,
+        "p95": 1469.85,
+        "p99": 1531.57,
+        "min": 4,
+        "max": 1547,
+        "num": 2,
+        "values": [
+          4,
+          1547
+        ]
+      },
+      "e2e": {
+        "p50": 2261.000244140625,
+        "p90": 2261.000244140625,
+        "p95": 2261.000244140625,
+        "p99": 2261.000244140625,
+        "min": 2261.000244140625,
+        "max": 2261.000244140625,
+        "num": 1,
+        "values": [
+          2261.000244140625
+        ]
+      },
+      "tts": {
+        "p50": 331.5,
+        "p90": 359.1,
+        "p95": 362.55,
+        "p99": 365.31,
+        "min": 297,
+        "max": 366,
+        "num": 2,
+        "values": [
+          366,
+          297
+        ]
+      },
+      "knowledge_base": {
+        "p50": 109.5,
+        "p90": 136.9,
+        "p95": 142.45,
+        "p99": 146.89,
+        "min": 108,
+        "max": 148,
+        "num": 4,
+        "values": [
+          148,
+          111,
+          108,
+          108
+        ]
+      },
+      "asr": {
+        "p50": 30,
+        "p90": 39.99984999999943,
+        "p95": 40.00002499999946,
+        "p99": 40.00016499999949,
+        "min": 20,
+        "max": 40.000199999999495,
+        "num": 8,
+        "values": [
+          20,
+          20,
+          20,
+          30.00019999999995,
+          30,
+          40.000199999999495,
+          30,
+          39.99969999999939
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 2.1
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 1.2
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.15
+        }
+      ],
+      "total_duration_seconds": 18,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 3.45
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated by [PERSON_REDACTED] who attempted to ask a question, but the agent did not catch it clearly and asked for clarification. The call appears to have been brief and did not progress further.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "[PERSON_REDACTED]",
+        "detailed_user_inquiry": "[PERSON_REDACTED] called and attempted to ask a question, but it was not clearly understood by the agent, and no further information was provided.",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        2709,
+        2718,
+        2723,
+        2723
+      ],
+      "average": 2718.25,
+      "num_requests": 4
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA62722894557e50af6e3750792676b329"
+    }
+  }
+}

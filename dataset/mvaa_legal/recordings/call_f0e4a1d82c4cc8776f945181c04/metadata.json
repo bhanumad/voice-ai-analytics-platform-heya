@@ -1,0 +1,2162 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_f0e4a1d82c4cc8776f945181c04",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 25,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA2339e8ef37d083697a632fb65fb952e7"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "call_transfers",
+      "previous_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA2339e8ef37d083697a632fb65fb952e7"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1768879908142,
+    "end_timestamp": 1768880040874,
+    "duration_ms": 132732,
+    "transcript": "Agent: Hello, this is [PERSON_REDACTED] the A I assistant for [OTHER_ID_REDACTED], how can I help you today?\nUser: Hi. This is [PERSON_REDACTED] calling from [OTHER_ID_REDACTED] in [LOCATION_REDACTED]. I'm just looking to speak with [PERSON_REDACTED] regarding his reference [REFERENCE_ID_REDACTED].\nAgent: One moment please, I will transfer you to [PERSON_REDACTED] now.\nAgent: Are you happy for me to pass [PERSON_REDACTED] a message to call you back? [PERSON_REDACTED] seems to be away from their desk or in a meeting, I can also text you his email address, or connect you with another member of our legal team.\nUser: Connect me with another member of the legal team.\nAgent: One moment please, I will transfer you to [PERSON_REDACTED] now.\nAgent: Would you like me to try the next available team member now? [PERSON_REDACTED] did not pick up, I can also take a message for [PERSON_REDACTED], or text you his email address.\nUser: That's okay. I'll call back later.\nAgent: No problem, thanks for calling [OTHER_ID_REDACTED], have a great day.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant for M V A A Legal, how can I help you today?",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.372115478515625,
+            "end": 0.819230712890625
+          },
+          {
+            "word": "this ",
+            "start": 0.819230712890625,
+            "end": 1.00865380859375
+          },
+          {
+            "word": "is ",
+            "start": 1.00865380859375,
+            "end": 1.131730712890625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.131730712890625,
+            "end": 1.309615478515625
+          },
+          {
+            "word": "the ",
+            "start": 1.309615478515625,
+            "end": 1.577884521484375
+          },
+          {
+            "word": "A ",
+            "start": 1.577884521484375,
+            "end": 1.71153857421875
+          },
+          {
+            "word": "I ",
+            "start": 1.71153857421875,
+            "end": 1.956730712890625
+          },
+          {
+            "word": "assistant ",
+            "start": 1.956730712890625,
+            "end": 2.135576904296875
+          },
+          {
+            "word": "for ",
+            "start": 2.135576904296875,
+            "end": 2.615384521484375
+          },
+          {
+            "word": "M ",
+            "start": 2.615384521484375,
+            "end": 2.772115478515625
+          },
+          {
+            "word": "V ",
+            "start": 2.772115478515625,
+            "end": 2.9173076171875
+          },
+          {
+            "word": "A ",
+            "start": 2.9173076171875,
+            "end": 3.118269287109375
+          },
+          {
+            "word": "A ",
+            "start": 3.118269287109375,
+            "end": 3.34134619140625
+          },
+          {
+            "word": "Legal, ",
+            "start": 3.34134619140625,
+            "end": 3.50865380859375
+          },
+          {
+            "word": "how ",
+            "start": 3.50865380859375,
+            "end": 4
+          },
+          {
+            "word": "can ",
+            "start": 4,
+            "end": 4.1673076171875
+          },
+          {
+            "word": "I ",
+            "start": 4.1673076171875,
+            "end": 4.3125
+          },
+          {
+            "word": "help ",
+            "start": 4.3125,
+            "end": 4.390384521484375
+          },
+          {
+            "word": "you ",
+            "start": 4.390384521484375,
+            "end": 4.55865380859375
+          },
+          {
+            "word": "today?",
+            "start": 4.55865380859375,
+            "end": 4.680769287109375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. This is [PERSON_REDACTED] calling from Hall and Wilcox Lawyers in [LOCATION_REDACTED]. I'm just looking to speak with [PERSON_REDACTED] regarding his reference [REFERENCE_ID_REDACTED].",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 7.007,
+            "end": 7.407
+          },
+          {
+            "word": "This ",
+            "start": 7.407,
+            "end": 7.726999999999999
+          },
+          {
+            "word": "is ",
+            "start": 7.726999999999999,
+            "end": 7.887
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 7.887,
+            "end": 8.447
+          },
+          {
+            "word": "Leftys ",
+            "start": 8.447,
+            "end": 9.007
+          },
+          {
+            "word": "calling ",
+            "start": 9.217,
+            "end": 9.697
+          },
+          {
+            "word": "from ",
+            "start": 9.697,
+            "end": 10.017
+          },
+          {
+            "word": "Hall ",
+            "start": 10.017,
+            "end": 10.257
+          },
+          {
+            "word": "and ",
+            "start": 10.257,
+            "end": 10.497
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 10.497,
+            "end": 11.137
+          },
+          {
+            "word": "Lawyers ",
+            "start": 11.137,
+            "end": 11.536999999999999
+          },
+          {
+            "word": "in ",
+            "start": 11.536999999999999,
+            "end": 11.937
+          },
+          {
+            "word": "[LOCATION_REDACTED]. ",
+            "start": 11.937,
+            "end": 12.577
+          },
+          {
+            "word": "I'm ",
+            "start": 13.057,
+            "end": 13.296999999999999
+          },
+          {
+            "word": "just ",
+            "start": 13.296999999999999,
+            "end": 13.457001
+          },
+          {
+            "word": "looking ",
+            "start": 13.457001,
+            "end": 13.777
+          },
+          {
+            "word": "to ",
+            "start": 13.777,
+            "end": 13.937
+          },
+          {
+            "word": "speak ",
+            "start": 13.937,
+            "end": 14.417
+          },
+          {
+            "word": "with ",
+            "start": 14.417,
+            "end": 14.897
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 14.897,
+            "end": 15.617001
+          },
+          {
+            "word": "regarding ",
+            "start": 15.617001,
+            "end": 16.257
+          },
+          {
+            "word": "his ",
+            "start": 16.257,
+            "end": 16.577
+          },
+          {
+            "word": "reference ",
+            "start": 16.577,
+            "end": 16.897000000000002
+          },
+          {
+            "word": "m ",
+            "start": 17.057000000000002,
+            "end": 17.456999
+          },
+          {
+            "word": "b ",
+            "start": 17.456999,
+            "end": 17.696999
+          },
+          {
+            "word": "three ",
+            "start": 18.477,
+            "end": 18.796999000000003
+          },
+          {
+            "word": "nine ",
+            "start": 18.796999000000003,
+            "end": 19.517000000000003
+          },
+          {
+            "word": "one ",
+            "start": 19.517000000000003,
+            "end": 19.837
+          },
+          {
+            "word": "eight ",
+            "start": 19.837,
+            "end": 20.157
+          },
+          {
+            "word": "one.",
+            "start": 20.157,
+            "end": 20.397000000000002
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment please, I will transfer you to [PERSON_REDACTED] now.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 25.252115478515623,
+            "end": 25.419423095703124
+          },
+          {
+            "word": "moment ",
+            "start": 25.419423095703124,
+            "end": 25.665576904296874
+          },
+          {
+            "word": "please, ",
+            "start": 25.665576904296874,
+            "end": 26.05596142578125
+          },
+          {
+            "word": "I ",
+            "start": 26.05596142578125,
+            "end": 26.1675
+          },
+          {
+            "word": "will ",
+            "start": 26.1675,
+            "end": 26.3126923828125
+          },
+          {
+            "word": "transfer ",
+            "start": 26.3126923828125,
+            "end": 26.669423095703124
+          },
+          {
+            "word": "you ",
+            "start": 26.669423095703124,
+            "end": 26.781923095703124
+          },
+          {
+            "word": "to ",
+            "start": 26.781923095703124,
+            "end": 26.870384521484375
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 26.870384521484375,
+            "end": 27.35115380859375
+          },
+          {
+            "word": "now.",
+            "start": 27.35115380859375,
+            "end": 27.819423095703126
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Are you happy for me to pass [PERSON_REDACTED] a message to call you back? [PERSON_REDACTED] seems to be away from their desk or in a meeting, I can also text you his email address, or connect you with another member of our legal team.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 60.847115478515626,
+            "end": 60.95865380859375
+          },
+          {
+            "word": "you ",
+            "start": 60.95865380859375,
+            "end": 61.0701923828125
+          },
+          {
+            "word": "happy ",
+            "start": 61.0701923828125,
+            "end": 61.31634619140625
+          },
+          {
+            "word": "for ",
+            "start": 61.31634619140625,
+            "end": 61.42788452148437
+          },
+          {
+            "word": "me ",
+            "start": 61.42788452148437,
+            "end": 61.53942309570313
+          },
+          {
+            "word": "to ",
+            "start": 61.53942309570313,
+            "end": 61.62884619140625
+          },
+          {
+            "word": "pass ",
+            "start": 61.62884619140625,
+            "end": 61.9076923828125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 61.9076923828125,
+            "end": 62.29807690429688
+          },
+          {
+            "word": "a ",
+            "start": 62.29807690429688,
+            "end": 62.36538452148437
+          },
+          {
+            "word": "message ",
+            "start": 62.36538452148437,
+            "end": 62.71153857421875
+          },
+          {
+            "word": "to ",
+            "start": 62.71153857421875,
+            "end": 62.8125
+          },
+          {
+            "word": "call ",
+            "start": 62.8125,
+            "end": 63.00192309570313
+          },
+          {
+            "word": "you ",
+            "start": 63.00192309570313,
+            "end": 63.11346142578125
+          },
+          {
+            "word": "back?",
+            "start": 63.11346142578125,
+            "end": 63.59326928710937
+          },
+          {
+            "word": " [PERSON_REDACTED] ",
+            "start": 63.609455078125,
+            "end": 64.15560888671875
+          },
+          {
+            "word": "seems ",
+            "start": 64.15560888671875,
+            "end": 64.41330126953125
+          },
+          {
+            "word": "to ",
+            "start": 64.41330126953125,
+            "end": 64.51330126953125
+          },
+          {
+            "word": "be ",
+            "start": 64.51330126953125,
+            "end": 64.646955078125
+          },
+          {
+            "word": "away ",
+            "start": 64.646955078125,
+            "end": 64.93733984375
+          },
+          {
+            "word": "from ",
+            "start": 64.93733984375,
+            "end": 65.09407055664063
+          },
+          {
+            "word": "their ",
+            "start": 65.09407055664063,
+            "end": 65.271955078125
+          },
+          {
+            "word": "desk ",
+            "start": 65.271955078125,
+            "end": 65.6296474609375
+          },
+          {
+            "word": "or ",
+            "start": 65.6296474609375,
+            "end": 65.75272436523437
+          },
+          {
+            "word": "in ",
+            "start": 65.75272436523437,
+            "end": 65.85272436523438
+          },
+          {
+            "word": "a ",
+            "start": 65.85272436523438,
+            "end": 65.93060888671874
+          },
+          {
+            "word": "meeting, ",
+            "start": 65.93060888671874,
+            "end": 66.69022436523437
+          },
+          {
+            "word": "I ",
+            "start": 66.69022436523437,
+            "end": 66.81330126953125
+          },
+          {
+            "word": "can ",
+            "start": 66.81330126953125,
+            "end": 66.95849365234375
+          },
+          {
+            "word": "also ",
+            "start": 66.95849365234375,
+            "end": 67.23733984375
+          },
+          {
+            "word": "text ",
+            "start": 67.23733984375,
+            "end": 67.56137817382813
+          },
+          {
+            "word": "you ",
+            "start": 67.56137817382813,
+            "end": 67.60560888671876
+          },
+          {
+            "word": "his ",
+            "start": 67.60560888671876,
+            "end": 67.7171474609375
+          },
+          {
+            "word": "email ",
+            "start": 67.7171474609375,
+            "end": 67.9296474609375
+          },
+          {
+            "word": "address, ",
+            "start": 67.9296474609375,
+            "end": 68.30849365234376
+          },
+          {
+            "word": "or ",
+            "start": 68.30849365234376,
+            "end": 68.75560888671875
+          },
+          {
+            "word": "connect ",
+            "start": 68.75560888671875,
+            "end": 68.90080126953124
+          },
+          {
+            "word": "you ",
+            "start": 68.90080126953124,
+            "end": 69.20176293945312
+          },
+          {
+            "word": "with ",
+            "start": 69.20176293945312,
+            "end": 69.31330126953125
+          },
+          {
+            "word": "another ",
+            "start": 69.31330126953125,
+            "end": 69.45849365234375
+          },
+          {
+            "word": "member ",
+            "start": 69.45849365234375,
+            "end": 69.72676293945312
+          },
+          {
+            "word": "of ",
+            "start": 69.72676293945312,
+            "end": 69.98349365234375
+          },
+          {
+            "word": "our ",
+            "start": 69.98349365234375,
+            "end": 70.08349365234375
+          },
+          {
+            "word": "legal ",
+            "start": 70.08349365234375,
+            "end": 70.24022436523437
+          },
+          {
+            "word": "team.",
+            "start": 70.24022436523437,
+            "end": 70.55272436523437
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Connect me with another member of the legal team.",
+        "words": [
+          {
+            "word": "Connect ",
+            "start": 72.95700500000001,
+            "end": 73.357006
+          },
+          {
+            "word": "me ",
+            "start": 73.357006,
+            "end": 73.51700000000001
+          },
+          {
+            "word": "with ",
+            "start": 73.51700000000001,
+            "end": 73.757
+          },
+          {
+            "word": "another ",
+            "start": 73.757,
+            "end": 74.077
+          },
+          {
+            "word": "member ",
+            "start": 74.077,
+            "end": 74.397
+          },
+          {
+            "word": "of ",
+            "start": 74.397,
+            "end": 74.477
+          },
+          {
+            "word": "the ",
+            "start": 74.477,
+            "end": 74.637005
+          },
+          {
+            "word": "legal ",
+            "start": 74.637005,
+            "end": 74.87700000000001
+          },
+          {
+            "word": "team.",
+            "start": 74.87700000000001,
+            "end": 75.037
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment please, I will transfer you to [PERSON_REDACTED] now.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 77.01811547851563,
+            "end": 77.18542309570313
+          },
+          {
+            "word": "moment ",
+            "start": 77.18542309570313,
+            "end": 77.44215380859374
+          },
+          {
+            "word": "please, ",
+            "start": 77.44215380859374,
+            "end": 77.73253857421875
+          },
+          {
+            "word": "I ",
+            "start": 77.73253857421875,
+            "end": 77.79984619140625
+          },
+          {
+            "word": "will ",
+            "start": 77.79984619140625,
+            "end": 77.95657690429688
+          },
+          {
+            "word": "transfer ",
+            "start": 77.95657690429688,
+            "end": 78.33542309570312
+          },
+          {
+            "word": "you ",
+            "start": 78.33542309570312,
+            "end": 78.48061547851563
+          },
+          {
+            "word": "to ",
+            "start": 78.48061547851563,
+            "end": 78.61523071289062
+          },
+          {
+            "word": "Saundarya ",
+            "start": 78.61523071289062,
+            "end": 79.32965380859375
+          },
+          {
+            "word": "now.",
+            "start": 79.32965380859375,
+            "end": 79.8536923828125
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Would you like me to try the next available team member now? [PERSON_REDACTED] did not pick up, I can also take a message for [PERSON_REDACTED], or text you his email address.",
+        "words": [
+          {
+            "word": "Would ",
+            "start": 112.37711547851562,
+            "end": 112.58961547851563
+          },
+          {
+            "word": "you ",
+            "start": 112.58961547851563,
+            "end": 112.70115380859374
+          },
+          {
+            "word": "like ",
+            "start": 112.70115380859374,
+            "end": 112.85692309570312
+          },
+          {
+            "word": "me ",
+            "start": 112.85692309570312,
+            "end": 112.94634619140625
+          },
+          {
+            "word": "to ",
+            "start": 112.94634619140625,
+            "end": 113.06942309570313
+          },
+          {
+            "word": "try ",
+            "start": 113.06942309570313,
+            "end": 113.30403857421875
+          },
+          {
+            "word": "the ",
+            "start": 113.30403857421875,
+            "end": 113.40403857421875
+          },
+          {
+            "word": "next ",
+            "start": 113.40403857421875,
+            "end": 113.66076928710937
+          },
+          {
+            "word": "available ",
+            "start": 113.66076928710937,
+            "end": 114.16365380859375
+          },
+          {
+            "word": "team ",
+            "start": 114.16365380859375,
+            "end": 114.3751923828125
+          },
+          {
+            "word": "member ",
+            "start": 114.3751923828125,
+            "end": 114.63192309570313
+          },
+          {
+            "word": "now?",
+            "start": 114.63192309570313,
+            "end": 115.07903857421876
+          },
+          {
+            "word": " Saundarya ",
+            "start": 115.10369873046875,
+            "end": 116.16427563476563
+          },
+          {
+            "word": "did ",
+            "start": 116.16427563476563,
+            "end": 116.35466015625
+          },
+          {
+            "word": "not ",
+            "start": 116.35466015625,
+            "end": 116.49889111328125
+          },
+          {
+            "word": "pick ",
+            "start": 116.49889111328125,
+            "end": 116.73350634765625
+          },
+          {
+            "word": "up, ",
+            "start": 116.73350634765625,
+            "end": 116.99023706054687
+          },
+          {
+            "word": "I ",
+            "start": 116.99023706054687,
+            "end": 117.10177563476563
+          },
+          {
+            "word": "can ",
+            "start": 117.10177563476563,
+            "end": 117.23639111328124
+          },
+          {
+            "word": "also ",
+            "start": 117.23639111328124,
+            "end": 117.47100634765626
+          },
+          {
+            "word": "take ",
+            "start": 117.47100634765626,
+            "end": 117.63831420898437
+          },
+          {
+            "word": "a ",
+            "start": 117.63831420898437,
+            "end": 117.69408325195313
+          },
+          {
+            "word": "message ",
+            "start": 117.69408325195313,
+            "end": 117.97292944335938
+          },
+          {
+            "word": "for ",
+            "start": 117.97292944335938,
+            "end": 118.09600634765626
+          },
+          {
+            "word": "[PERSON_REDACTED], ",
+            "start": 118.09600634765626,
+            "end": 118.59792944335938
+          },
+          {
+            "word": "or ",
+            "start": 118.59792944335938,
+            "end": 118.73158325195313
+          },
+          {
+            "word": "text ",
+            "start": 118.73158325195313,
+            "end": 119.01139111328125
+          },
+          {
+            "word": "you ",
+            "start": 119.01139111328125,
+            "end": 119.17869873046875
+          },
+          {
+            "word": "his ",
+            "start": 119.17869873046875,
+            "end": 119.41331420898437
+          },
+          {
+            "word": "email ",
+            "start": 119.41331420898437,
+            "end": 119.71427563476563
+          },
+          {
+            "word": "address.",
+            "start": 119.71427563476563,
+            "end": 120.395044921875
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "That's okay. I'll call back later.",
+        "words": [
+          {
+            "word": "That's ",
+            "start": 121.917,
+            "end": 122.23700000000001
+          },
+          {
+            "word": "okay. ",
+            "start": 122.23700000000001,
+            "end": 122.477
+          },
+          {
+            "word": "I'll ",
+            "start": 122.477,
+            "end": 122.717
+          },
+          {
+            "word": "call ",
+            "start": 122.717,
+            "end": 122.79700000000001
+          },
+          {
+            "word": "back ",
+            "start": 122.79700000000001,
+            "end": 122.95700000000001
+          },
+          {
+            "word": "later.",
+            "start": 122.95700000000001,
+            "end": 123.197
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "No problem, thanks for calling [OTHER_ID_REDACTED], have a great day.",
+        "words": [
+          {
+            "word": "No ",
+            "start": 124.67911547851563,
+            "end": 124.84642309570313
+          },
+          {
+            "word": "problem, ",
+            "start": 124.84642309570313,
+            "end": 125.14834619140625
+          },
+          {
+            "word": "thanks ",
+            "start": 125.14834619140625,
+            "end": 125.40507690429688
+          },
+          {
+            "word": "for ",
+            "start": 125.40507690429688,
+            "end": 125.50507690429687
+          },
+          {
+            "word": "calling ",
+            "start": 125.50507690429687,
+            "end": 125.65026928710938
+          },
+          {
+            "word": "MVAA ",
+            "start": 125.65026928710938,
+            "end": 125.9743076171875
+          },
+          {
+            "word": "Legal, ",
+            "start": 125.9743076171875,
+            "end": 126.49834619140626
+          },
+          {
+            "word": "have ",
+            "start": 126.49834619140626,
+            "end": 127.16853857421874
+          },
+          {
+            "word": "a ",
+            "start": 127.16853857421874,
+            "end": 128.38488452148437
+          },
+          {
+            "word": "great ",
+            "start": 128.38488452148437,
+            "end": 128.55315380859375
+          },
+          {
+            "word": "day.",
+            "start": 128.55315380859375,
+            "end": 129.3118076171875
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant for M V A A Legal, how can I help you today?",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.372115478515625,
+            "end": 0.819230712890625
+          },
+          {
+            "word": "this ",
+            "start": 0.819230712890625,
+            "end": 1.00865380859375
+          },
+          {
+            "word": "is ",
+            "start": 1.00865380859375,
+            "end": 1.131730712890625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.131730712890625,
+            "end": 1.309615478515625
+          },
+          {
+            "word": "the ",
+            "start": 1.309615478515625,
+            "end": 1.577884521484375
+          },
+          {
+            "word": "A ",
+            "start": 1.577884521484375,
+            "end": 1.71153857421875
+          },
+          {
+            "word": "I ",
+            "start": 1.71153857421875,
+            "end": 1.956730712890625
+          },
+          {
+            "word": "assistant ",
+            "start": 1.956730712890625,
+            "end": 2.135576904296875
+          },
+          {
+            "word": "for ",
+            "start": 2.135576904296875,
+            "end": 2.615384521484375
+          },
+          {
+            "word": "M ",
+            "start": 2.615384521484375,
+            "end": 2.772115478515625
+          },
+          {
+            "word": "V ",
+            "start": 2.772115478515625,
+            "end": 2.9173076171875
+          },
+          {
+            "word": "A ",
+            "start": 2.9173076171875,
+            "end": 3.118269287109375
+          },
+          {
+            "word": "A ",
+            "start": 3.118269287109375,
+            "end": 3.34134619140625
+          },
+          {
+            "word": "Legal, ",
+            "start": 3.34134619140625,
+            "end": 3.50865380859375
+          },
+          {
+            "word": "how ",
+            "start": 3.50865380859375,
+            "end": 4
+          },
+          {
+            "word": "can ",
+            "start": 4,
+            "end": 4.1673076171875
+          },
+          {
+            "word": "I ",
+            "start": 4.1673076171875,
+            "end": 4.3125
+          },
+          {
+            "word": "help ",
+            "start": 4.3125,
+            "end": 4.390384521484375
+          },
+          {
+            "word": "you ",
+            "start": 4.390384521484375,
+            "end": 4.55865380859375
+          },
+          {
+            "word": "today?",
+            "start": 4.55865380859375,
+            "end": 4.680769287109375
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hi. This is [PERSON_REDACTED] calling from Hall and Wilcox Lawyers in [LOCATION_REDACTED]. I'm just looking to speak with [PERSON_REDACTED] regarding his reference [REFERENCE_ID_REDACTED].",
+        "words": [
+          {
+            "word": "Hi. ",
+            "start": 7.007,
+            "end": 7.407
+          },
+          {
+            "word": "This ",
+            "start": 7.407,
+            "end": 7.726999999999999
+          },
+          {
+            "word": "is ",
+            "start": 7.726999999999999,
+            "end": 7.887
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 7.887,
+            "end": 8.447
+          },
+          {
+            "word": "Leftys ",
+            "start": 8.447,
+            "end": 9.007
+          },
+          {
+            "word": "calling ",
+            "start": 9.217,
+            "end": 9.697
+          },
+          {
+            "word": "from ",
+            "start": 9.697,
+            "end": 10.017
+          },
+          {
+            "word": "Hall ",
+            "start": 10.017,
+            "end": 10.257
+          },
+          {
+            "word": "and ",
+            "start": 10.257,
+            "end": 10.497
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 10.497,
+            "end": 11.137
+          },
+          {
+            "word": "Lawyers ",
+            "start": 11.137,
+            "end": 11.536999999999999
+          },
+          {
+            "word": "in ",
+            "start": 11.536999999999999,
+            "end": 11.937
+          },
+          {
+            "word": "[LOCATION_REDACTED]. ",
+            "start": 11.937,
+            "end": 12.577
+          },
+          {
+            "word": "I'm ",
+            "start": 13.057,
+            "end": 13.296999999999999
+          },
+          {
+            "word": "just ",
+            "start": 13.296999999999999,
+            "end": 13.457001
+          },
+          {
+            "word": "looking ",
+            "start": 13.457001,
+            "end": 13.777
+          },
+          {
+            "word": "to ",
+            "start": 13.777,
+            "end": 13.937
+          },
+          {
+            "word": "speak ",
+            "start": 13.937,
+            "end": 14.417
+          },
+          {
+            "word": "with ",
+            "start": 14.417,
+            "end": 14.897
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 14.897,
+            "end": 15.617001
+          },
+          {
+            "word": "regarding ",
+            "start": 15.617001,
+            "end": 16.257
+          },
+          {
+            "word": "his ",
+            "start": 16.257,
+            "end": 16.577
+          },
+          {
+            "word": "reference ",
+            "start": 16.577,
+            "end": 16.897000000000002
+          },
+          {
+            "word": "m ",
+            "start": 17.057000000000002,
+            "end": 17.456999
+          },
+          {
+            "word": "b ",
+            "start": 17.456999,
+            "end": 17.696999
+          },
+          {
+            "word": "three ",
+            "start": 18.477,
+            "end": 18.796999000000003
+          },
+          {
+            "word": "nine ",
+            "start": 18.796999000000003,
+            "end": 19.517000000000003
+          },
+          {
+            "word": "one ",
+            "start": 19.517000000000003,
+            "end": 19.837
+          },
+          {
+            "word": "eight ",
+            "start": 19.837,
+            "end": 20.157
+          },
+          {
+            "word": "one.",
+            "start": 20.157,
+            "end": 20.397000000000002
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "c1765bc14df0ac45",
+        "name": "transition_to_call_transfers",
+        "arguments": "{}",
+        "time_sec": 24.249
+      },
+      {
+        "role": "agent",
+        "content": "One moment please, I will transfer you to [PERSON_REDACTED] now.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 25.252115478515623,
+            "end": 25.419423095703124
+          },
+          {
+            "word": "moment ",
+            "start": 25.419423095703124,
+            "end": 25.665576904296874
+          },
+          {
+            "word": "please, ",
+            "start": 25.665576904296874,
+            "end": 26.05596142578125
+          },
+          {
+            "word": "I ",
+            "start": 26.05596142578125,
+            "end": 26.1675
+          },
+          {
+            "word": "will ",
+            "start": 26.1675,
+            "end": 26.3126923828125
+          },
+          {
+            "word": "transfer ",
+            "start": 26.3126923828125,
+            "end": 26.669423095703124
+          },
+          {
+            "word": "you ",
+            "start": 26.669423095703124,
+            "end": 26.781923095703124
+          },
+          {
+            "word": "to ",
+            "start": 26.781923095703124,
+            "end": 26.870384521484375
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 26.870384521484375,
+            "end": 27.35115380859375
+          },
+          {
+            "word": "now.",
+            "start": 27.35115380859375,
+            "end": 27.819423095703126
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "e703f4519045bdf4",
+        "name": "transfer_call",
+        "arguments": "{\"execution_message\": \"One moment please, I will transfer you to [PERSON_REDACTED] now.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\"}",
+        "time_sec": 27.899,
+        "type": "transfer_call"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "e703f4519045bdf4",
+        "successful": false,
+        "content": "{\"status\": \"Transfer call cannot be completed, the other side did not pick up.. Please inform the customer that the transfer did not go through and offer to try again or assist them directly.\"}",
+        "time_sec": 59.272
+      },
+      {
+        "role": "agent",
+        "content": "Are you happy for me to pass [PERSON_REDACTED] a message to call you back? [PERSON_REDACTED] seems to be away from their desk or in a meeting, I can also text you his email address, or connect you with another member of our legal team.",
+        "words": [
+          {
+            "word": "Are ",
+            "start": 60.847115478515626,
+            "end": 60.95865380859375
+          },
+          {
+            "word": "you ",
+            "start": 60.95865380859375,
+            "end": 61.0701923828125
+          },
+          {
+            "word": "happy ",
+            "start": 61.0701923828125,
+            "end": 61.31634619140625
+          },
+          {
+            "word": "for ",
+            "start": 61.31634619140625,
+            "end": 61.42788452148437
+          },
+          {
+            "word": "me ",
+            "start": 61.42788452148437,
+            "end": 61.53942309570313
+          },
+          {
+            "word": "to ",
+            "start": 61.53942309570313,
+            "end": 61.62884619140625
+          },
+          {
+            "word": "pass ",
+            "start": 61.62884619140625,
+            "end": 61.9076923828125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 61.9076923828125,
+            "end": 62.29807690429688
+          },
+          {
+            "word": "a ",
+            "start": 62.29807690429688,
+            "end": 62.36538452148437
+          },
+          {
+            "word": "message ",
+            "start": 62.36538452148437,
+            "end": 62.71153857421875
+          },
+          {
+            "word": "to ",
+            "start": 62.71153857421875,
+            "end": 62.8125
+          },
+          {
+            "word": "call ",
+            "start": 62.8125,
+            "end": 63.00192309570313
+          },
+          {
+            "word": "you ",
+            "start": 63.00192309570313,
+            "end": 63.11346142578125
+          },
+          {
+            "word": "back?",
+            "start": 63.11346142578125,
+            "end": 63.59326928710937
+          },
+          {
+            "word": " [PERSON_REDACTED] ",
+            "start": 63.609455078125,
+            "end": 64.15560888671875
+          },
+          {
+            "word": "seems ",
+            "start": 64.15560888671875,
+            "end": 64.41330126953125
+          },
+          {
+            "word": "to ",
+            "start": 64.41330126953125,
+            "end": 64.51330126953125
+          },
+          {
+            "word": "be ",
+            "start": 64.51330126953125,
+            "end": 64.646955078125
+          },
+          {
+            "word": "away ",
+            "start": 64.646955078125,
+            "end": 64.93733984375
+          },
+          {
+            "word": "from ",
+            "start": 64.93733984375,
+            "end": 65.09407055664063
+          },
+          {
+            "word": "their ",
+            "start": 65.09407055664063,
+            "end": 65.271955078125
+          },
+          {
+            "word": "desk ",
+            "start": 65.271955078125,
+            "end": 65.6296474609375
+          },
+          {
+            "word": "or ",
+            "start": 65.6296474609375,
+            "end": 65.75272436523437
+          },
+          {
+            "word": "in ",
+            "start": 65.75272436523437,
+            "end": 65.85272436523438
+          },
+          {
+            "word": "a ",
+            "start": 65.85272436523438,
+            "end": 65.93060888671874
+          },
+          {
+            "word": "meeting, ",
+            "start": 65.93060888671874,
+            "end": 66.69022436523437
+          },
+          {
+            "word": "I ",
+            "start": 66.69022436523437,
+            "end": 66.81330126953125
+          },
+          {
+            "word": "can ",
+            "start": 66.81330126953125,
+            "end": 66.95849365234375
+          },
+          {
+            "word": "also ",
+            "start": 66.95849365234375,
+            "end": 67.23733984375
+          },
+          {
+            "word": "text ",
+            "start": 67.23733984375,
+            "end": 67.56137817382813
+          },
+          {
+            "word": "you ",
+            "start": 67.56137817382813,
+            "end": 67.60560888671876
+          },
+          {
+            "word": "his ",
+            "start": 67.60560888671876,
+            "end": 67.7171474609375
+          },
+          {
+            "word": "email ",
+            "start": 67.7171474609375,
+            "end": 67.9296474609375
+          },
+          {
+            "word": "address, ",
+            "start": 67.9296474609375,
+            "end": 68.30849365234376
+          },
+          {
+            "word": "or ",
+            "start": 68.30849365234376,
+            "end": 68.75560888671875
+          },
+          {
+            "word": "connect ",
+            "start": 68.75560888671875,
+            "end": 68.90080126953124
+          },
+          {
+            "word": "you ",
+            "start": 68.90080126953124,
+            "end": 69.20176293945312
+          },
+          {
+            "word": "with ",
+            "start": 69.20176293945312,
+            "end": 69.31330126953125
+          },
+          {
+            "word": "another ",
+            "start": 69.31330126953125,
+            "end": 69.45849365234375
+          },
+          {
+            "word": "member ",
+            "start": 69.45849365234375,
+            "end": 69.72676293945312
+          },
+          {
+            "word": "of ",
+            "start": 69.72676293945312,
+            "end": 69.98349365234375
+          },
+          {
+            "word": "our ",
+            "start": 69.98349365234375,
+            "end": 70.08349365234375
+          },
+          {
+            "word": "legal ",
+            "start": 70.08349365234375,
+            "end": 70.24022436523437
+          },
+          {
+            "word": "team.",
+            "start": 70.24022436523437,
+            "end": 70.55272436523437
+          }
+        ],
+        "metadata": {
+          "response_id": 2
+        }
+      },
+      {
+        "role": "user",
+        "content": "Connect me with another member of the legal team.",
+        "words": [
+          {
+            "word": "Connect ",
+            "start": 72.95700500000001,
+            "end": 73.357006
+          },
+          {
+            "word": "me ",
+            "start": 73.357006,
+            "end": 73.51700000000001
+          },
+          {
+            "word": "with ",
+            "start": 73.51700000000001,
+            "end": 73.757
+          },
+          {
+            "word": "another ",
+            "start": 73.757,
+            "end": 74.077
+          },
+          {
+            "word": "member ",
+            "start": 74.077,
+            "end": 74.397
+          },
+          {
+            "word": "of ",
+            "start": 74.397,
+            "end": 74.477
+          },
+          {
+            "word": "the ",
+            "start": 74.477,
+            "end": 74.637005
+          },
+          {
+            "word": "legal ",
+            "start": 74.637005,
+            "end": 74.87700000000001
+          },
+          {
+            "word": "team.",
+            "start": 74.87700000000001,
+            "end": 75.037
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "One moment please, I will transfer you to [PERSON_REDACTED] now.",
+        "words": [
+          {
+            "word": "One ",
+            "start": 77.01811547851563,
+            "end": 77.18542309570313
+          },
+          {
+            "word": "moment ",
+            "start": 77.18542309570313,
+            "end": 77.44215380859374
+          },
+          {
+            "word": "please, ",
+            "start": 77.44215380859374,
+            "end": 77.73253857421875
+          },
+          {
+            "word": "I ",
+            "start": 77.73253857421875,
+            "end": 77.79984619140625
+          },
+          {
+            "word": "will ",
+            "start": 77.79984619140625,
+            "end": 77.95657690429688
+          },
+          {
+            "word": "transfer ",
+            "start": 77.95657690429688,
+            "end": 78.33542309570312
+          },
+          {
+            "word": "you ",
+            "start": 78.33542309570312,
+            "end": 78.48061547851563
+          },
+          {
+            "word": "to ",
+            "start": 78.48061547851563,
+            "end": 78.61523071289062
+          },
+          {
+            "word": "Saundarya ",
+            "start": 78.61523071289062,
+            "end": 79.32965380859375
+          },
+          {
+            "word": "now.",
+            "start": 79.32965380859375,
+            "end": 79.8536923828125
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "0ebe842be283a593",
+        "name": "transfer_call",
+        "arguments": "{\"execution_message\": \"One moment please, I will transfer you to [PERSON_REDACTED] now.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\"}",
+        "time_sec": 79.86,
+        "type": "transfer_call"
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "0ebe842be283a593",
+        "successful": false,
+        "content": "{\"status\": \"Transfer call cannot be completed, the other side did not pick up.. Please inform the customer that the transfer did not go through and offer to try again or assist them directly.\"}",
+        "time_sec": 111.114
+      },
+      {
+        "role": "agent",
+        "content": "Would you like me to try the next available team member now? [PERSON_REDACTED] did not pick up, I can also take a message for [PERSON_REDACTED], or text you his email address.",
+        "words": [
+          {
+            "word": "Would ",
+            "start": 112.37711547851562,
+            "end": 112.58961547851563
+          },
+          {
+            "word": "you ",
+            "start": 112.58961547851563,
+            "end": 112.70115380859374
+          },
+          {
+            "word": "like ",
+            "start": 112.70115380859374,
+            "end": 112.85692309570312
+          },
+          {
+            "word": "me ",
+            "start": 112.85692309570312,
+            "end": 112.94634619140625
+          },
+          {
+            "word": "to ",
+            "start": 112.94634619140625,
+            "end": 113.06942309570313
+          },
+          {
+            "word": "try ",
+            "start": 113.06942309570313,
+            "end": 113.30403857421875
+          },
+          {
+            "word": "the ",
+            "start": 113.30403857421875,
+            "end": 113.40403857421875
+          },
+          {
+            "word": "next ",
+            "start": 113.40403857421875,
+            "end": 113.66076928710937
+          },
+          {
+            "word": "available ",
+            "start": 113.66076928710937,
+            "end": 114.16365380859375
+          },
+          {
+            "word": "team ",
+            "start": 114.16365380859375,
+            "end": 114.3751923828125
+          },
+          {
+            "word": "member ",
+            "start": 114.3751923828125,
+            "end": 114.63192309570313
+          },
+          {
+            "word": "now?",
+            "start": 114.63192309570313,
+            "end": 115.07903857421876
+          },
+          {
+            "word": " Saundarya ",
+            "start": 115.10369873046875,
+            "end": 116.16427563476563
+          },
+          {
+            "word": "did ",
+            "start": 116.16427563476563,
+            "end": 116.35466015625
+          },
+          {
+            "word": "not ",
+            "start": 116.35466015625,
+            "end": 116.49889111328125
+          },
+          {
+            "word": "pick ",
+            "start": 116.49889111328125,
+            "end": 116.73350634765625
+          },
+          {
+            "word": "up, ",
+            "start": 116.73350634765625,
+            "end": 116.99023706054687
+          },
+          {
+            "word": "I ",
+            "start": 116.99023706054687,
+            "end": 117.10177563476563
+          },
+          {
+            "word": "can ",
+            "start": 117.10177563476563,
+            "end": 117.23639111328124
+          },
+          {
+            "word": "also ",
+            "start": 117.23639111328124,
+            "end": 117.47100634765626
+          },
+          {
+            "word": "take ",
+            "start": 117.47100634765626,
+            "end": 117.63831420898437
+          },
+          {
+            "word": "a ",
+            "start": 117.63831420898437,
+            "end": 117.69408325195313
+          },
+          {
+            "word": "message ",
+            "start": 117.69408325195313,
+            "end": 117.97292944335938
+          },
+          {
+            "word": "for ",
+            "start": 117.97292944335938,
+            "end": 118.09600634765626
+          },
+          {
+            "word": "[PERSON_REDACTED], ",
+            "start": 118.09600634765626,
+            "end": 118.59792944335938
+          },
+          {
+            "word": "or ",
+            "start": 118.59792944335938,
+            "end": 118.73158325195313
+          },
+          {
+            "word": "text ",
+            "start": 118.73158325195313,
+            "end": 119.01139111328125
+          },
+          {
+            "word": "you ",
+            "start": 119.01139111328125,
+            "end": 119.17869873046875
+          },
+          {
+            "word": "his ",
+            "start": 119.17869873046875,
+            "end": 119.41331420898437
+          },
+          {
+            "word": "email ",
+            "start": 119.41331420898437,
+            "end": 119.71427563476563
+          },
+          {
+            "word": "address.",
+            "start": 119.71427563476563,
+            "end": 120.395044921875
+          }
+        ],
+        "metadata": {
+          "response_id": 4
+        }
+      },
+      {
+        "role": "user",
+        "content": "That's okay. I'll call back later.",
+        "words": [
+          {
+            "word": "That's ",
+            "start": 121.917,
+            "end": 122.23700000000001
+          },
+          {
+            "word": "okay. ",
+            "start": 122.23700000000001,
+            "end": 122.477
+          },
+          {
+            "word": "I'll ",
+            "start": 122.477,
+            "end": 122.717
+          },
+          {
+            "word": "call ",
+            "start": 122.717,
+            "end": 122.79700000000001
+          },
+          {
+            "word": "back ",
+            "start": 122.79700000000001,
+            "end": 122.95700000000001
+          },
+          {
+            "word": "later.",
+            "start": 122.95700000000001,
+            "end": 123.197
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "No problem, thanks for calling [OTHER_ID_REDACTED], have a great day.",
+        "words": [
+          {
+            "word": "No ",
+            "start": 124.67911547851563,
+            "end": 124.84642309570313
+          },
+          {
+            "word": "problem, ",
+            "start": 124.84642309570313,
+            "end": 125.14834619140625
+          },
+          {
+            "word": "thanks ",
+            "start": 125.14834619140625,
+            "end": 125.40507690429688
+          },
+          {
+            "word": "for ",
+            "start": 125.40507690429688,
+            "end": 125.50507690429687
+          },
+          {
+            "word": "calling ",
+            "start": 125.50507690429687,
+            "end": 125.65026928710938
+          },
+          {
+            "word": "MVAA ",
+            "start": 125.65026928710938,
+            "end": 125.9743076171875
+          },
+          {
+            "word": "Legal, ",
+            "start": 125.9743076171875,
+            "end": 126.49834619140626
+          },
+          {
+            "word": "have ",
+            "start": 126.49834619140626,
+            "end": 127.16853857421874
+          },
+          {
+            "word": "a ",
+            "start": 127.16853857421874,
+            "end": 128.38488452148437
+          },
+          {
+            "word": "great ",
+            "start": 128.38488452148437,
+            "end": 128.55315380859375
+          },
+          {
+            "word": "day.",
+            "start": 128.55315380859375,
+            "end": 129.3118076171875
+          }
+        ],
+        "metadata": {
+          "response_id": 5
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "67c533410b91ddc3",
+        "name": "end_call",
+        "arguments": "{\"execution_message\": \"No problem, thanks for calling [OTHER_ID_REDACTED], have a great day.\"}",
+        "time_sec": 132.724,
+        "type": "end_call"
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "agent_hangup",
+    "latency": {
+      "llm": {
+        "p50": 924.5,
+        "p90": 1479.5,
+        "p95": 1569.25,
+        "p99": 1641.0500000000002,
+        "min": 2,
+        "max": 1659,
+        "num": 6,
+        "values": [
+          2,
+          1659,
+          965,
+          1300,
+          695,
+          884
+        ]
+      },
+      "e2e": {
+        "p50": 1959,
+        "p90": 4258.199999999999,
+        "p95": 4545.6,
+        "p99": 4775.52,
+        "min": 1460,
+        "max": 4833,
+        "num": 3,
+        "values": [
+          4833,
+          1959,
+          1460
+        ]
+      },
+      "tts": {
+        "p50": 285,
+        "p90": 330.5,
+        "p95": 336.25,
+        "p99": 340.85,
+        "min": 249,
+        "max": 342,
+        "num": 6,
+        "values": [
+          319,
+          249,
+          280,
+          290,
+          263,
+          342
+        ]
+      },
+      "knowledge_base": {
+        "p50": 171.5,
+        "p90": 258.8,
+        "p95": 273.79999999999995,
+        "p99": 284.36,
+        "min": 115,
+        "max": 287,
+        "num": 12,
+        "values": [
+          138,
+          127,
+          125,
+          221,
+          202,
+          115,
+          156,
+          187,
+          287,
+          192,
+          263,
+          115
+        ]
+      },
+      "asr": {
+        "p50": 30,
+        "p90": 40.00033999999941,
+        "p95": 47.00004499999755,
+        "p99": 1045.7999999999984,
+        "min": 9.998200000001816,
+        "max": 1860,
+        "num": 47,
+        "values": [
+          20,
+          9.99999999999909,
+          10,
+          30,
+          20.00039999999899,
+          20,
+          19.99949999999808,
+          19.99999999999818,
+          30.00040000000081,
+          20,
+          1860,
+          30.000099999999293,
+          40,
+          40.00039999999899,
+          90,
+          39.99959999999919,
+          30,
+          20.000500000000102,
+          30.00029999999788,
+          30,
+          20.00039999999899,
+          39.99989999999889,
+          40.0005000000001,
+          39.99999999999818,
+          30.00090000000091,
+          9.999499999999898,
+          30,
+          30.001000000000204,
+          29.999400000000605,
+          40,
+          49.99984999999651,
+          19.99960000000283,
+          39.998999999999796,
+          40.0002999999997,
+          19.998999999999796,
+          19.999500000001717,
+          20,
+          9.998200000001816,
+          19.995000000009895,
+          29.99760000000242,
+          20,
+          30.00429999998596,
+          19.99899999999616,
+          9.998499999986961,
+          30.00100000000384,
+          30.00340000000142,
+          29.998199999987264
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 15.5166667
+        },
+        {
+          "product": "gpt_5_2",
+          "unit_price": 0.0933333,
+          "cost": 12.4133333
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 1.1083333
+        }
+      ],
+      "total_duration_seconds": 133,
+      "total_duration_unit_price": 0.2183333,
+      "combined_cost": 29.0383333
+    },
+    "call_analysis": {
+      "call_summary": "Caller [PERSON_REDACTED] from Hall and Wilcox attempted to reach [PERSON_REDACTED] regarding reference [REFERENCE_ID_REDACTED]; the assistant tried to transfer twice (to [PERSON_REDACTED] and [PERSON_REDACTED]) but both transfers failed and the caller chose to call back later.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "[PERSON_REDACTED]",
+        "detailed_user_inquiry": "[PERSON_REDACTED] from Hall and Wilcox Lawyers in [LOCATION_REDACTED] called to speak with [PERSON_REDACTED] about reference [REFERENCE_ID_REDACTED] and requested connection to another member of the legal team when [PERSON_REDACTED] was unavailable.",
+        "reference_number": "MB39181",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        1819,
+        2642,
+        2755,
+        3023,
+        3136,
+        2986
+      ],
+      "average": 2726.8333333333335,
+      "num_requests": 6
+    },
+    "tool_calls": [
+      {
+        "tool_call_id": "c1765bc14df0ac45",
+        "name": "transition_to_call_transfers",
+        "start_time_sec": 24.249
+      },
+      {
+        "tool_call_id": "e703f4519045bdf4",
+        "name": "transfer_call",
+        "type": "transfer_call",
+        "start_time_sec": 27.899,
+        "latency_ms": 31372.999999999996,
+        "success": false
+      },
+      {
+        "tool_call_id": "0ebe842be283a593",
+        "name": "transfer_call",
+        "type": "transfer_call",
+        "start_time_sec": 79.86,
+        "latency_ms": 31254.000000000004,
+        "success": false
+      },
+      {
+        "tool_call_id": "67c533410b91ddc3",
+        "name": "end_call",
+        "type": "end_call",
+        "start_time_sec": 132.724
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA2339e8ef37d083697a632fb65fb952e7"
+    }
+  }
+}

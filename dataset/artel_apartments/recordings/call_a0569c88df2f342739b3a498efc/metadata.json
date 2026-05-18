@@ -1,0 +1,686 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_a0569c88df2f342739b3a498efc",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 48,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"3:00 PM to 7:00 PM\", \"default_check_out_time\": \"10:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA4e5af1e0ef217c2a291cf7ee363781bf",
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "lk-transport": "udp"
+    },
+    "collected_dynamic_variables": {
+      "previous_agent_state": "main",
+      "current_agent_state": "call_transfers"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA4e5af1e0ef217c2a291cf7ee363781bf",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "ACff44c6e7559f7d1b8522d141346da2b7",
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1770002978382,
+    "end_timestamp": 1770003006782,
+    "duration_ms": 28400,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. \nUser: Transfer me to reception, please.\nAgent: Let me connect you with one of our team members.\nAgent: Hello.\nTransfer Target: Hi.\nAgent: Hello, I have a customer on the line who would like to be connected to reception.\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.882958251953125,
+            "end": 1.161083251953125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.161083251953125,
+            "end": 1.463166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.463166748046875,
+            "end": 1.585041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.585041748046875,
+            "end": 1.874625
+          },
+          {
+            "word": "AI ",
+            "start": 1.874625,
+            "end": 1.959
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.959,
+            "end": 2.225666748046875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Transfer me to reception, please.",
+        "words": [
+          {
+            "word": "Transfer ",
+            "start": 2.964,
+            "end": 3.284
+          },
+          {
+            "word": "me ",
+            "start": 3.284,
+            "end": 3.524
+          },
+          {
+            "word": "to ",
+            "start": 3.524,
+            "end": 3.6839998
+          },
+          {
+            "word": "reception, ",
+            "start": 3.6839998,
+            "end": 4.3239997
+          },
+          {
+            "word": "please.",
+            "start": 4.3239997,
+            "end": 4.404
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 7.577958251953125,
+            "end": 7.74775
+          },
+          {
+            "word": "me ",
+            "start": 7.74775,
+            "end": 7.856083251953125
+          },
+          {
+            "word": "connect ",
+            "start": 7.856083251953125,
+            "end": 8.134208251953124
+          },
+          {
+            "word": "you ",
+            "start": 8.134208251953124,
+            "end": 8.243583251953124
+          },
+          {
+            "word": "with ",
+            "start": 8.243583251953124,
+            "end": 8.327958251953126
+          },
+          {
+            "word": "one ",
+            "start": 8.327958251953126,
+            "end": 8.424833251953125
+          },
+          {
+            "word": "of ",
+            "start": 8.424833251953125,
+            "end": 8.545666748046875
+          },
+          {
+            "word": "our ",
+            "start": 8.545666748046875,
+            "end": 8.654
+          },
+          {
+            "word": "team ",
+            "start": 8.654,
+            "end": 8.799833251953125
+          },
+          {
+            "word": "members.",
+            "start": 8.799833251953125,
+            "end": 9.0415
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 20.889958251953125,
+            "end": 21.543083251953124
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi.",
+        "words": [
+          {
+            "word": "Hi.",
+            "start": 21.74,
+            "end": 22.06
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a customer on the line who would like to be connected to reception.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 23.893958251953126,
+            "end": 24.402291748046874
+          },
+          {
+            "word": "I ",
+            "start": 24.402291748046874,
+            "end": 24.535625
+          },
+          {
+            "word": "have ",
+            "start": 24.535625,
+            "end": 24.704375
+          },
+          {
+            "word": "a ",
+            "start": 24.704375,
+            "end": 24.78875
+          },
+          {
+            "word": "customer ",
+            "start": 24.78875,
+            "end": 24.909583251953126
+          },
+          {
+            "word": "on ",
+            "start": 24.909583251953126,
+            "end": 25.308541748046874
+          },
+          {
+            "word": "the ",
+            "start": 25.308541748046874,
+            "end": 25.417916748046874
+          },
+          {
+            "word": "line ",
+            "start": 25.417916748046874,
+            "end": 25.53875
+          },
+          {
+            "word": "who ",
+            "start": 25.53875,
+            "end": 25.828333251953126
+          },
+          {
+            "word": "would ",
+            "start": 25.828333251953126,
+            "end": 25.961666748046873
+          },
+          {
+            "word": "like ",
+            "start": 25.961666748046873,
+            "end": 26.142916748046876
+          },
+          {
+            "word": "to ",
+            "start": 26.142916748046876,
+            "end": 26.336666748046873
+          },
+          {
+            "word": "be ",
+            "start": 26.336666748046873,
+            "end": 26.445
+          },
+          {
+            "word": "connected ",
+            "start": 26.445,
+            "end": 26.566875
+          },
+          {
+            "word": "to ",
+            "start": 26.566875,
+            "end": 27.01375
+          },
+          {
+            "word": "reception.",
+            "start": 27.01375,
+            "end": 27.2075
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.882958251953125,
+            "end": 1.161083251953125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.161083251953125,
+            "end": 1.463166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.463166748046875,
+            "end": 1.585041748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.585041748046875,
+            "end": 1.874625
+          },
+          {
+            "word": "AI ",
+            "start": 1.874625,
+            "end": 1.959
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.959,
+            "end": 2.225666748046875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Transfer me to reception, please.",
+        "words": [
+          {
+            "word": "Transfer ",
+            "start": 2.964,
+            "end": 3.284
+          },
+          {
+            "word": "me ",
+            "start": 3.284,
+            "end": 3.524
+          },
+          {
+            "word": "to ",
+            "start": 3.524,
+            "end": 3.6839998
+          },
+          {
+            "word": "reception, ",
+            "start": 3.6839998,
+            "end": 4.3239997
+          },
+          {
+            "word": "please.",
+            "start": 4.3239997,
+            "end": 4.404
+          }
+        ]
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "2550e6c225d82fd0",
+        "name": "transition_to_call_transfers",
+        "arguments": "{}",
+        "time_sec": 6.354
+      },
+      {
+        "role": "agent",
+        "content": "Let me connect you with one of our team members.",
+        "words": [
+          {
+            "word": "Let ",
+            "start": 7.577958251953125,
+            "end": 7.74775
+          },
+          {
+            "word": "me ",
+            "start": 7.74775,
+            "end": 7.856083251953125
+          },
+          {
+            "word": "connect ",
+            "start": 7.856083251953125,
+            "end": 8.134208251953124
+          },
+          {
+            "word": "you ",
+            "start": 8.134208251953124,
+            "end": 8.243583251953124
+          },
+          {
+            "word": "with ",
+            "start": 8.243583251953124,
+            "end": 8.327958251953126
+          },
+          {
+            "word": "one ",
+            "start": 8.327958251953126,
+            "end": 8.424833251953125
+          },
+          {
+            "word": "of ",
+            "start": 8.424833251953125,
+            "end": 8.545666748046875
+          },
+          {
+            "word": "our ",
+            "start": 8.545666748046875,
+            "end": 8.654
+          },
+          {
+            "word": "team ",
+            "start": 8.654,
+            "end": 8.799833251953125
+          },
+          {
+            "word": "members.",
+            "start": 8.799833251953125,
+            "end": 9.0415
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "tool_call_invocation",
+        "tool_call_id": "0d260b910ab6725c",
+        "name": "escalate_to_human",
+        "arguments": "{\"execution_message\": \"Let me connect you with one of our team members.\", \"transfer_destination_number\": \"[PHONE_NUMBER_REDACTED]\", \"transfer_number_extension\": null}",
+        "time_sec": 9.733,
+        "type": "transfer_call"
+      },
+      {
+        "role": "agent",
+        "content": "Hello.",
+        "words": [
+          {
+            "word": "Hello.",
+            "start": 20.889958251953125,
+            "end": 21.543083251953124
+          }
+        ]
+      },
+      {
+        "role": "transfer_target",
+        "content": "Hi.",
+        "words": [
+          {
+            "word": "Hi.",
+            "start": 21.74,
+            "end": 22.06
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, I have a customer on the line who would like to be connected to reception.",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 23.893958251953126,
+            "end": 24.402291748046874
+          },
+          {
+            "word": "I ",
+            "start": 24.402291748046874,
+            "end": 24.535625
+          },
+          {
+            "word": "have ",
+            "start": 24.535625,
+            "end": 24.704375
+          },
+          {
+            "word": "a ",
+            "start": 24.704375,
+            "end": 24.78875
+          },
+          {
+            "word": "customer ",
+            "start": 24.78875,
+            "end": 24.909583251953126
+          },
+          {
+            "word": "on ",
+            "start": 24.909583251953126,
+            "end": 25.308541748046874
+          },
+          {
+            "word": "the ",
+            "start": 25.308541748046874,
+            "end": 25.417916748046874
+          },
+          {
+            "word": "line ",
+            "start": 25.417916748046874,
+            "end": 25.53875
+          },
+          {
+            "word": "who ",
+            "start": 25.53875,
+            "end": 25.828333251953126
+          },
+          {
+            "word": "would ",
+            "start": 25.828333251953126,
+            "end": 25.961666748046873
+          },
+          {
+            "word": "like ",
+            "start": 25.961666748046873,
+            "end": 26.142916748046876
+          },
+          {
+            "word": "to ",
+            "start": 26.142916748046876,
+            "end": 26.336666748046873
+          },
+          {
+            "word": "be ",
+            "start": 26.336666748046873,
+            "end": 26.445
+          },
+          {
+            "word": "connected ",
+            "start": 26.445,
+            "end": 26.566875
+          },
+          {
+            "word": "to ",
+            "start": 26.566875,
+            "end": 27.01375
+          },
+          {
+            "word": "reception.",
+            "start": 27.01375,
+            "end": 27.2075
+          }
+        ]
+      },
+      {
+        "role": "tool_call_result",
+        "tool_call_id": "0d260b910ab6725c",
+        "successful": true,
+        "content": "{\"status\": \"transferred successfully\"}",
+        "time_sec": 28.392
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "call_transfer",
+    "transfer_destination": "[PHONE_NUMBER_REDACTED]",
+    "latency": {
+      "llm": {
+        "p99": 2519.56,
+        "min": 1,
+        "max": 2545,
+        "p90": 2290.6,
+        "num": 2,
+        "values": [
+          1,
+          2545
+        ],
+        "p50": 1273,
+        "p95": 2417.7999999999997
+      },
+      "e2e": {
+        "p99": 3150,
+        "min": 3150,
+        "max": 3150,
+        "p90": 3150,
+        "num": 1,
+        "values": [
+          3150
+        ],
+        "p50": 3150,
+        "p95": 3150
+      },
+      "tts": {
+        "p99": 278.03999999999996,
+        "min": 162,
+        "max": 279,
+        "p90": 269.4,
+        "num": 4,
+        "values": [
+          240,
+          247,
+          162,
+          279
+        ],
+        "p50": 243.5,
+        "p95": 274.2
+      },
+      "knowledge_base": {
+        "p99": 130,
+        "min": 130,
+        "max": 130,
+        "p90": 130,
+        "num": 1,
+        "values": [
+          130
+        ],
+        "p50": 130,
+        "p95": 130
+      },
+      "asr": {
+        "p99": 49,
+        "min": 10,
+        "max": 50,
+        "p90": 40,
+        "num": 6,
+        "values": [
+          50,
+          10,
+          20,
+          10,
+          30,
+          30
+        ],
+        "p50": 25,
+        "p95": 45
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2301149,
+      "product_costs": [
+        {
+          "unit_price": 0.1166667,
+          "product": "elevenlabs_tts",
+          "cost": 3.3833333
+        },
+        {
+          "unit_price": 0.0933333,
+          "product": "gpt_5_2",
+          "cost": 2.7066667
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 0.1
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.2416667
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.2416667
+        }
+      ],
+      "combined_cost": 6.6733334,
+      "total_duration_seconds": 29
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Caller asked to be transferred to reception; agent initiated a human escalation and successfully transferred the call to reception staff.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": true,
+        "action_details": "Connect caller to reception",
+        "action_required": true,
+        "subject": "Transfer to reception"
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        3881,
+        3555
+      ],
+      "average": 3718,
+      "num_requests": 2
+    },
+    "tool_calls": [
+      {
+        "tool_call_id": "2550e6c225d82fd0",
+        "name": "transition_to_call_transfers",
+        "start_time_sec": 6.354
+      },
+      {
+        "name": "escalate_to_human",
+        "start_time_sec": 9.733,
+        "tool_call_id": "0d260b910ab6725c",
+        "type": "transfer_call",
+        "latency_ms": 18659,
+        "success": true
+      }
+    ],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA4e5af1e0ef217c2a291cf7ee363781bf"
+    }
+  }
+}

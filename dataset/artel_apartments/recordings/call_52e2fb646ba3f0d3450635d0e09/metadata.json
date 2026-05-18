@@ -1,0 +1,329 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_52e2fb646ba3f0d3450635d0e09",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 53,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CAf8c7ebe32d44b21ec072badf21fa36bb",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjEQxCcYAQ==",
+      "twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "lk-transport": "udp"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CAf8c7ebe32d44b21ec072badf21fa36bb",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjEQxCcYAQ=="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1770784605895,
+    "end_timestamp": 1770784610941,
+    "duration_ms": 5046,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] \nUser: No. \nAgent: - how \nUser: I\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 1.081958251953125,
+            "end": 1.323625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.323625,
+            "end": 1.650708251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.650708251953125,
+            "end": 1.808
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.808,
+            "end": 2.122583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 2.122583251953125,
+            "end": 2.230916748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.230916748046875,
+            "end": 2.510083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.387916748046875,
+            "end": 3.53375
+          },
+          {
+            "word": "name ",
+            "start": 3.53375,
+            "end": 3.715
+          },
+          {
+            "word": "is ",
+            "start": 3.715,
+            "end": 3.811875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.811875,
+            "end": 4.25875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "No. ",
+        "words": [
+          {
+            "word": "No. ",
+            "start": 4.489000000000001,
+            "end": 4.8089997
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "- how ",
+        "words": [
+          {
+            "word": "- ",
+            "start": 4.25875,
+            "end": 4.706666748046875
+          },
+          {
+            "word": "how ",
+            "start": 4.706666748046875,
+            "end": 4.851458251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "I",
+        "words": [
+          {
+            "word": "I",
+            "start": 4.8089997,
+            "end": 4.889
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 1.081958251953125,
+            "end": 1.323625
+          },
+          {
+            "word": "welcome ",
+            "start": 1.323625,
+            "end": 1.650708251953125
+          },
+          {
+            "word": "to ",
+            "start": 1.650708251953125,
+            "end": 1.808
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.808,
+            "end": 2.122583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 2.122583251953125,
+            "end": 2.230916748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.230916748046875,
+            "end": 2.510083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.387916748046875,
+            "end": 3.53375
+          },
+          {
+            "word": "name ",
+            "start": 3.53375,
+            "end": 3.715
+          },
+          {
+            "word": "is ",
+            "start": 3.715,
+            "end": 3.811875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.811875,
+            "end": 4.25875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "No. ",
+        "words": [
+          {
+            "word": "No. ",
+            "start": 4.489000000000001,
+            "end": 4.8089997
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "- how ",
+        "words": [
+          {
+            "word": "- ",
+            "start": 4.25875,
+            "end": 4.706666748046875
+          },
+          {
+            "word": "how ",
+            "start": 4.706666748046875,
+            "end": 4.851458251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "I",
+        "words": [
+          {
+            "word": "I",
+            "start": 4.8089997,
+            "end": 4.889
+          }
+        ]
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 3,
+        "min": 3,
+        "max": 3,
+        "p90": 3,
+        "num": 1,
+        "values": [
+          3
+        ],
+        "p50": 3,
+        "p95": 3
+      },
+      "tts": {
+        "p99": 419,
+        "min": 419,
+        "max": 419,
+        "p90": 419,
+        "num": 1,
+        "values": [
+          419
+        ],
+        "p50": 419,
+        "p95": 419
+      },
+      "asr": {
+        "p99": 10,
+        "min": 10,
+        "max": 10,
+        "p90": 10,
+        "num": 1,
+        "values": [
+          10
+        ],
+        "p50": 10,
+        "p95": 10
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.1783333,
+      "product_costs": [
+        {
+          "unit_price": 0.0916667,
+          "product": "retell_voice_engine",
+          "cost": 0.55
+        },
+        {
+          "unit_price": 0.025,
+          "product": "elevenlabs_tts_new",
+          "cost": 0.15
+        },
+        {
+          "unit_price": 0.045,
+          "product": "gemini_3_0_flash",
+          "cost": 0.27
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.05
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.05
+        }
+      ],
+      "combined_cost": 1.07,
+      "total_duration_seconds": 6
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Very brief inbound call where the AI agent greeted the caller but the caller responded with a short negative reply and the call ended almost immediately after. No actions were taken or requests made.",
+      "user_sentiment": "Negative",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_required": false
+      },
+      "call_successful": false
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAf8c7ebe32d44b21ec072badf21fa36bb"
+    }
+  }
+}

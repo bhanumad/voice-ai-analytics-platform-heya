@@ -1,0 +1,963 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_d8c773fece967ff594e9e7f566b",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 57,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"4:00 PM\", \"default_check_out_time\": \"11:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "MULTIPLE BOOKINGS: Guest has multiple properties. Ask for booking ID to identify the correct one.",
+      "retellai-siptraceid": "8fe5f56ea2330eb76fe1f63bb4ebdcfa@[IP_ADDRESS_REDACTED]",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA869e9496d22b9baa3671507771cf3e8f",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjAQxCcYAQ==",
+      "twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "lk-transport": "udp",
+      "user_number": "[PHONE_NUMBER_REDACTED]"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-retellai-siptraceid": "8fe5f56ea2330eb76fe1f63bb4ebdcfa@[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA869e9496d22b9baa3671507771cf3e8f",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjAQxCcYAQ=="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1771456610573,
+    "end_timestamp": 1771456633893,
+    "duration_ms": 23320,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: Put me through to an front desk.\nAgent: Of course, may I ask what it is regarding? I can help with most things \nUser: Put \nAgent: directly and \nUser: me through to fund this.\nAgent: Of course, may I ask what it is regarding? I \nUser: Put \nAgent: can help \nUser: me through\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.876958251953125,
+            "end": 1.131125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.131125,
+            "end": 1.457166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.457166748046875,
+            "end": 1.603
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.603,
+            "end": 1.905083251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.905083251953125,
+            "end": 2.049875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.049875,
+            "end": 2.280083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.210375,
+            "end": 3.367666748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.367666748046875,
+            "end": 3.561416748046875
+          },
+          {
+            "word": "is ",
+            "start": 3.561416748046875,
+            "end": 3.658291748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.658291748046875,
+            "end": 4.106208251953125
+          },
+          {
+            "word": "- ",
+            "start": 4.106208251953125,
+            "end": 4.553083251953125
+          },
+          {
+            "word": "how ",
+            "start": 4.553083251953125,
+            "end": 4.697875
+          },
+          {
+            "word": "can ",
+            "start": 4.697875,
+            "end": 4.770791748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.770791748046875,
+            "end": 4.928083251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.928083251953125,
+            "end": 5.048916748046875
+          },
+          {
+            "word": "you ",
+            "start": 5.048916748046875,
+            "end": 5.629125
+          },
+          {
+            "word": "today?",
+            "start": 5.619458251953125,
+            "end": 5.619458251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Put me through to an front desk.",
+        "words": [
+          {
+            "word": "Put ",
+            "start": 6.848,
+            "end": 7.088
+          },
+          {
+            "word": "me ",
+            "start": 7.088,
+            "end": 7.248
+          },
+          {
+            "word": "through ",
+            "start": 7.248,
+            "end": 7.568
+          },
+          {
+            "word": "to ",
+            "start": 7.568,
+            "end": 7.888
+          },
+          {
+            "word": "an ",
+            "start": 7.888,
+            "end": 8.127999999999998
+          },
+          {
+            "word": "front ",
+            "start": 8.597999999999999,
+            "end": 8.918000999999999
+          },
+          {
+            "word": "desk.",
+            "start": 8.918000999999999,
+            "end": 9.158000999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Of course, may I ask what it is regarding? I can help with most things ",
+        "words": [
+          {
+            "word": "Of ",
+            "start": 11.252958251953125,
+            "end": 11.398791748046875
+          },
+          {
+            "word": "course, ",
+            "start": 11.398791748046875,
+            "end": 11.676916748046875
+          },
+          {
+            "word": "may ",
+            "start": 11.676916748046875,
+            "end": 11.882125
+          },
+          {
+            "word": "I ",
+            "start": 11.882125,
+            "end": 12.002958251953125
+          },
+          {
+            "word": "ask ",
+            "start": 12.002958251953125,
+            "end": 12.244625
+          },
+          {
+            "word": "what ",
+            "start": 12.244625,
+            "end": 12.414416748046875
+          },
+          {
+            "word": "it ",
+            "start": 12.414416748046875,
+            "end": 12.53525
+          },
+          {
+            "word": "is ",
+            "start": 12.53525,
+            "end": 12.704
+          },
+          {
+            "word": "regarding? ",
+            "start": 12.704,
+            "end": 13.454
+          },
+          {
+            "word": "I ",
+            "start": 13.470041748046874,
+            "end": 13.615875
+          },
+          {
+            "word": "can ",
+            "start": 13.615875,
+            "end": 13.797125
+          },
+          {
+            "word": "help ",
+            "start": 13.797125,
+            "end": 14.06275
+          },
+          {
+            "word": "with ",
+            "start": 14.06275,
+            "end": 14.280458251953124
+          },
+          {
+            "word": "most ",
+            "start": 14.280458251953124,
+            "end": 14.510666748046875
+          },
+          {
+            "word": "things ",
+            "start": 14.510666748046875,
+            "end": 14.80025
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "user",
+        "content": "Put ",
+        "words": [
+          {
+            "word": "Put ",
+            "start": 15.2779995,
+            "end": 15.437999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "directly and ",
+        "words": [
+          {
+            "word": "directly ",
+            "start": 14.80025,
+            "end": 15.369
+          },
+          {
+            "word": "and ",
+            "start": 15.369,
+            "end": 15.56275
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "user",
+        "content": "me through to fund this.",
+        "words": [
+          {
+            "word": "me ",
+            "start": 15.437999,
+            "end": 15.677999999999999
+          },
+          {
+            "word": "through ",
+            "start": 15.677999999999999,
+            "end": 15.998
+          },
+          {
+            "word": "to ",
+            "start": 15.998,
+            "end": 16.238
+          },
+          {
+            "word": "fund ",
+            "start": 16.238,
+            "end": 16.718
+          },
+          {
+            "word": "this.",
+            "start": 16.718,
+            "end": 17.037999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Of course, may I ask what it is regarding? I ",
+        "words": [
+          {
+            "word": "Of ",
+            "start": 18.779958251953126,
+            "end": 18.925791748046876
+          },
+          {
+            "word": "course, ",
+            "start": 18.925791748046876,
+            "end": 19.178916748046873
+          },
+          {
+            "word": "may ",
+            "start": 19.178916748046873,
+            "end": 19.360166748046876
+          },
+          {
+            "word": "I ",
+            "start": 19.360166748046876,
+            "end": 19.4935
+          },
+          {
+            "word": "ask ",
+            "start": 19.4935,
+            "end": 19.771625
+          },
+          {
+            "word": "what ",
+            "start": 19.771625,
+            "end": 19.952875
+          },
+          {
+            "word": "it ",
+            "start": 19.952875,
+            "end": 20.073708251953125
+          },
+          {
+            "word": "is ",
+            "start": 20.073708251953125,
+            "end": 20.231
+          },
+          {
+            "word": "regarding? ",
+            "start": 20.231,
+            "end": 20.981
+          },
+          {
+            "word": "I ",
+            "start": 20.984125,
+            "end": 21.128916748046876
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "Put ",
+        "words": [
+          {
+            "word": "Put ",
+            "start": 21.148,
+            "end": 21.387999999999998
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "can help ",
+        "words": [
+          {
+            "word": "can ",
+            "start": 21.128916748046876,
+            "end": 21.286208251953123
+          },
+          {
+            "word": "help ",
+            "start": 21.286208251953123,
+            "end": 21.467458251953126
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "me through",
+        "words": [
+          {
+            "word": "me ",
+            "start": 21.387999999999998,
+            "end": 21.547999
+          },
+          {
+            "word": "through",
+            "start": 21.547999,
+            "end": 21.707998999999997
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.876958251953125,
+            "end": 1.131125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.131125,
+            "end": 1.457166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.457166748046875,
+            "end": 1.603
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.603,
+            "end": 1.905083251953125
+          },
+          {
+            "word": "AI ",
+            "start": 1.905083251953125,
+            "end": 2.049875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.049875,
+            "end": 2.280083251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.210375,
+            "end": 3.367666748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.367666748046875,
+            "end": 3.561416748046875
+          },
+          {
+            "word": "is ",
+            "start": 3.561416748046875,
+            "end": 3.658291748046875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.658291748046875,
+            "end": 4.106208251953125
+          },
+          {
+            "word": "- ",
+            "start": 4.106208251953125,
+            "end": 4.553083251953125
+          },
+          {
+            "word": "how ",
+            "start": 4.553083251953125,
+            "end": 4.697875
+          },
+          {
+            "word": "can ",
+            "start": 4.697875,
+            "end": 4.770791748046875
+          },
+          {
+            "word": "I ",
+            "start": 4.770791748046875,
+            "end": 4.928083251953125
+          },
+          {
+            "word": "help ",
+            "start": 4.928083251953125,
+            "end": 5.048916748046875
+          },
+          {
+            "word": "you ",
+            "start": 5.048916748046875,
+            "end": 5.629125
+          },
+          {
+            "word": "today?",
+            "start": 5.619458251953125,
+            "end": 5.619458251953125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Put me through to an front desk.",
+        "words": [
+          {
+            "word": "Put ",
+            "start": 6.848,
+            "end": 7.088
+          },
+          {
+            "word": "me ",
+            "start": 7.088,
+            "end": 7.248
+          },
+          {
+            "word": "through ",
+            "start": 7.248,
+            "end": 7.568
+          },
+          {
+            "word": "to ",
+            "start": 7.568,
+            "end": 7.888
+          },
+          {
+            "word": "an ",
+            "start": 7.888,
+            "end": 8.127999999999998
+          },
+          {
+            "word": "front ",
+            "start": 8.597999999999999,
+            "end": 8.918000999999999
+          },
+          {
+            "word": "desk.",
+            "start": 8.918000999999999,
+            "end": 9.158000999999999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Of course, may I ask what it is regarding? I can help with most things ",
+        "words": [
+          {
+            "word": "Of ",
+            "start": 11.252958251953125,
+            "end": 11.398791748046875
+          },
+          {
+            "word": "course, ",
+            "start": 11.398791748046875,
+            "end": 11.676916748046875
+          },
+          {
+            "word": "may ",
+            "start": 11.676916748046875,
+            "end": 11.882125
+          },
+          {
+            "word": "I ",
+            "start": 11.882125,
+            "end": 12.002958251953125
+          },
+          {
+            "word": "ask ",
+            "start": 12.002958251953125,
+            "end": 12.244625
+          },
+          {
+            "word": "what ",
+            "start": 12.244625,
+            "end": 12.414416748046875
+          },
+          {
+            "word": "it ",
+            "start": 12.414416748046875,
+            "end": 12.53525
+          },
+          {
+            "word": "is ",
+            "start": 12.53525,
+            "end": 12.704
+          },
+          {
+            "word": "regarding? ",
+            "start": 12.704,
+            "end": 13.454
+          },
+          {
+            "word": "I ",
+            "start": 13.470041748046874,
+            "end": 13.615875
+          },
+          {
+            "word": "can ",
+            "start": 13.615875,
+            "end": 13.797125
+          },
+          {
+            "word": "help ",
+            "start": 13.797125,
+            "end": 14.06275
+          },
+          {
+            "word": "with ",
+            "start": 14.06275,
+            "end": 14.280458251953124
+          },
+          {
+            "word": "most ",
+            "start": 14.280458251953124,
+            "end": 14.510666748046875
+          },
+          {
+            "word": "things ",
+            "start": 14.510666748046875,
+            "end": 14.80025
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "user",
+        "content": "Put ",
+        "words": [
+          {
+            "word": "Put ",
+            "start": 15.2779995,
+            "end": 15.437999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "directly and ",
+        "words": [
+          {
+            "word": "directly ",
+            "start": 14.80025,
+            "end": 15.369
+          },
+          {
+            "word": "and ",
+            "start": 15.369,
+            "end": 15.56275
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      },
+      {
+        "role": "user",
+        "content": "me through to fund this.",
+        "words": [
+          {
+            "word": "me ",
+            "start": 15.437999,
+            "end": 15.677999999999999
+          },
+          {
+            "word": "through ",
+            "start": 15.677999999999999,
+            "end": 15.998
+          },
+          {
+            "word": "to ",
+            "start": 15.998,
+            "end": 16.238
+          },
+          {
+            "word": "fund ",
+            "start": 16.238,
+            "end": 16.718
+          },
+          {
+            "word": "this.",
+            "start": 16.718,
+            "end": 17.037999
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Of course, may I ask what it is regarding? I ",
+        "words": [
+          {
+            "word": "Of ",
+            "start": 18.779958251953126,
+            "end": 18.925791748046876
+          },
+          {
+            "word": "course, ",
+            "start": 18.925791748046876,
+            "end": 19.178916748046873
+          },
+          {
+            "word": "may ",
+            "start": 19.178916748046873,
+            "end": 19.360166748046876
+          },
+          {
+            "word": "I ",
+            "start": 19.360166748046876,
+            "end": 19.4935
+          },
+          {
+            "word": "ask ",
+            "start": 19.4935,
+            "end": 19.771625
+          },
+          {
+            "word": "what ",
+            "start": 19.771625,
+            "end": 19.952875
+          },
+          {
+            "word": "it ",
+            "start": 19.952875,
+            "end": 20.073708251953125
+          },
+          {
+            "word": "is ",
+            "start": 20.073708251953125,
+            "end": 20.231
+          },
+          {
+            "word": "regarding? ",
+            "start": 20.231,
+            "end": 20.981
+          },
+          {
+            "word": "I ",
+            "start": 20.984125,
+            "end": 21.128916748046876
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "Put ",
+        "words": [
+          {
+            "word": "Put ",
+            "start": 21.148,
+            "end": 21.387999999999998
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "can help ",
+        "words": [
+          {
+            "word": "can ",
+            "start": 21.128916748046876,
+            "end": 21.286208251953123
+          },
+          {
+            "word": "help ",
+            "start": 21.286208251953123,
+            "end": 21.467458251953126
+          }
+        ],
+        "metadata": {
+          "response_id": 3
+        }
+      },
+      {
+        "role": "user",
+        "content": "me through",
+        "words": [
+          {
+            "word": "me ",
+            "start": 21.387999999999998,
+            "end": 21.547999
+          },
+          {
+            "word": "through",
+            "start": 21.547999,
+            "end": 21.707998999999997
+          }
+        ]
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[OTHER_ID_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 1503.6,
+        "min": 1,
+        "max": 1509,
+        "p90": 1455,
+        "num": 3,
+        "values": [
+          1,
+          1509,
+          1239
+        ],
+        "p50": 1239,
+        "p95": 1482
+      },
+      "e2e": {
+        "p99": 2067.46904296875,
+        "min": 1718.0009765625,
+        "max": 2070.9990234375,
+        "p90": 2035.69921875,
+        "num": 2,
+        "values": [
+          2070.9990234375,
+          1718.0009765625
+        ],
+        "p50": 1894.5,
+        "p95": 2053.34912109375
+      },
+      "tts": {
+        "p99": 286.1,
+        "min": 238,
+        "max": 287,
+        "p90": 278,
+        "num": 3,
+        "values": [
+          238,
+          287,
+          242
+        ],
+        "p50": 242,
+        "p95": 282.5
+      },
+      "knowledge_base": {
+        "p99": 287.4,
+        "min": 61,
+        "max": 295,
+        "p90": 218.99999999999994,
+        "num": 5,
+        "values": [
+          69,
+          105,
+          295,
+          61,
+          64
+        ],
+        "p50": 69,
+        "p95": 257
+      },
+      "asr": {
+        "p99": 39.00001499999999,
+        "min": 0,
+        "max": 40,
+        "p90": 30.00014999999985,
+        "num": 11,
+        "values": [
+          29.99999999999909,
+          30,
+          0,
+          19.999700000000303,
+          9.999599999999191,
+          30.00014999999985,
+          20.00000000000182,
+          9.999400000000605,
+          40,
+          29.999299999999494,
+          30
+        ],
+        "p50": 29.999299999999494,
+        "p95": 35.000074999999924
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.195,
+      "product_costs": [
+        {
+          "unit_price": 0.0916667,
+          "product": "retell_voice_engine",
+          "cost": 2.2
+        },
+        {
+          "unit_price": 0.025,
+          "product": "elevenlabs_tts_new",
+          "cost": 0.6
+        },
+        {
+          "unit_price": 0.045,
+          "product": "gemini_3_0_flash",
+          "cost": 1.08
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 0.4
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.2
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.2
+        }
+      ],
+      "combined_cost": 4.68,
+      "total_duration_seconds": 24
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Caller repeatedly asked to be connected to the front desk but conversation was short and repetitive; agent attempted to clarify but call ended without completion. No issues were resolved.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_details": "Connect caller to front desk",
+        "action_required": true
+      },
+      "call_successful": false
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        5498,
+        5601,
+        4219,
+        4242
+      ],
+      "average": 4890,
+      "num_requests": 4
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA869e9496d22b9baa3671507771cf3e8f"
+    }
+  }
+}

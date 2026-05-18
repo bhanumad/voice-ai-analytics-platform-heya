@@ -1,0 +1,214 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_d5e780185748c9698492a912118",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 25,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA06c1e12453837854cc11bd56b8948a14"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA06c1e12453837854cc11bd56b8948a14"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769575899690,
+    "end_timestamp": 1769575902044,
+    "duration_ms": 2354,
+    "transcript": "Agent: Hello, this is [OTHER_ID_REDACTED] the A I assistant \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.383115478515625,
+            "end": 0.7186923828125
+          },
+          {
+            "word": "this ",
+            "start": 0.7186923828125,
+            "end": 0.886
+          },
+          {
+            "word": "is ",
+            "start": 0.886,
+            "end": 0.99753857421875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.99753857421875,
+            "end": 1.33215380859375
+          },
+          {
+            "word": "the ",
+            "start": 1.33215380859375,
+            "end": 1.4436923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.4436923828125,
+            "end": 1.588884521484375
+          },
+          {
+            "word": "I ",
+            "start": 1.588884521484375,
+            "end": 1.8235
+          },
+          {
+            "word": "assistant ",
+            "start": 1.8235,
+            "end": 2.02446142578125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.383115478515625,
+            "end": 0.7186923828125
+          },
+          {
+            "word": "this ",
+            "start": 0.7186923828125,
+            "end": 0.886
+          },
+          {
+            "word": "is ",
+            "start": 0.886,
+            "end": 0.99753857421875
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 0.99753857421875,
+            "end": 1.33215380859375
+          },
+          {
+            "word": "the ",
+            "start": 1.33215380859375,
+            "end": 1.4436923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.4436923828125,
+            "end": 1.588884521484375
+          },
+          {
+            "word": "I ",
+            "start": 1.588884521484375,
+            "end": 1.8235
+          },
+          {
+            "word": "assistant ",
+            "start": 1.8235,
+            "end": 2.02446142578125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 3,
+        "p90": 3,
+        "p95": 3,
+        "p99": 3,
+        "min": 3,
+        "max": 3,
+        "num": 1,
+        "values": [
+          3
+        ]
+      },
+      "tts": {
+        "p50": 288,
+        "p90": 288,
+        "p95": 288,
+        "p99": 288,
+        "min": 288,
+        "max": 288,
+        "num": 1,
+        "values": [
+          288
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.35
+        },
+        {
+          "product": "gpt_5_2",
+          "unit_price": 0.0933333,
+          "cost": 0.28
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.025
+        }
+      ],
+      "total_duration_seconds": 3,
+      "total_duration_unit_price": 0.2183333,
+      "combined_cost": 0.655
+    },
+    "call_analysis": {
+      "call_summary": "Inbound call lasted 2 seconds; agent [PERSON_REDACTED] said hello but there was no response from the caller and the user hung up immediately.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": "[PHONE_NUMBER_REDACTED]"
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA06c1e12453837854cc11bd56b8948a14"
+    }
+  }
+}

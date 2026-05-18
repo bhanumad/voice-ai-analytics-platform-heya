@@ -1,0 +1,227 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_205fccd7fc13d8981ad3a0d7122",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 72,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"business_name\": \"Artel Apartments\", \"location\": \"[LOCATION_REDACTED]\", \"property_type\": \"Serviced Apartments\", \"default_check_in_time\": \"3:00 PM to 7:00 PM\", \"default_check_out_time\": \"10:00 AM\", \"general_amenities\": \"Air conditioning, Kitchen, Washing machine, [LOCATION_REDACTED] services (Netflix), Flat-screen TV, Balcony, Elevator access, [PERSON_REDACTED] accessible\", \"kitchen_amenities\": \"Refrigerator, Microwave, Dishwasher, Oven, Stovetop, Electric kettle, Toaster, Kitchenware\", \"bathroom_amenities\": \"Free toiletries, Walk-in shower, Towels, Hairdryer\", \"smoking_policy\": \"No smoking\", \"support\": \"24/7 support available - transfers can be made anytime\"}",
+      "guest_information": "",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CA8fd4acb860f2337be894c30eea49d312",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjEQvNMCGAI=",
+      "twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "lk-transport": "tcp"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CA8fd4acb860f2337be894c30eea49d312",
+      "x-lk-transport": "tcp",
+      "x-twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjEQvNMCGAI="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1773198399602,
+    "end_timestamp": 1773198404213,
+    "duration_ms": 4611,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 1.658958251953125,
+            "end": 1.986041748046875
+          },
+          {
+            "word": "welcome ",
+            "start": 1.986041748046875,
+            "end": 2.348541748046875
+          },
+          {
+            "word": "to ",
+            "start": 2.348541748046875,
+            "end": 2.518333251953125
+          },
+          {
+            "word": "Artel's ",
+            "start": 2.518333251953125,
+            "end": 2.674583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 2.674583251953125,
+            "end": 2.989166748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.989166748046875,
+            "end": 3.29125
+          },
+          {
+            "word": "My ",
+            "start": 4.087958251953125,
+            "end": 4.24525
+          },
+          {
+            "word": "name ",
+            "start": 4.24525,
+            "end": 4.427541748046875
+          },
+          {
+            "word": "is ",
+            "start": 4.427541748046875,
+            "end": 4.535875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is ",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 1.658958251953125,
+            "end": 1.986041748046875
+          },
+          {
+            "word": "welcome ",
+            "start": 1.986041748046875,
+            "end": 2.348541748046875
+          },
+          {
+            "word": "to ",
+            "start": 2.348541748046875,
+            "end": 2.518333251953125
+          },
+          {
+            "word": "Artel's ",
+            "start": 2.518333251953125,
+            "end": 2.674583251953125
+          },
+          {
+            "word": "AI ",
+            "start": 2.674583251953125,
+            "end": 2.989166748046875
+          },
+          {
+            "word": "Concierge. ",
+            "start": 2.989166748046875,
+            "end": 3.29125
+          },
+          {
+            "word": "My ",
+            "start": 4.087958251953125,
+            "end": 4.24525
+          },
+          {
+            "word": "name ",
+            "start": 4.24525,
+            "end": 4.427541748046875
+          },
+          {
+            "word": "is ",
+            "start": 4.427541748046875,
+            "end": 4.535875
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 2,
+        "min": 2,
+        "max": 2,
+        "p90": 2,
+        "num": 1,
+        "values": [
+          2
+        ],
+        "p50": 2,
+        "p95": 2
+      },
+      "tts": {
+        "p99": 1015,
+        "min": 1015,
+        "max": 1015,
+        "p90": 1015,
+        "num": 1,
+        "values": [
+          1015
+        ],
+        "p50": 1015,
+        "p95": 1015
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.1783333,
+      "product_costs": [
+        {
+          "unit_price": 0.0916667,
+          "product": "retell_voice_engine",
+          "cost": 0.4583333
+        },
+        {
+          "unit_price": 0.025,
+          "product": "elevenlabs_tts_new",
+          "cost": 0.125
+        },
+        {
+          "unit_price": 0.045,
+          "product": "gemini_3_0_flash",
+          "cost": 0.225
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.0416667
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.0416667
+        }
+      ],
+      "combined_cost": 0.8916667,
+      "total_duration_seconds": 5
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Inbound call lasted 4 seconds and disconnected immediately after the agent greeting; no interaction from the caller was recorded.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_required": false
+      },
+      "call_successful": false
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA8fd4acb860f2337be894c30eea49d312"
+    }
+  }
+}

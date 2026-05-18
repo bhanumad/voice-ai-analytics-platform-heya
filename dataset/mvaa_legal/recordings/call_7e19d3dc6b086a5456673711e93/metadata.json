@@ -1,0 +1,195 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_7e19d3dc6b086a5456673711e93",
+    "call_type": "web_call",
+    "agent_id": "agent_da956ae9f9a5e5b1ffd122f44d",
+    "agent_version": 15,
+    "agent_name": "(Inbound) At Fault Driver Caller - MVAA app",
+    "call_status": "ended",
+    "start_timestamp": 1769575094831,
+    "end_timestamp": 1769575097471,
+    "duration_ms": 2640,
+    "transcript": "Agent: Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. ",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.595697998046875,
+            "end": 0.880603759765625
+          },
+          {
+            "word": "this ",
+            "start": 0.880603759765625,
+            "end": 1.077773681640625
+          },
+          {
+            "word": "is ",
+            "start": 1.077773681640625,
+            "end": 1.154188720703125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.154188720703125,
+            "end": 1.43909423828125
+          },
+          {
+            "word": "from ",
+            "start": 1.43909423828125,
+            "end": 1.493811279296875
+          },
+          {
+            "word": "M ",
+            "start": 1.493811279296875,
+            "end": 1.63626416015625
+          },
+          {
+            "word": "V ",
+            "start": 1.63626416015625,
+            "end": 1.73437744140625
+          },
+          {
+            "word": "A ",
+            "start": 1.73437744140625,
+            "end": 1.88815087890625
+          },
+          {
+            "word": "A ",
+            "start": 1.88815087890625,
+            "end": 1.97588671875
+          },
+          {
+            "word": "legal. ",
+            "start": 1.97588671875,
+            "end": 2.08532080078125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hey, this is [PERSON_REDACTED] from [OTHER_ID_REDACTED] legal. ",
+        "words": [
+          {
+            "word": "Hey, ",
+            "start": 0.595697998046875,
+            "end": 0.880603759765625
+          },
+          {
+            "word": "this ",
+            "start": 0.880603759765625,
+            "end": 1.077773681640625
+          },
+          {
+            "word": "is ",
+            "start": 1.077773681640625,
+            "end": 1.154188720703125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.154188720703125,
+            "end": 1.43909423828125
+          },
+          {
+            "word": "from ",
+            "start": 1.43909423828125,
+            "end": 1.493811279296875
+          },
+          {
+            "word": "M ",
+            "start": 1.493811279296875,
+            "end": 1.63626416015625
+          },
+          {
+            "word": "V ",
+            "start": 1.63626416015625,
+            "end": 1.73437744140625
+          },
+          {
+            "word": "A ",
+            "start": 1.73437744140625,
+            "end": 1.88815087890625
+          },
+          {
+            "word": "A ",
+            "start": 1.88815087890625,
+            "end": 1.97588671875
+          },
+          {
+            "word": "legal. ",
+            "start": 1.97588671875,
+            "end": 2.08532080078125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 3,
+        "p90": 3,
+        "p95": 3,
+        "p99": 3,
+        "min": 3,
+        "max": 3,
+        "num": 1,
+        "values": [
+          3
+        ]
+      },
+      "tts": {
+        "p50": 239,
+        "p90": 239,
+        "p95": 239,
+        "p99": 239,
+        "min": 239,
+        "max": 239,
+        "num": 1,
+        "values": [
+          239
+        ]
+      }
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.35
+        },
+        {
+          "product": "gpt_5",
+          "unit_price": 0.0666667,
+          "cost": 0.2
+        }
+      ],
+      "total_duration_unit_price": 0.1833333,
+      "total_duration_seconds": 3,
+      "combined_cost": 0.55
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated by the agent who introduced herself as [PERSON_REDACTED] from [OTHER_ID_REDACTED], but the user disconnected immediately without responding.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {}
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "access_token": "[URL_REDACTED]NrPrpZWrq4sTzEcXlpSM0waVfk3kHVwbPsHxniOnM"
+  }
+}

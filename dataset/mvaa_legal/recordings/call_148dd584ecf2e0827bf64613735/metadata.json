@@ -1,0 +1,318 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_148dd584ecf2e0827bf64613735",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 22,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA264d22eb82f554f53d6670fade855e0c"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY1EMQnGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA264d22eb82f554f53d6670fade855e0c"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1765938740150,
+    "end_timestamp": 1765938743993,
+    "duration_ms": 3843,
+    "transcript": "Agent: Hello, this is [PERSON_REDACTED] the A I \nUser: One. Is it?\nUser: Ma'am,\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A I ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.390115478515625,
+            "end": 0.8256923828125
+          },
+          {
+            "word": "this ",
+            "start": 0.8256923828125,
+            "end": 1.015115478515625
+          },
+          {
+            "word": "is ",
+            "start": 1.015115478515625,
+            "end": 1.12665380859375
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.12665380859375,
+            "end": 1.294923095703125
+          },
+          {
+            "word": "the ",
+            "start": 1.294923095703125,
+            "end": 1.5631923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.5631923828125,
+            "end": 1.708384521484375
+          },
+          {
+            "word": "I ",
+            "start": 1.708384521484375,
+            "end": 1.987230712890625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "One. Is it?",
+        "words": [
+          {
+            "word": "One. ",
+            "start": 0.246,
+            "end": 0.5660000000000001
+          },
+          {
+            "word": "Is ",
+            "start": 1.646,
+            "end": 1.9659999
+          },
+          {
+            "word": "it?",
+            "start": 1.9659999,
+            "end": 2.126
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Ma'am,",
+        "words": [
+          {
+            "word": "Ma'am,",
+            "start": 2.976,
+            "end": 3.376
+          }
+        ]
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A I ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.390115478515625,
+            "end": 0.8256923828125
+          },
+          {
+            "word": "this ",
+            "start": 0.8256923828125,
+            "end": 1.015115478515625
+          },
+          {
+            "word": "is ",
+            "start": 1.015115478515625,
+            "end": 1.12665380859375
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.12665380859375,
+            "end": 1.294923095703125
+          },
+          {
+            "word": "the ",
+            "start": 1.294923095703125,
+            "end": 1.5631923828125
+          },
+          {
+            "word": "A ",
+            "start": 1.5631923828125,
+            "end": 1.708384521484375
+          },
+          {
+            "word": "I ",
+            "start": 1.708384521484375,
+            "end": 1.987230712890625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "One. Is it?",
+        "words": [
+          {
+            "word": "One. ",
+            "start": 0.246,
+            "end": 0.5660000000000001
+          },
+          {
+            "word": "Is ",
+            "start": 1.646,
+            "end": 1.9659999
+          },
+          {
+            "word": "it?",
+            "start": 1.9659999,
+            "end": 2.126
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "Ma'am,",
+        "words": [
+          {
+            "word": "Ma'am,",
+            "start": 2.976,
+            "end": 3.376
+          }
+        ]
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 403,
+        "p90": 721.4,
+        "p95": 761.1999999999999,
+        "p99": 793.04,
+        "min": 5,
+        "max": 801,
+        "num": 2,
+        "values": [
+          5,
+          801
+        ]
+      },
+      "e2e": {
+        "p50": 1261,
+        "p90": 1261,
+        "p95": 1261,
+        "p99": 1261,
+        "min": 1261,
+        "max": 1261,
+        "num": 1,
+        "values": [
+          1261
+        ]
+      },
+      "tts": {
+        "p50": 308.5,
+        "p90": 324.9,
+        "p95": 326.95,
+        "p99": 328.59,
+        "min": 288,
+        "max": 329,
+        "num": 2,
+        "values": [
+          329,
+          288
+        ]
+      },
+      "knowledge_base": {
+        "p50": 100,
+        "p90": 102.4,
+        "p95": 102.7,
+        "p99": 102.94,
+        "min": 97,
+        "max": 103,
+        "num": 2,
+        "values": [
+          103,
+          97
+        ]
+      },
+      "asr": {
+        "p50": 30,
+        "p90": 51.00013999999997,
+        "p95": 55.50016999999995,
+        "p99": 59.100193999999945,
+        "min": 0,
+        "max": 60.00019999999995,
+        "num": 4,
+        "values": [
+          30,
+          0,
+          30,
+          60.00019999999995
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.4666667
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 0.2666667
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.0333333
+        }
+      ],
+      "total_duration_seconds": 4,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 0.7666667
+    },
+    "call_analysis": {
+      "call_summary": "The call was very brief and did not progress beyond initial greetings, with no clear inquiry or resolution.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        2709
+      ],
+      "average": 2709,
+      "num_requests": 1
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA264d22eb82f554f53d6670fade855e0c"
+    }
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_c518a6a035a07761a3986a2465c",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 22,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY0EMQnGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA9f201a28ff6c6f5549836df9a78525e1"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY0EMQnGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA9f201a28ff6c6f5549836df9a78525e1"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1765159883240,
+    "end_timestamp": 1765159888127,
+    "duration_ms": 4887,
+    "transcript": "Agent: Hello, this is [PERSON_REDACTED] the A I assistant for [OTHER_ID_REDACTED], how can I help you today?\n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant for M V A A Legal, how can I help you today?",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.380115478515625,
+            "end": 0.8378076171875
+          },
+          {
+            "word": "this ",
+            "start": 0.8378076171875,
+            "end": 1.0281923828125
+          },
+          {
+            "word": "is ",
+            "start": 1.0281923828125,
+            "end": 1.139730712890625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.139730712890625,
+            "end": 1.284923095703125
+          },
+          {
+            "word": "the ",
+            "start": 1.284923095703125,
+            "end": 1.530115478515625
+          },
+          {
+            "word": "A ",
+            "start": 1.530115478515625,
+            "end": 1.664730712890625
+          },
+          {
+            "word": "I ",
+            "start": 1.664730712890625,
+            "end": 1.909923095703125
+          },
+          {
+            "word": "assistant ",
+            "start": 1.909923095703125,
+            "end": 2.06665380859375
+          },
+          {
+            "word": "for ",
+            "start": 2.06665380859375,
+            "end": 2.558
+          },
+          {
+            "word": "M ",
+            "start": 2.558,
+            "end": 2.735884521484375
+          },
+          {
+            "word": "V ",
+            "start": 2.735884521484375,
+            "end": 2.914730712890625
+          },
+          {
+            "word": "A ",
+            "start": 2.914730712890625,
+            "end": 3.1378076171875
+          },
+          {
+            "word": "A ",
+            "start": 3.1378076171875,
+            "end": 3.338769287109375
+          },
+          {
+            "word": "Legal, ",
+            "start": 3.338769287109375,
+            "end": 3.48396142578125
+          },
+          {
+            "word": "how ",
+            "start": 3.48396142578125,
+            "end": 3.897423095703125
+          },
+          {
+            "word": "can ",
+            "start": 3.897423095703125,
+            "end": 4.042615478515625
+          },
+          {
+            "word": "I ",
+            "start": 4.042615478515625,
+            "end": 4.164730712890625
+          },
+          {
+            "word": "help ",
+            "start": 4.164730712890625,
+            "end": 4.243576904296875
+          },
+          {
+            "word": "you ",
+            "start": 4.243576904296875,
+            "end": 4.410884521484375
+          },
+          {
+            "word": "today?",
+            "start": 4.410884521484375,
+            "end": 4.53396142578125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hello, this is [OTHER_ID_REDACTED] the A I assistant for M V A A Legal, how can I help you today?",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.380115478515625,
+            "end": 0.8378076171875
+          },
+          {
+            "word": "this ",
+            "start": 0.8378076171875,
+            "end": 1.0281923828125
+          },
+          {
+            "word": "is ",
+            "start": 1.0281923828125,
+            "end": 1.139730712890625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.139730712890625,
+            "end": 1.284923095703125
+          },
+          {
+            "word": "the ",
+            "start": 1.284923095703125,
+            "end": 1.530115478515625
+          },
+          {
+            "word": "A ",
+            "start": 1.530115478515625,
+            "end": 1.664730712890625
+          },
+          {
+            "word": "I ",
+            "start": 1.664730712890625,
+            "end": 1.909923095703125
+          },
+          {
+            "word": "assistant ",
+            "start": 1.909923095703125,
+            "end": 2.06665380859375
+          },
+          {
+            "word": "for ",
+            "start": 2.06665380859375,
+            "end": 2.558
+          },
+          {
+            "word": "M ",
+            "start": 2.558,
+            "end": 2.735884521484375
+          },
+          {
+            "word": "V ",
+            "start": 2.735884521484375,
+            "end": 2.914730712890625
+          },
+          {
+            "word": "A ",
+            "start": 2.914730712890625,
+            "end": 3.1378076171875
+          },
+          {
+            "word": "A ",
+            "start": 3.1378076171875,
+            "end": 3.338769287109375
+          },
+          {
+            "word": "Legal, ",
+            "start": 3.338769287109375,
+            "end": 3.48396142578125
+          },
+          {
+            "word": "how ",
+            "start": 3.48396142578125,
+            "end": 3.897423095703125
+          },
+          {
+            "word": "can ",
+            "start": 3.897423095703125,
+            "end": 4.042615478515625
+          },
+          {
+            "word": "I ",
+            "start": 4.042615478515625,
+            "end": 4.164730712890625
+          },
+          {
+            "word": "help ",
+            "start": 4.164730712890625,
+            "end": 4.243576904296875
+          },
+          {
+            "word": "you ",
+            "start": 4.243576904296875,
+            "end": 4.410884521484375
+          },
+          {
+            "word": "today?",
+            "start": 4.410884521484375,
+            "end": 4.53396142578125
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      }
+    ],
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 2,
+        "p90": 2,
+        "p95": 2,
+        "p99": 2,
+        "min": 2,
+        "max": 2,
+        "num": 1,
+        "values": [
+          2
+        ]
+      },
+      "tts": {
+        "p50": 328,
+        "p90": 328,
+        "p95": 328,
+        "p99": 328,
+        "min": 328,
+        "max": 328,
+        "num": 1,
+        "values": [
+          328
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.5833333
+        },
+        {
+          "product": "gpt_5_1",
+          "unit_price": 0.0666667,
+          "cost": 0.3333333
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.0416667
+        }
+      ],
+      "total_duration_seconds": 5,
+      "total_duration_unit_price": 0.1916667,
+      "combined_cost": 0.9583333
+    },
+    "call_analysis": {
+      "call_summary": "The call was initiated with [OTHER_ID_REDACTED], the AI assistant for MVAA Legal, but no further interaction or information was provided by the user.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": ""
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA9f201a28ff6c6f5549836df9a78525e1"
+    }
+  }
+}

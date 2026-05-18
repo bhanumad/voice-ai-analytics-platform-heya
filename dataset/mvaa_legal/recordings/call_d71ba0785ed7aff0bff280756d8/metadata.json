@@ -1,0 +1,383 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_d71ba0785ed7aff0bff280756d8",
+    "call_type": "phone_call",
+    "agent_id": "agent_fa08e43585c6579d3ef76fe6ba",
+    "agent_version": 25,
+    "agent_name": "[PERSON_REDACTED]",
+    "retell_llm_dynamic_variables": {
+      "lk-call-info": "Cg01NC4yNTIuMjU0LjY0EMQnGAE=",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "lk-transport": "udp",
+      "twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "twilio-callsid": "CA1592c7b4eb09d75f75df444122ead5db"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-call-info": "Cg01NC4yNTIuMjU0LjY0EMQnGAE=",
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC1b38f425b3bedbce4e41a5125604051f",
+      "x-twilio-callsid": "CA1592c7b4eb09d75f75df444122ead5db"
+    },
+    "call_status": "ended",
+    "start_timestamp": 1769486931807,
+    "end_timestamp": 1769486937186,
+    "duration_ms": 5379,
+    "transcript": "User: Hello? \nAgent: Hello, this is [PERSON_REDACTED] the A \nUser: Hello?\nAgent: Good afternoon, thank you for calling [OTHER_ID_REDACTED].\n",
+    "transcript_object": [
+      {
+        "role": "user",
+        "content": "Hello? ",
+        "words": [
+          {
+            "word": "Hello? ",
+            "start": 0.72499997,
+            "end": 1.365
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.380115478515625,
+            "end": 0.8156923828125
+          },
+          {
+            "word": "this ",
+            "start": 0.8156923828125,
+            "end": 1.01665380859375
+          },
+          {
+            "word": "is ",
+            "start": 1.01665380859375,
+            "end": 1.139730712890625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.139730712890625,
+            "end": 1.32915380859375
+          },
+          {
+            "word": "the ",
+            "start": 1.32915380859375,
+            "end": 1.485884521484375
+          },
+          {
+            "word": "A ",
+            "start": 1.485884521484375,
+            "end": 1.630115478515625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 1.365,
+            "end": 1.6849999999999998
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Good afternoon, thank you for calling MVAA Legal.",
+        "words": [
+          {
+            "word": "Good ",
+            "start": 2.802115478515625,
+            "end": 2.969423095703125
+          },
+          {
+            "word": "afternoon, ",
+            "start": 2.969423095703125,
+            "end": 3.382884521484375
+          },
+          {
+            "word": "thank ",
+            "start": 3.382884521484375,
+            "end": 3.53865380859375
+          },
+          {
+            "word": "you ",
+            "start": 3.53865380859375,
+            "end": 3.560769287109375
+          },
+          {
+            "word": "for ",
+            "start": 3.560769287109375,
+            "end": 3.6723076171875
+          },
+          {
+            "word": "calling ",
+            "start": 3.6723076171875,
+            "end": 3.78384619140625
+          },
+          {
+            "word": "MVAA ",
+            "start": 3.78384619140625,
+            "end": 4.13
+          },
+          {
+            "word": "Legal.",
+            "start": 4.13,
+            "end": 4.744423095703125
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "user",
+        "content": "Hello? ",
+        "words": [
+          {
+            "word": "Hello? ",
+            "start": 0.72499997,
+            "end": 1.365
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Hello, this is [PERSON_REDACTED] the A ",
+        "words": [
+          {
+            "word": "Hello, ",
+            "start": 0.380115478515625,
+            "end": 0.8156923828125
+          },
+          {
+            "word": "this ",
+            "start": 0.8156923828125,
+            "end": 1.01665380859375
+          },
+          {
+            "word": "is ",
+            "start": 1.01665380859375,
+            "end": 1.139730712890625
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 1.139730712890625,
+            "end": 1.32915380859375
+          },
+          {
+            "word": "the ",
+            "start": 1.32915380859375,
+            "end": 1.485884521484375
+          },
+          {
+            "word": "A ",
+            "start": 1.485884521484375,
+            "end": 1.630115478515625
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Hello?",
+        "words": [
+          {
+            "word": "Hello?",
+            "start": 1.365,
+            "end": 1.6849999999999998
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Good afternoon, thank you for calling MVAA Legal.",
+        "words": [
+          {
+            "word": "Good ",
+            "start": 2.802115478515625,
+            "end": 2.969423095703125
+          },
+          {
+            "word": "afternoon, ",
+            "start": 2.969423095703125,
+            "end": 3.382884521484375
+          },
+          {
+            "word": "thank ",
+            "start": 3.382884521484375,
+            "end": 3.53865380859375
+          },
+          {
+            "word": "you ",
+            "start": 3.53865380859375,
+            "end": 3.560769287109375
+          },
+          {
+            "word": "for ",
+            "start": 3.560769287109375,
+            "end": 3.6723076171875
+          },
+          {
+            "word": "calling ",
+            "start": 3.6723076171875,
+            "end": 3.78384619140625
+          },
+          {
+            "word": "MVAA ",
+            "start": 3.78384619140625,
+            "end": 4.13
+          },
+          {
+            "word": "Legal.",
+            "start": 4.13,
+            "end": 4.744423095703125
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[OTHER_ID_REDACTED]",
+    "recording_url": "[OTHER_ID_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[OTHER_ID_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p50": 256,
+        "p90": 459.19999999999993,
+        "p95": 484.59999999999997,
+        "p99": 504.92,
+        "min": 2,
+        "max": 510,
+        "num": 2,
+        "values": [
+          2,
+          510
+        ]
+      },
+      "e2e": {
+        "p50": 1095,
+        "p90": 1095,
+        "p95": 1095,
+        "p99": 1095,
+        "min": 1095,
+        "max": 1095,
+        "num": 1,
+        "values": [
+          1095
+        ]
+      },
+      "tts": {
+        "p50": 290,
+        "p90": 306,
+        "p95": 308,
+        "p99": 309.6,
+        "min": 270,
+        "max": 310,
+        "num": 2,
+        "values": [
+          310,
+          270
+        ]
+      },
+      "knowledge_base": {
+        "p50": 153,
+        "p90": 153,
+        "p95": 153,
+        "p99": 153,
+        "min": 153,
+        "max": 153,
+        "num": 1,
+        "values": [
+          153
+        ]
+      },
+      "asr": {
+        "p50": 10,
+        "p90": 10,
+        "p95": 10,
+        "p99": 10,
+        "min": 10,
+        "max": 10,
+        "num": 2,
+        "values": [
+          10,
+          10
+        ]
+      }
+    },
+    "metadata": {
+      "type": "inbound",
+      "phoneNumberId": "13bb8f23-e773-4423-88e5-68915c87642a",
+      "source": "heya_inbound"
+    },
+    "call_cost": {
+      "product_costs": [
+        {
+          "product": "elevenlabs_tts",
+          "unit_price": 0.1166667,
+          "cost": 0.7
+        },
+        {
+          "product": "gpt_5_2",
+          "unit_price": 0.0933333,
+          "cost": 0.56
+        },
+        {
+          "product": "knowledge_base_usage",
+          "unit_price": 0.0083333,
+          "cost": 0.05
+        }
+      ],
+      "total_duration_seconds": 6,
+      "total_duration_unit_price": 0.2183333,
+      "combined_cost": 1.31
+    },
+    "call_analysis": {
+      "call_summary": "Inbound call from the user lasted about 5 seconds; agent greeted caller but conversation ended almost immediately with the user hanging up.",
+      "in_voicemail": false,
+      "user_sentiment": "Neutral",
+      "call_successful": false,
+      "custom_analysis_data": {
+        "user_name": "",
+        "detailed_user_inquiry": "",
+        "reference_number": "",
+        "user_email": "",
+        "call_transferred": false,
+        "user_number": "[PHONE_NUMBER_REDACTED]"
+      }
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        1771
+      ],
+      "average": 1771,
+      "num_requests": 1
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CA1592c7b4eb09d75f75df444122ead5db"
+    }
+  }
+}

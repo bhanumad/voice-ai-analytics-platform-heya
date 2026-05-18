@@ -1,0 +1,623 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_6578e2e113111cde02f40174f6d",
+    "call_type": "phone_call",
+    "agent_id": "agent_28ebdecbf16cbb5dfc96589d32",
+    "agent_version": 57,
+    "agent_name": "[PERSON_REDACTED] ",
+    "retell_llm_dynamic_variables": {
+      "property_information": "{\"apartment_id\": \"70\", \"apartment_number\": \"101 C\", \"size\": \"45 m\\u00b2\", \"description\": \"This apartment comes with 1 living room, 1 separate bedroom and 1 bathroom with a walk-in shower and free toiletries. Guests can make meals in the kitchen that features a stovetop, a refrigerator, a dishwasher and kitchenware. This air-conditioned apartment includes a dining area, a flat-screen TV with streaming services, a washing machine and a balcony. The unit has 1 bed.\", \"beds\": \"1 extra-large double bed\", \"smoking\": \"No smoking\", \"amenties\": \"Balcony, Air conditioning, Kitchen, Washing machine, [OTHER_ID_REDACTED] service (like Netflix), Sofa, Linen, Socket near the bed, Desk, Seating Area, TV, Refrigerator, Ironing facilities, Iron, Microwave, Flat-screen TV, Kitchenware, Kitchenette, Carpeted, Electric kettle, Outdoor furniture, Dishwasher, Cable channels, [OTHER_ID_REDACTED] or closet, Oven, Stovetop, Toaster, Dining area, Dining table, Upper floors accessible by elevator, Clothes rack, Drying rack for clothing, Entire unit wheelchair accessible, Single-room air conditioning for guest accommodation\", \"kitchen_amenties\": \"Washing machine, Refrigerator, Microwave, Kitchenware, Electric kettle, Dishwasher, Oven, Stovetop, Toaster, Dining table\", \"bathroom_amenties\": \"Free toiletries, Toilet, Bath or shower, Towels, Hairdryer, Towels/sheets (extra fee), Toilet paper\", \"default_check_in_time\": \"15:00:00\", \"default_check_out_time\": \"10:00:00\"}",
+      "guest_information": "{\"guest_name\": \"[PERSON_REDACTED]\", \"guest_phone\": \"[PHONE_NUMBER_REDACTED]\", \"guest_email\": \"\", \"check_in_date\": \"2026-02-19T04:00:00.000Z\", \"check_out_date\": \"2026-02-23T23:00:00.000Z\", \"days_until_check_in\": \"\", \"days_until_check_out\": 4, \"total_guests\": \"4\", \"reference_id\": \"HMWQE2522M\", \"apartment_number\": \"\", \"platform_notes\": \"\", \"notes\": \"2pm check in, parking x 1\"}",
+      "retellai-siptraceid": "da02a9407810e90e993b99261d70662e@[IP_ADDRESS_REDACTED]",
+      "lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "twilio-callsid": "CAe6a460c2ce5f9435c66b3065f70c562a",
+      "lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ==",
+      "twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "lk-transport": "udp",
+      "user_number": "[PHONE_NUMBER_REDACTED]"
+    },
+    "collected_dynamic_variables": {
+      "current_agent_state": "main"
+    },
+    "custom_sip_headers": {
+      "x-lk-real-ip": "[IP_ADDRESS_REDACTED]",
+      "x-retellai-siptraceid": "da02a9407810e90e993b99261d70662e@[IP_ADDRESS_REDACTED]",
+      "x-twilio-callsid": "CAe6a460c2ce5f9435c66b3065f70c562a",
+      "x-lk-transport": "udp",
+      "x-twilio-accountsid": "AC09b1f60b310af4ee1bfb0287f7e9361c",
+      "x-lk-call-info": "CgwxOC45OC4xNi4xMjIQxCcYAQ=="
+    },
+    "call_status": "ended",
+    "start_timestamp": 1771472363993,
+    "end_timestamp": 1771472379128,
+    "duration_ms": 15135,
+    "transcript": "Agent: Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?\nUser: Just wanted to check-in.\nAgent: Reception is open, so you can head there now to collect your key card. The team will verify your \n",
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.873958251953125,
+            "end": 1.152083251953125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.152083251953125,
+            "end": 1.454166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.454166748046875,
+            "end": 1.563541748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.563541748046875,
+            "end": 1.865625
+          },
+          {
+            "word": "AI ",
+            "start": 1.865625,
+            "end": 1.9625
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.9625,
+            "end": 2.180208251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.058083251953125,
+            "end": 3.203916748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.203916748046875,
+            "end": 3.361208251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.361208251953125,
+            "end": 3.458083251953125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.458083251953125,
+            "end": 3.8685
+          },
+          {
+            "word": "- ",
+            "start": 3.8685,
+            "end": 4.327875
+          },
+          {
+            "word": "how ",
+            "start": 4.327875,
+            "end": 4.473708251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.473708251953125,
+            "end": 4.534125
+          },
+          {
+            "word": "I ",
+            "start": 4.534125,
+            "end": 4.678916748046875
+          },
+          {
+            "word": "help ",
+            "start": 4.678916748046875,
+            "end": 4.788291748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.788291748046875,
+            "end": 5.332041748046875
+          },
+          {
+            "word": "today?",
+            "start": 5.3245,
+            "end": 5.3245
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Just wanted to check-in.",
+        "words": [
+          {
+            "word": "Just ",
+            "start": 6.927,
+            "end": 7.167
+          },
+          {
+            "word": "wanted ",
+            "start": 7.167,
+            "end": 7.327
+          },
+          {
+            "word": "to ",
+            "start": 7.327,
+            "end": 7.566999999999999
+          },
+          {
+            "word": "check-in.",
+            "start": 7.566999999999999,
+            "end": 7.967
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Reception is open, so you can head there now to collect your key card. The team will verify your ",
+        "words": [
+          {
+            "word": "Reception ",
+            "start": 10.366958251953125,
+            "end": 10.826333251953125
+          },
+          {
+            "word": "is ",
+            "start": 10.826333251953125,
+            "end": 10.983625
+          },
+          {
+            "word": "open, ",
+            "start": 10.983625,
+            "end": 11.407583251953126
+          },
+          {
+            "word": "so ",
+            "start": 11.407583251953126,
+            "end": 11.552375
+          },
+          {
+            "word": "you ",
+            "start": 11.552375,
+            "end": 11.66175
+          },
+          {
+            "word": "can ",
+            "start": 11.66175,
+            "end": 11.806541748046875
+          },
+          {
+            "word": "head ",
+            "start": 11.806541748046875,
+            "end": 11.951333251953125
+          },
+          {
+            "word": "there ",
+            "start": 11.951333251953125,
+            "end": 12.145083251953125
+          },
+          {
+            "word": "now ",
+            "start": 12.145083251953125,
+            "end": 12.447166748046875
+          },
+          {
+            "word": "to ",
+            "start": 12.447166748046875,
+            "end": 12.604458251953124
+          },
+          {
+            "word": "collect ",
+            "start": 12.604458251953124,
+            "end": 12.9555
+          },
+          {
+            "word": "your ",
+            "start": 12.9555,
+            "end": 13.13675
+          },
+          {
+            "word": "key ",
+            "start": 13.13675,
+            "end": 13.3305
+          },
+          {
+            "word": "card. ",
+            "start": 13.3305,
+            "end": 13.87425
+          },
+          {
+            "word": "The ",
+            "start": 13.913625,
+            "end": 14.083416748046876
+          },
+          {
+            "word": "team ",
+            "start": 14.083416748046876,
+            "end": 14.288625
+          },
+          {
+            "word": "will ",
+            "start": 14.288625,
+            "end": 14.458416748046876
+          },
+          {
+            "word": "verify ",
+            "start": 14.458416748046876,
+            "end": 14.881333251953125
+          },
+          {
+            "word": "your ",
+            "start": 14.881333251953125,
+            "end": 15.038625
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "transcript_with_tool_calls": [
+      {
+        "role": "agent",
+        "content": "Hi, welcome to Artel's AI Concierge. My name is [PERSON_REDACTED] - how can I help you today?",
+        "words": [
+          {
+            "word": "Hi, ",
+            "start": 0.873958251953125,
+            "end": 1.152083251953125
+          },
+          {
+            "word": "welcome ",
+            "start": 1.152083251953125,
+            "end": 1.454166748046875
+          },
+          {
+            "word": "to ",
+            "start": 1.454166748046875,
+            "end": 1.563541748046875
+          },
+          {
+            "word": "Artel's ",
+            "start": 1.563541748046875,
+            "end": 1.865625
+          },
+          {
+            "word": "AI ",
+            "start": 1.865625,
+            "end": 1.9625
+          },
+          {
+            "word": "Concierge. ",
+            "start": 1.9625,
+            "end": 2.180208251953125
+          },
+          {
+            "word": "My ",
+            "start": 3.058083251953125,
+            "end": 3.203916748046875
+          },
+          {
+            "word": "name ",
+            "start": 3.203916748046875,
+            "end": 3.361208251953125
+          },
+          {
+            "word": "is ",
+            "start": 3.361208251953125,
+            "end": 3.458083251953125
+          },
+          {
+            "word": "[PERSON_REDACTED] ",
+            "start": 3.458083251953125,
+            "end": 3.8685
+          },
+          {
+            "word": "- ",
+            "start": 3.8685,
+            "end": 4.327875
+          },
+          {
+            "word": "how ",
+            "start": 4.327875,
+            "end": 4.473708251953125
+          },
+          {
+            "word": "can ",
+            "start": 4.473708251953125,
+            "end": 4.534125
+          },
+          {
+            "word": "I ",
+            "start": 4.534125,
+            "end": 4.678916748046875
+          },
+          {
+            "word": "help ",
+            "start": 4.678916748046875,
+            "end": 4.788291748046875
+          },
+          {
+            "word": "you ",
+            "start": 4.788291748046875,
+            "end": 5.332041748046875
+          },
+          {
+            "word": "today?",
+            "start": 5.3245,
+            "end": 5.3245
+          }
+        ],
+        "metadata": {
+          "response_id": 0
+        }
+      },
+      {
+        "role": "user",
+        "content": "Just wanted to check-in.",
+        "words": [
+          {
+            "word": "Just ",
+            "start": 6.927,
+            "end": 7.167
+          },
+          {
+            "word": "wanted ",
+            "start": 7.167,
+            "end": 7.327
+          },
+          {
+            "word": "to ",
+            "start": 7.327,
+            "end": 7.566999999999999
+          },
+          {
+            "word": "check-in.",
+            "start": 7.566999999999999,
+            "end": 7.967
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Reception is open, so you can head there now to collect your key card. The team will verify your ",
+        "words": [
+          {
+            "word": "Reception ",
+            "start": 10.366958251953125,
+            "end": 10.826333251953125
+          },
+          {
+            "word": "is ",
+            "start": 10.826333251953125,
+            "end": 10.983625
+          },
+          {
+            "word": "open, ",
+            "start": 10.983625,
+            "end": 11.407583251953126
+          },
+          {
+            "word": "so ",
+            "start": 11.407583251953126,
+            "end": 11.552375
+          },
+          {
+            "word": "you ",
+            "start": 11.552375,
+            "end": 11.66175
+          },
+          {
+            "word": "can ",
+            "start": 11.66175,
+            "end": 11.806541748046875
+          },
+          {
+            "word": "head ",
+            "start": 11.806541748046875,
+            "end": 11.951333251953125
+          },
+          {
+            "word": "there ",
+            "start": 11.951333251953125,
+            "end": 12.145083251953125
+          },
+          {
+            "word": "now ",
+            "start": 12.145083251953125,
+            "end": 12.447166748046875
+          },
+          {
+            "word": "to ",
+            "start": 12.447166748046875,
+            "end": 12.604458251953124
+          },
+          {
+            "word": "collect ",
+            "start": 12.604458251953124,
+            "end": 12.9555
+          },
+          {
+            "word": "your ",
+            "start": 12.9555,
+            "end": 13.13675
+          },
+          {
+            "word": "key ",
+            "start": 13.13675,
+            "end": 13.3305
+          },
+          {
+            "word": "card. ",
+            "start": 13.3305,
+            "end": 13.87425
+          },
+          {
+            "word": "The ",
+            "start": 13.913625,
+            "end": 14.083416748046876
+          },
+          {
+            "word": "team ",
+            "start": 14.083416748046876,
+            "end": 14.288625
+          },
+          {
+            "word": "will ",
+            "start": 14.288625,
+            "end": 14.458416748046876
+          },
+          {
+            "word": "verify ",
+            "start": 14.458416748046876,
+            "end": 14.881333251953125
+          },
+          {
+            "word": "your ",
+            "start": 14.881333251953125,
+            "end": 15.038625
+          }
+        ],
+        "metadata": {
+          "response_id": 1
+        }
+      }
+    ],
+    "knowledge_base_retrieved_contents_url": "[URL_REDACTED]",
+    "recording_url": "[URL_REDACTED]",
+    "recording_multi_channel_url": "[URL_REDACTED]",
+    "public_log_url": "[URL_REDACTED]",
+    "disconnection_reason": "user_hangup",
+    "latency": {
+      "llm": {
+        "p99": 1216.73,
+        "min": 2,
+        "max": 1229,
+        "p90": 1106.3,
+        "num": 2,
+        "values": [
+          2,
+          1229
+        ],
+        "p50": 615.5,
+        "p95": 1167.6499999999999
+      },
+      "e2e": {
+        "p99": 2376,
+        "min": 2376,
+        "max": 2376,
+        "p90": 2376,
+        "num": 1,
+        "values": [
+          2376
+        ],
+        "p50": 2376,
+        "p95": 2376
+      },
+      "tts": {
+        "p99": 249.82,
+        "min": 232,
+        "max": 250,
+        "p90": 248.2,
+        "num": 2,
+        "values": [
+          232,
+          250
+        ],
+        "p50": 241,
+        "p95": 249.1
+      },
+      "knowledge_base": {
+        "p99": 123,
+        "min": 123,
+        "max": 123,
+        "p90": 123,
+        "num": 1,
+        "values": [
+          123
+        ],
+        "p50": 123,
+        "p95": 123
+      },
+      "asr": {
+        "p99": 30.00049400000009,
+        "min": 20,
+        "max": 30.000500000000102,
+        "p90": 30.00043999999998,
+        "num": 4,
+        "values": [
+          30.000299999999697,
+          30,
+          20,
+          30.000500000000102
+        ],
+        "p50": 30.00014999999985,
+        "p95": 30.000470000000043
+      }
+    },
+    "call_cost": {
+      "total_duration_unit_price": 0.2033333,
+      "product_costs": [
+        {
+          "unit_price": 0.0916667,
+          "product": "retell_voice_engine",
+          "cost": 1.4666667
+        },
+        {
+          "unit_price": 0.025,
+          "product": "elevenlabs_tts_new",
+          "cost": 0.4
+        },
+        {
+          "unit_price": 0.045,
+          "product": "gemini_3_0_flash",
+          "cost": 0.72
+        },
+        {
+          "product": "llm_token_surcharge",
+          "cost": 0.4
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "background_voice_cancellation",
+          "cost": 0.1333333
+        },
+        {
+          "unit_price": 0.0083333,
+          "product": "knowledge_base_usage",
+          "cost": 0.1333333
+        }
+      ],
+      "combined_cost": 3.2533333,
+      "total_duration_seconds": 16
+    },
+    "call_analysis": {
+      "in_voicemail": false,
+      "call_summary": "Caller phoned to check in and was told reception is open to collect their key card; agent informed them the team will verify. The call ended shortly after with the user hanging up.",
+      "user_sentiment": "Neutral",
+      "custom_analysis_data": {
+        "is_escalation": false,
+        "action_required": false
+      },
+      "call_successful": true
+    },
+    "data_storage_setting": "everything",
+    "opt_in_signed_url": false,
+    "llm_token_usage": {
+      "values": [
+        5742
+      ],
+      "average": 5742,
+      "num_requests": 1
+    },
+    "tool_calls": [],
+    "from_number": "[PHONE_NUMBER_REDACTED]",
+    "to_number": "[PHONE_NUMBER_REDACTED]",
+    "direction": "inbound",
+    "telephony_identifier": {
+      "twilio_call_sid": "CAe6a460c2ce5f9435c66b3065f70c562a"
+    }
+  }
+}
