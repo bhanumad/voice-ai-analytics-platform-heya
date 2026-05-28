@@ -1,136 +1,44 @@
-Good question. Stepping out of "student project" mode entirely — here's how I'd think about this as a CEO.
 
-The honest product assessment first
-What you have right now is a solid proof of concept, not a production product. The gap between the two is significant. Here's where it stands:
+  Frontend (fully executed): All 44 vitest tests ran and passed green.
 
-Area	Current State	Production Gap
-Auth	JWT + header trust	No proper RBAC, no audit logs, no SSO
-Database	No row-level security	Any compromised API key sees all client data
-Accuracy	Engagement = energy + rate + pauses	Never validated against ground truth
-Scale	1 FastAPI instance	No load balancing, no queue, no caching
-Reliability	No health monitoring	No alerts if pipeline crashes
-Processing	Batch, hours later	Clients want insights within minutes of a call ending
-What I'd actually do — in order of priority
-1. Validate the core metric before building anything else
-The engagement score formula in pipeline.py is:
+  Backend (collection only): I ran --collect-only, which verifies syntax, imports, and that pytest can
+   discover all 360 tests — but did not execute them against the real database. That would require the
+   PostgreSQL server (port 5435) and the heya_audio conda environment to be active.
 
+  To actually run the backend tests, you need the DB running, then:
 
-40% RMS energy + 30% speech rate + 30% inverted pause ratio
-That formula is made up. Before selling this to businesses, I'd spend 6–8 weeks doing one thing: take 500 real calls, have human experts rate them, and calibrate the model against that ground truth. If the score doesn't correlate with real outcomes (booking made, issue resolved, customer retained), the whole product is built on sand.
+  # From D:\rmit\semester_4\project
+  # (in heya_audio env)
+  python -m pytest tests/ -v
 
-This is the existential risk. Fix it first.
+  Or to run a single file first to check everything works end-to-end:
 
-2. Real-time processing, not batch
-Right now a call finishes and the client has to wait hours (or days) for insights. That's not a product — that's a research tool. The moment a call ends, the pipeline should run automatically within 2–5 minutes. That means:
+  python -m pytest tests/test_health.py -v
 
-A webhook from Retell triggers a job queue (Celery + Redis)
-The pipeline runs in a worker pool
-Dashboard updates live
-Without this, no enterprise client will pay for it.
+  test_health.py is the safest first run — it just hits /, /health/db, and /health/queue which have no
+   side effects. If those 11 tests pass, the DB connection and auth are working and the rest should
+  follow.
 
-3. Make the insights actionable, not just descriptive
-Right now the dashboard answers "what happened." A CEO wants the product to answer "what should we do." The difference is enormous in perceived value:
-
-What you have	What clients pay for
-"55.6 avg engagement"	"3 agents are consistently below 45 — here's their call patterns"
-"325 poor flow calls"	"Poor flow spikes on Tuesday mornings — staffing issue?"
-"148 deteriorating"	"Alert: this live call is deteriorating — supervisor should intervene"
-The data to build all of this already exists in your database. It's a frontend + alerting problem, not a pipeline problem.
-
-4. Security is non-negotiable
-Your current architecture trusts the x-client-id header. In production that's a serious vulnerability — any client who guesses another client's ID sees their data. Before any paying customer goes live:
-
-PostgreSQL Row Level Security (already deferred, should be first)
-Proper JWT enforcement on every endpoint, not just /auth/
-API rate limiting
-Encryption at rest for call transcripts (sensitive customer conversations)
-SOC 2 compliance if targeting enterprise
-5. emotion2vec — yes, but not how you'd think
-As CEO I wouldn't implement emotion2vec to improve a chart. I'd implement it as a specific product feature with a clear value proposition:
-
-"We flag the exact 30-second moment when a customer's tone shifted to frustrated — before they said it out loud. Your agents get coached on that moment."
-
-That's a feature you can charge for. A sentiment donut chart is not.
-
-The roadmap would be:
-
-emotion2vec per turn → stored in transcript_utterances
-Emotion timeline in the call drawer (visual scrubber showing emotion shifts)
-"Friction moment" detection — automatic flagging of turns where emotion went negative
-Agent coaching report: "You interrupted 4 times in this segment — here's what happened to the customer's tone"
-6. What I'd deprioritise
-The RAG chat interface (Ask Your Data) — it's a demo feature. Clients don't want to type questions, they want a dashboard that answers their questions automatically. RAG is a distraction until the core analytics are solid.
-More chart types — you already have enough visualisation. More charts don't increase revenue.
-Admin god view — internal tool, not client value.
-The real competitive question
-The market already has Gong, Chorus, CallMiner, Observe.AI. All well-funded. The only reason a client picks this over them:
-
-Price — significantly cheaper for SMBs (Artel Apartments, MVAA Legal scale)
-Simplicity — those tools are complex. Yours is clean.
-Australian market focus — localised, compliant with Australian Privacy Act, understands local call centre patterns
-AI voice agent specialisation — existing tools were built for human agents. You're built specifically for Retell/AI voice agents. That's the actual differentiator.
-Summary
-
-Priority 1 — Validate the engagement model against real outcomes
-Priority 2 — Real-time processing (webhook → queue → pipeline)  
-Priority 3 — Actionable recommendations + alerting system
-Priority 4 — Security (PostgreSQL RLS, proper auth on all endpoints)
-Priority 5 — emotion2vec as a premium "coaching intelligence" feature
-Deprioritise — More charts, RAG chat, admin views
-The product has genuine potential as a vertical SaaS for AI voice agent operators — which is a fast-growing niche that the big players aren't focused on yet. That's the real opportunity. The tech is the easy part — the hard part is proving the engagement score means something real to a business outcome.
-
-\
+  The tests that create data (like TestAdminCreateUser) use unique UUIDs and include cleanup steps, so
+   they're safe to run repeatedly.
 
 
+   ## Agents
 
+### ARTEL APARTMENTS
 
+| Agent | Description |
+|-------|-------------|
+| **Sasha** | AI concierge for Artel Apartments (Brunswick, Melbourne). Handles inbound calls from guests and prospective tenants. Assists with check-in instructions (access codes, key safes, parking), booking inquiries, property FAQs, amenities, and general building questions. Can verify guest identity against booking records, send secure forms/links via SMS, and escalate to human reception when needed. Operates 24/7 with after-hours logic for urgent issues (lockouts, emergencies). |
 
-Let's go. Here's the production roadmap — pick where we start:
+### MVAA Legal
 
-Sprint Board
-🔴 Critical (core product doesn't work without these)
-1. Retell Webhook → Auto-processing
-Right now calls are ingested manually. In production, Retell sends a webhook the moment a call ends. We catch it, ingest metadata + transcript + trigger the audio pipeline automatically. Zero human intervention.
+MVAA Legal is a motor vehicle accident law firm in Melbourne. The agents handle the intake and follow-up workflow for accident claims.
 
-POST /webhook/retell → BackgroundTask → pipeline → DB → dashboard updates
-
-2. PostgreSQL Row Level Security
-Every client can theoretically see every other client's data if the header is manipulated. One SQL migration fixes this permanently.
-
-3. Rate limiting + proper auth on all endpoints
-Currently data endpoints trust the x-client-id header. Need full JWT enforcement everywhere.
-
-🟡 High Value (what clients actually pay for)
-4. Smart Recommendations Engine
-Instead of just showing numbers, the system tells you what to do:
-
-"3 agents below 45 engagement this week — review these 5 calls"
-"Silence ratio spiked 40% on Monday — investigate peak hour staffing"
-
-5. Alert System
-Email/in-app notifications when:
-
-Engagement drops below threshold
-Sudden spike in negative sentiment
-Call success rate falls week-over-week
-6. Call Search + Full-text transcript search
-Search across all transcripts: "find calls where customer mentioned 'cancellation'"
-
-🟢 Competitive Differentiator
-7. emotion2vec — Per-turn emotion timeline
-Emotion scrubber in the call drawer showing exactly when the caller's tone shifted.
-
-8. Agent Performance Reports
-Weekly auto-generated PDF/email report per client with trends, wins, areas to improve.
-
-9. Real-time dashboard (WebSockets)
-Live metrics that update as calls come in — no page refresh needed.
-
-Where do you want to start?
-
-A) Webhook + auto-processing    → makes it a real product immediately
-B) Recommendations engine       → highest visible client value
-C) Security hardening (RLS)     → non-negotiable for enterprise
-D) Alert system                 → clients love notifications
-E) emotion2vec timeline         → technical differentiator
-Which one — or give me a number and we go.
+| Agent | Description |
+|-------|-------------|
+| **Justine** | AI receptionist for MVAA Legal. Handles all inbound calls — answers general inquiries about the firm's services, helps callers with case updates, and routes callers to the appropriate team member. Acts as the front door for the practice. |
+| **(Outbound) At Fault Driver Caller** | Called **Sarah** on the phone. Makes outbound courtesy calls to at-fault drivers after a motor vehicle collision. Goal is to collect their insurance details (insurer name, claim/policy number) and get their account of the accident, in a warm non-confrontational tone. Tracks whether a claim has been lodged and the driver's perception of fault. |
+| **(Inbound) At Fault Driver Caller** | Handles return calls from at-fault drivers who missed or are following up on the outbound call above. Same objective — collect insurance details and accident account. |
+| **(Outbound) Follow-up Emailer** | Called **Julia** on the phone. Makes outbound follow-up calls to MVAA's own clients to check whether they have signed the Welcome Pack (engagement documents) that was emailed after their initial consultation. Walks clients through finding/signing the pack, offers to resend via email or physical mail, and handles objections or technology difficulties. |
+| **(Inbound) Follow-up Emailer** | Handles return calls from clients who missed or are following up on the outbound Welcome Pack call above. Same objective — confirm Welcome Pack signature status and assist if needed. |

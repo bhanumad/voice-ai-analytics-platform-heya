@@ -138,6 +138,33 @@ export default function Search() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* RAG tip — shown before first search */}
+        <AnimatePresence>
+          {!results && !loading && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              transition={{ delay: 0.3, duration: 0.3 }}
+              style={{
+                marginTop: 20, padding: '10px 16px',
+                background: 'rgba(129, 140, 248, 0.06)',
+                border: '1px solid rgba(129, 140, 248, 0.2)',
+                borderRadius: 10, display: 'flex', alignItems: 'center', gap: 10,
+                fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted2)',
+              }}>
+              <span style={{ fontSize: 14 }}>💡</span>
+              <span>
+                Tip: For complex questions like "which calls had frustrated customers?" try{' '}
+                <a
+                  href="/dashboard/ask"
+                  onClick={e => { e.preventDefault(); navigate('/dashboard/ask') }}
+                  style={{ color: 'var(--accent2)', fontWeight: 600, textDecoration: 'none', cursor: 'pointer' }}>
+                  Ask Your Data →
+                </a>
+              </span>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Results count */}

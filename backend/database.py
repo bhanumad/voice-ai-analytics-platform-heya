@@ -635,6 +635,17 @@ def get_audio_insights_by_client(client_id: str) -> list[dict]:
             .all()
         )
 
+        # Build agent_id → persona_name lookup (persona_name added via migrate_agent_profiles.sql)
+        agent_name_map: dict = {}
+        try:
+            agent_rows = db.execute(
+                text("SELECT id, persona_name FROM agents WHERE client_id = :cid"),
+                {"cid": client_id},
+            ).fetchall()
+            agent_name_map = {r.id: r.persona_name for r in agent_rows}
+        except Exception:
+            pass  # column may not exist in older DB — degrade gracefully
+
         from quality import compute_quality_score, quality_grade
 
         results = []
@@ -680,6 +691,8 @@ def get_audio_insights_by_client(client_id: str) -> list[dict]:
                 "topic":                    call.topic,
                 "topic_confidence":         safe_json_float(call.topic_confidence),
                 "created_at":               str(insight.created_at),
+                "agent_id":                 call.agent_id,
+                "agent_name":               agent_name_map.get(call.agent_id) if call.agent_id else None,
             })
 
         return results

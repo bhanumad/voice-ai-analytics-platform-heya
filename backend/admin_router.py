@@ -19,7 +19,7 @@ from sqlalchemy import func
 from sqlalchemy import text as sa_text
 
 from auth import CurrentUser, get_current_user, hash_password
-from database import Client, User, Call, AudioInsight, get_db
+from database import Client, User, Call, AudioInsight, RAGQueryHistory, get_db
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -214,6 +214,11 @@ def clients_overview(user: CurrentUser = Depends(get_current_user)):
                 .join(Call, AudioInsight.call_id == Call.id)
                 .filter(Call.client_id == c.id).scalar()
             )
+            avg_silence = (
+                db.query(func.avg(AudioInsight.silence_ratio))
+                .join(Call, AudioInsight.call_id == Call.id)
+                .filter(Call.client_id == c.id).scalar()
+            )
             last_call = (
                 db.query(func.max(Call.start_timstamp))
                 .filter(Call.client_id == c.id).scalar()
@@ -237,6 +242,7 @@ def clients_overview(user: CurrentUser = Depends(get_current_user)):
                 "pending_queue":   pending,
                 "success_rate":    round(successful / (total_calls or 1) * 100, 1),
                 "avg_engagement":  round(float(avg_eng), 1) if avg_eng else None,
+                "silence_ratio":   round(float(avg_silence), 4) if avg_silence else None,
                 "last_call_at":    str(last_call) if last_call else None,
                 "user_count":      user_count,
                 "created_at":      str(c.created_at),
@@ -250,4 +256,107 @@ def clients_overview(user: CurrentUser = Depends(get_current_user)):
         "total_pending": total_pending,
         "total_users":   total_users,
         "clients":       result,
+    }
+
+
+@router.get("/query-analytics")
+def query_analytics(
+    days:      int           = 30,
+    client_id: Optional[str] = None,
+    user:      CurrentUser   = Depends(get_current_user),
+):
+    """RAG query intelligence — volume, routes, top questions, response times."""
+    _require_admin(user)
+    days = max(1, min(days, 90))
+
+    with get_db() as db:
+        params: dict = {"days": days}
+        client_filter = "AND rqh.client_id = :cid" if client_id else ""
+        if client_id:
+            params["cid"] = client_id
+
+        totals = db.execute(sa_text(f"""
+            SELECT
+                COUNT(*)                                    AS total_queries,
+                COUNT(DISTINCT rqh.client_id)               AS active_clients,
+                COUNT(DISTINCT rqh.user_id)                 AS unique_users,
+                ROUND(AVG(rqh.response_time_ms)::numeric,0) AS avg_response_ms
+            FROM rag_query_history rqh
+            WHERE rqh.created_at > NOW() - ('{days} days')::interval
+            {client_filter}
+        """), params).fetchone()
+
+        routes = db.execute(sa_text(f"""
+            SELECT COALESCE(query_type,'unknown') AS route, COUNT(*) AS count
+            FROM rag_query_history rqh
+            WHERE rqh.created_at > NOW() - ('{days} days')::interval
+            {client_filter}
+            GROUP BY query_type ORDER BY count DESC
+        """), params).fetchall()
+
+        daily = db.execute(sa_text(f"""
+            SELECT DATE(rqh.created_at) AS day, COUNT(*) AS queries
+            FROM rag_query_history rqh
+            WHERE rqh.created_at > NOW() - ('{days} days')::interval
+            {client_filter}
+            GROUP BY DATE(rqh.created_at) ORDER BY day ASC
+        """), params).fetchall()
+
+        top_questions = db.execute(sa_text(f"""
+            SELECT rqh.query,
+                   COUNT(*) AS frequency,
+                   ROUND(AVG(rqh.response_time_ms)::numeric,0) AS avg_ms,
+                   MAX(rqh.query_type) AS route
+            FROM rag_query_history rqh
+            WHERE rqh.created_at > NOW() - ('{days} days')::interval
+            {client_filter}
+            GROUP BY rqh.query
+            ORDER BY frequency DESC
+            LIMIT 15
+        """), params).fetchall()
+
+        per_client = db.execute(sa_text(f"""
+            SELECT rqh.client_id,
+                   cl.name                                      AS client_name,
+                   COUNT(*)                                      AS total_queries,
+                   ROUND(AVG(rqh.response_time_ms)::numeric, 0) AS avg_ms,
+                   MAX(rqh.created_at)                          AS last_query_at,
+                   (SELECT query_type FROM rag_query_history
+                    WHERE client_id = rqh.client_id
+                    GROUP BY query_type ORDER BY COUNT(*) DESC LIMIT 1) AS top_route
+            FROM rag_query_history rqh
+            LEFT JOIN clients cl ON cl.id = rqh.client_id
+            WHERE rqh.created_at > NOW() - ('{days} days')::interval
+            {client_filter}
+            GROUP BY rqh.client_id, cl.name
+            ORDER BY total_queries DESC
+        """), params).fetchall()
+
+    return {
+        "days":               days,
+        "client_id":          client_id,
+        "totals": {
+            "total_queries":  int(totals.total_queries  or 0),
+            "active_clients": int(totals.active_clients or 0),
+            "unique_users":   int(totals.unique_users   or 0),
+            "avg_response_ms":int(totals.avg_response_ms or 0),
+        },
+        "route_distribution": [{"route": r.route, "count": int(r.count)} for r in routes],
+        "daily_volume":       [{"day": str(r.day),  "queries": int(r.queries)} for r in daily],
+        "top_questions":      [
+            {"query": r.query, "frequency": int(r.frequency),
+             "avg_ms": int(r.avg_ms or 0), "route": r.route}
+            for r in top_questions
+        ],
+        "per_client":         [
+            {
+                "client_id":    r.client_id,
+                "client_name":  r.client_name or r.client_id,
+                "total_queries": int(r.total_queries),
+                "avg_ms":       int(r.avg_ms or 0),
+                "last_query_at":str(r.last_query_at) if r.last_query_at else None,
+                "top_route":    r.top_route,
+            }
+            for r in per_client
+        ],
     }

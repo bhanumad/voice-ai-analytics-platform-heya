@@ -13,8 +13,8 @@ Every detector returns a dict:
     trend          "worsening" | "stable" | "improving"
 """
 
-from sqlalchemy import func, case
-from database import get_db, Call, AudioInsight
+from sqlalchemy import func, case, or_
+from database import get_db, Call, AudioInsight, TranscriptUtterance
 
 
 # ── Benchmarks ────────────────────────────────────────────────────────────────
@@ -339,6 +339,206 @@ def _detect_healthy(avg_eng: float, success_rate: float) -> dict | None:
         "affected_calls": 0,
         "trend":         "stable",
     }
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# CLIENT ALERT DETECTORS  (call-level flags for the client dashboard)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+_FLAGGED_WORDS = [
+    "fuck", "fucking", "shit", "bitch", "asshole", "bastard", "cunt",
+    "damn", "ass", "dick", "piss", "crap", "bloody hell",
+    "idiot", "stupid", "moron", "useless", "scam", "fraud",
+    "sue", "lawsuit", "lawyer", "terrible", "awful", "disgusting",
+    "pathetic", "incompetent", "ridiculous", "outrageous", "worst service",
+    "cancel", "refund", "chargeback", "rip off", "ripoff",
+]
+
+
+def _alert_disconnects(db, client_id: str) -> dict | None:
+    count = (
+        db.query(func.count(Call.id))
+        .filter(
+            Call.client_id == client_id,
+            Call.duration_ms.isnot(None),
+            Call.duration_ms < 20_000,
+        ).scalar() or 0
+    )
+    if count == 0:
+        return None
+    return {
+        "id":            "early_disconnect",
+        "priority":      "critical" if count > 5 else "warning",
+        "title":         f"{count} call{'s' if count != 1 else ''} disconnected within 20 seconds",
+        "insight":       (
+            f"{count} call{'s' if count != 1 else ''} ended in under 20 seconds — "
+            "likely callers hanging up before any meaningful conversation started. "
+            "This is a strong signal that the agent's opening is not landing well."
+        ),
+        "action":        (
+            "Review the agent's greeting script. If the first response is delayed >1.5s "
+            "or sounds robotic, callers hang up immediately. Tighten the TTS warm-up and "
+            "make the opening line conversational. Short disconnects are the highest-priority "
+            "call-quality problem to fix."
+        ),
+        "metric":        f"{count} calls < 20s duration",
+        "affected_calls": count,
+        "trend":         "worsening",
+    }
+
+
+def _alert_very_poor_engagement(db, client_id: str) -> dict | None:
+    count = (
+        db.query(func.count(AudioInsight.id))
+        .join(Call, AudioInsight.call_id == Call.id)
+        .filter(Call.client_id == client_id, AudioInsight.engagement_score < 25)
+        .scalar() or 0
+    )
+    if count == 0:
+        return None
+    return {
+        "id":            "very_poor_engagement",
+        "priority":      "critical" if count > 3 else "warning",
+        "title":         f"{count} call{'s' if count != 1 else ''} with critically low engagement",
+        "insight":       (
+            f"{count} call{'s' if count != 1 else ''} scored below 25/100 engagement — "
+            "far below the healthy benchmark of 65. These calls had near-complete "
+            "breakdowns in caller connection or one-sided agent monologues."
+        ),
+        "action":        (
+            "Open these calls in the Calls tab (sort by lowest engagement). Listen to "
+            "recordings to understand what drove disengagement. Common causes: agent "
+            "responses that don't acknowledge the caller's words, excessive form-filling "
+            "monologues, or complete misunderstanding of the caller's intent."
+        ),
+        "metric":        f"{count} calls below 25/100 engagement",
+        "affected_calls": count,
+        "trend":         "worsening",
+    }
+
+
+def _alert_abusive_language(db, client_id: str) -> dict | None:
+    word_filters = [
+        TranscriptUtterance.content.ilike(f"%{w}%") for w in _FLAGGED_WORDS
+    ]
+    flagged = (
+        db.query(func.count(func.distinct(TranscriptUtterance.call_id)))
+        .join(Call, TranscriptUtterance.call_id == Call.id)
+        .filter(Call.client_id == client_id, or_(*word_filters))
+        .scalar() or 0
+    )
+    if flagged == 0:
+        return None
+    return {
+        "id":            "flagged_language",
+        "priority":      "critical",
+        "title":         f"{flagged} call{'s' if flagged != 1 else ''} contain flagged or abusive language",
+        "insight":       (
+            f"{flagged} call{'s' if flagged != 1 else ''} contain potentially abusive, distressing, or "
+            "escalatory language in the transcript. These indicate highly frustrated callers "
+            "or escalating disputes that may require human review."
+        ),
+        "action":        (
+            "Review these calls immediately. Add an escalation trigger to the agent: if "
+            "the caller uses aggressive language, the agent should de-escalate and offer a "
+            "callback or supervisor. Flag repeat callers for compliance review. Consider "
+            "adding a human handoff path for distressed interactions."
+        ),
+        "metric":        f"{flagged} calls with flagged language",
+        "affected_calls": flagged,
+        "trend":         "worsening",
+    }
+
+
+def _alert_extreme_silence(db, client_id: str) -> dict | None:
+    count = (
+        db.query(func.count(AudioInsight.id))
+        .join(Call, AudioInsight.call_id == Call.id)
+        .filter(Call.client_id == client_id, AudioInsight.silence_ratio > 0.65)
+        .scalar() or 0
+    )
+    if count == 0:
+        return None
+    return {
+        "id":            "extreme_silence",
+        "priority":      "warning",
+        "title":         f"{count} call{'s' if count != 1 else ''} with extreme silence (>65%)",
+        "insight":       (
+            f"{count} call{'s' if count != 1 else ''} had more than 65% dead air — "
+            "meaning most of the call was silence. This usually signals a technical failure, "
+            "an unresponsive agent, or a caller who stopped engaging entirely."
+        ),
+        "action":        (
+            "Check these calls for pipeline issues (TTS failure, missed audio chunks). "
+            "If the silence is on the agent side, investigate LLM response latency. "
+            "If it is on the caller side, the agent may need better re-engagement prompts "
+            "when the caller goes quiet (e.g. 'Are you still there?')."
+        ),
+        "metric":        f"{count} calls with >65% silence",
+        "affected_calls": count,
+        "trend":         "stable",
+    }
+
+
+def _alert_high_interruptions(db, client_id: str) -> dict | None:
+    count = (
+        db.query(func.count(AudioInsight.id))
+        .join(Call, AudioInsight.call_id == Call.id)
+        .filter(Call.client_id == client_id, AudioInsight.interruption_count >= 8)
+        .scalar() or 0
+    )
+    if count == 0:
+        return None
+    return {
+        "id":            "excessive_interruptions",
+        "priority":      "warning",
+        "title":         f"{count} call{'s' if count != 1 else ''} with 8+ interruptions",
+        "insight":       (
+            f"{count} call{'s' if count != 1 else ''} had 8 or more interruptions — "
+            "a level that typically makes callers feel unheard and drives dissatisfaction. "
+            "Excessive cross-talk is a primary driver of poor sentiment trajectories."
+        ),
+        "action":        (
+            "Increase the agent's end-of-turn detection buffer — it is jumping in too fast. "
+            "Aim for a 400–600ms silence gap before the agent responds. Review the barge-in "
+            "sensitivity settings and reduce the agent's tendency to speak over partial utterances."
+        ),
+        "metric":        f"{count} calls with 8+ interruptions",
+        "affected_calls": count,
+        "trend":         "stable",
+    }
+
+
+def generate_client_alerts(client_id: str) -> list[dict]:
+    """
+    Call-level alert detection for the client dashboard.
+    Flags specific problem patterns: early disconnects, very poor engagement,
+    abusive language, extreme silence, excessive interruptions.
+    """
+    alerts = []
+    with get_db() as db:
+        total = (
+            db.query(func.count(Call.id))
+            .filter(Call.client_id == client_id).scalar() or 0
+        )
+        if total == 0:
+            return []
+
+        for fn in [
+            lambda: _alert_disconnects(db, client_id),
+            lambda: _alert_very_poor_engagement(db, client_id),
+            lambda: _alert_abusive_language(db, client_id),
+            lambda: _alert_extreme_silence(db, client_id),
+            lambda: _alert_high_interruptions(db, client_id),
+        ]:
+            try:
+                r = fn()
+                if r:
+                    alerts.append(r)
+            except Exception as e:
+                print(f"  ⚠ Client alert detector failed: {e}")
+
+    return sorted(alerts, key=lambda r: _PRIORITY_ORDER.get(r["priority"], 3))
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

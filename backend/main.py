@@ -24,11 +24,15 @@ import hashlib
 import json
 import time
 import threading
+import uuid
+import subprocess
+import shutil
 from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Header, Depends, Query, Request, BackgroundTasks
+from fastapi import FastAPI, HTTPException, Header, Depends, Query, Request, BackgroundTasks, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, text
 from pydantic import BaseModel
@@ -65,6 +69,100 @@ import export_router
 app.include_router(export_router.router)
 import admin_router
 app.include_router(admin_router.router)
+import agent_router
+app.include_router(agent_router.router)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# FOLDER WATCHER  —  drop a call_xxx/ folder into either dataset directory
+#                    to trigger automatic ingestion + pipeline
+# ═══════════════════════════════════════════════════════════════════════════════
+_DATASET_WATCH = [
+    (
+        Path(r"D:\rmit\semester_4\project\dataset\artel_apartments\recordings"),
+        {"client_id": "client_heya_001", "client_name": "Artel Apartments", "folder_name": "artel_apartments"},
+    ),
+    (
+        Path(r"D:\rmit\semester_4\project\dataset\mvaa_legal\recordings"),
+        {"client_id": "client_heya_002", "client_name": "MVAA Legal", "folder_name": "mvaa_legal"},
+    ),
+]
+_seen_call_folders: set = set()
+
+
+def _seed_seen_folders() -> None:
+    """Snapshot all call folders already on disk at startup so they are never re-processed."""
+    for base_path, _ in _DATASET_WATCH:
+        if not base_path.exists():
+            continue
+        for d in base_path.iterdir():
+            if d.is_dir() and d.name.startswith("call_"):
+                _seen_call_folders.add(str(d))
+
+
+def _process_new_call_folder(folder: Path, client_cfg: dict) -> None:
+    from ingest_dataset import ensure_client_exists, ingest_metadata, ingest_transcript, ingest_recording_path
+
+    print(f"[watcher] 🎙  New call folder: {folder.name}  ({client_cfg['client_name']})")
+
+    # Phase 1 — metadata + transcript (pure Python, no GPU)
+    ensure_client_exists(client_cfg)
+    call_data = ingest_metadata(folder, client_cfg)
+    if call_data is None:
+        print(f"[watcher] ✗ Phase 1 failed — metadata.json missing or invalid")
+        return
+
+    call_id = call_data.get("call_id")
+    ingest_transcript(call_id, folder)
+    ingest_recording_path(call_id, folder)
+    print(f"[watcher] ✅ Phase 1 done — call_id: {call_id}")
+
+    # Phase 2 — audio pipeline (subprocess in heya_pipeline env)
+    audio_path = folder / "audio.wav"
+    if not audio_path.exists():
+        print(f"[watcher] ⚠  No audio.wav found — skipping Phase 2")
+        return
+
+    script = Path(__file__).parent / "run_single_pipeline.py"
+    subprocess.Popen(
+        [
+            os.getenv("PIPELINE_PYTHON", r"C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe"),
+            str(script),
+            "--call-id", call_id,
+            "--audio",   str(audio_path),
+        ],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    print(f"[watcher] ⚙️  Pipeline launched — watch the dashboard for {call_id}")
+
+
+def _dataset_folder_watcher() -> None:
+    _seed_seen_folders()
+    print(f"[watcher] 📂 Watching dataset folders for new calls:")
+    for base_path, cfg in _DATASET_WATCH:
+        print(f"[watcher]    {base_path}  →  {cfg['client_name']}")
+
+    while True:
+        try:
+            for base_path, client_cfg in _DATASET_WATCH:
+                if not base_path.exists():
+                    continue
+                for d in base_path.iterdir():
+                    if not d.is_dir() or not d.name.startswith("call_"):
+                        continue
+                    if str(d) in _seen_call_folders:
+                        continue
+                    if not (d / "metadata.json").exists():
+                        continue  # folder still being copied — wait for metadata.json
+                    _seen_call_folders.add(str(d))
+                    try:
+                        _process_new_call_folder(d, client_cfg)
+                    except Exception as e:
+                        print(f"[watcher] ✗ Error on {d.name}: {e}")
+        except Exception as e:
+            print(f"[watcher] ✗ Poll error: {e}")
+        time.sleep(3)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -74,6 +172,20 @@ app.include_router(admin_router.router)
 def startup():
     create_tables()
     print("✅ API started — tables ready")
+    try:
+        from rag import check_ollama_health
+        if not check_ollama_health():
+            print(
+                "WARNING: Ollama not running — RAG embeddings will fail.\n"
+                "Start Ollama before using /rag endpoints:\n"
+                "  C:\\Users\\Bhanu\\AppData\\Local\\Programs\\Ollama\\ollama.exe serve"
+            )
+        else:
+            print("✅ Ollama reachable — RAG embeddings ready")
+    except Exception as e:
+        print(f"WARNING: Could not check Ollama health: {e}")
+
+    threading.Thread(target=_dataset_folder_watcher, daemon=True).start()
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -192,6 +304,8 @@ def home():
             "GET  /stats/{client_id}",
             "GET  /call/{call_id}",
             "POST /query",
+            "POST /agent/analyze/{client_id}",
+            "GET  /agent/tools",
             "POST /embed/{client_id}",
             "POST /process-call",
             "POST /webhook/retell",
@@ -208,6 +322,8 @@ def health_db():
     return {"database": "connected"}
 
 
+# NOTE: _require_client_access() must be called manually — it is not a FastAPI Depends()
+# If you add a new endpoint, you must call _require_client_access() explicitly.
 @app.get("/insights/{client_id}")
 def get_insights(
     client_id: str,
@@ -222,6 +338,8 @@ def get_insights(
     }
 
 
+# NOTE: _require_client_access() must be called manually — it is not a FastAPI Depends()
+# If you add a new endpoint, you must call _require_client_access() explicitly.
 @app.get("/stats/{client_id}")
 def get_stats(
     client_id: str,
@@ -265,15 +383,127 @@ def get_stats(
             .scalar()
         )
 
+        # FEATURE 1 — silence vs success correlation (SQL-computed, not Python loops)
+        silence_corr_rows = db.execute(text("""
+            SELECT
+                ROUND(100.0 * SUM(CASE WHEN ai.silence_ratio > 0.4 AND c.call_successful = true  THEN 1 ELSE 0 END)
+                    / NULLIF(SUM(CASE WHEN ai.silence_ratio > 0.4 THEN 1 ELSE 0 END), 0), 1) AS high_silence_success_rate,
+                ROUND(100.0 * SUM(CASE WHEN ai.silence_ratio <= 0.4 AND c.call_successful = true THEN 1 ELSE 0 END)
+                    / NULLIF(SUM(CASE WHEN ai.silence_ratio <= 0.4 THEN 1 ELSE 0 END), 0), 1) AS low_silence_success_rate,
+                SUM(CASE WHEN ai.silence_ratio > 0.4  THEN 1 ELSE 0 END) AS high_count,
+                SUM(CASE WHEN ai.silence_ratio <= 0.4 THEN 1 ELSE 0 END) AS low_count
+            FROM audio_insights ai
+            JOIN calls c ON c.id = ai.call_id
+            WHERE c.client_id = :cid
+              AND ai.silence_ratio IS NOT NULL
+              AND c.call_successful IS NOT NULL
+        """), {"cid": client_id}).fetchone()
+
+        high_sr = float(silence_corr_rows.high_silence_success_rate or 0) if silence_corr_rows else 0.0
+        low_sr  = float(silence_corr_rows.low_silence_success_rate  or 0) if silence_corr_rows else 0.0
+        if high_sr > 0 and low_sr > 0:
+            ratio = round(low_sr / high_sr, 2) if high_sr else 0
+            if ratio >= 1:
+                insight_text = f"Calls with low silence have {ratio}x higher success rates than high-silence calls."
+            else:
+                ratio = round(high_sr / low_sr, 2) if low_sr else 0
+                insight_text = f"Calls with high silence have {ratio}x higher success rates (unusual — may reflect patient listening)."
+        else:
+            insight_text = "Insufficient data to compute silence-success correlation."
+
+        silence_success_correlation = {
+            "high_silence_success_rate": high_sr,
+            "low_silence_success_rate":  low_sr,
+            "insight": insight_text,
+        }
+
+        # FEATURE 2 — time-of-day analysis (uses start_timstamp typo — matches DB column)
+        try:
+            hour_rows = db.execute(text("""
+                SELECT
+                    EXTRACT(HOUR FROM to_timestamp(start_timstamp::float8 / 1000)) AS hour,
+                    COUNT(*) AS count,
+                    ROUND(AVG(ai.engagement_score)::numeric, 1) AS avg_engagement
+                FROM calls c
+                LEFT JOIN audio_insights ai ON ai.call_id = c.id
+                WHERE c.client_id = :cid
+                  AND c.start_timstamp IS NOT NULL
+                  AND c.start_timstamp > 0
+                GROUP BY hour
+                ORDER BY hour ASC
+            """), {"cid": client_id}).fetchall()
+            calls_by_hour = [
+                {
+                    "hour": int(r.hour),
+                    "count": int(r.count),
+                    "avg_engagement": float(r.avg_engagement or 0),
+                }
+                for r in hour_rows
+            ]
+        except Exception:
+            calls_by_hour = []
+
+        # FEATURE 3 — topic breakdown (only if topic data exists)
+        try:
+            topic_rows = db.execute(text("""
+                SELECT topic, COUNT(*) AS count
+                FROM calls
+                WHERE client_id = :cid AND topic IS NOT NULL
+                GROUP BY topic
+                ORDER BY count DESC
+                LIMIT 10
+            """), {"cid": client_id}).fetchall()
+            topic_total = sum(r.count for r in topic_rows) or 0
+            if topic_total > 0:
+                top_topics = [
+                    {
+                        "topic": r.topic,
+                        "count": int(r.count),
+                        "pct": round(int(r.count) / topic_total * 100, 1),
+                    }
+                    for r in topic_rows
+                ]
+            else:
+                # TODO: topic column is empty — run topic_classifier.py first
+                top_topics = []
+        except Exception:
+            top_topics = []
+
+        # FEATURE 4 — engagement benchmark label (62.0 = Voice AI industry baseline)
+        avg_eng_row = db.execute(text("""
+            SELECT ROUND(AVG(ai.engagement_score)::numeric, 1) AS avg_eng
+            FROM audio_insights ai
+            JOIN calls c ON c.id = ai.call_id
+            WHERE c.client_id = :cid
+        """), {"cid": client_id}).scalar()
+        client_eng_score = float(avg_eng_row or 0)
+        BENCHMARK_SCORE  = 62.0
+        eng_delta        = round(client_eng_score - BENCHMARK_SCORE, 1)
+        if eng_delta >= 0:
+            eng_label = f"{abs(eng_delta)} points above benchmark"
+        else:
+            eng_label = f"{abs(eng_delta)} points below benchmark"
+        engagement_benchmark = {
+            "client_score":    client_eng_score,
+            "benchmark_score": BENCHMARK_SCORE,
+            "benchmark_label": "Voice AI industry baseline",
+            "delta":           eng_delta,
+            "label":           eng_label,
+        }
+
     return {
-        "client_id":        client_id,
-        "total_calls":      total_calls,
-        "successful_calls": successful,
-        "success_rate":     round(successful / (total_calls or 1) * 100, 1),
-        "sentiment":        sentiment_counts,
-        "avg_duration_sec": round(float(avg_duration or 0) / 1000, 1),
-        "audio_processed":  audio_processed,
-        "pending_audio":    pending_audio,
+        "client_id":                    client_id,
+        "total_calls":                  total_calls,
+        "successful_calls":             successful,
+        "success_rate":                 round(successful / (total_calls or 1) * 100, 1),
+        "sentiment":                    sentiment_counts,
+        "avg_duration_sec":             round(float(avg_duration or 0) / 1000, 1),
+        "audio_processed":              audio_processed,
+        "pending_audio":                pending_audio,
+        "silence_success_correlation":  silence_success_correlation,
+        "calls_by_hour":                calls_by_hour,
+        "top_topics":                   top_topics,
+        "engagement_benchmark":         engagement_benchmark,
     }
 
 
@@ -630,10 +860,7 @@ def get_recommendations(
     client_id: str,
     user: CurrentUser = Depends(get_current_user),
 ):
-    """
-    Return a prioritised list of actionable recommendations for a client.
-    Runs pure SQL pattern detection — no ML, no external calls, <200ms.
-    """
+    """Aggregate portfolio-level recommendations — used by heya_admin drill-down."""
     _require_client_access(user, client_id)
     from recommendations import generate_recommendations
     recs = generate_recommendations(client_id)
@@ -641,6 +868,22 @@ def get_recommendations(
         "client_id":       client_id,
         "count":           len(recs),
         "recommendations": recs,
+    }
+
+
+@app.get("/client-alerts/{client_id}")
+def get_client_alerts(
+    client_id: str,
+    user: CurrentUser = Depends(get_current_user),
+):
+    """Call-level alert flags — early disconnects, poor engagement, flagged language, etc."""
+    _require_client_access(user, client_id)
+    from recommendations import generate_client_alerts
+    alerts = generate_client_alerts(client_id)
+    return {
+        "client_id": client_id,
+        "count":     len(alerts),
+        "alerts":    alerts,
     }
 
 
@@ -799,6 +1042,84 @@ def process_call_endpoint(
         processing_sec    = summary.get("processing_sec"),
         message           = "Pipeline complete — insights saved to database",
     )
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# DEMO CALL UPLOAD  —  upload a WAV and push it through the full pipeline
+# ═══════════════════════════════════════════════════════════════════════════════
+_PIPELINE_PYTHON = os.getenv(
+    "PIPELINE_PYTHON",
+    r"C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe",
+)
+_UPLOADS_DIR = Path(os.getenv("UPLOADS_DIR", r"D:\rmit\semester_4\project\uploads"))
+
+
+@app.post("/upload-call")
+async def upload_call(
+    file:      UploadFile = File(...),
+    client_id: str        = Form(...),
+    user:      CurrentUser = Depends(get_current_user),
+):
+    """
+    Upload a WAV file and run the full audio pipeline on it.
+
+    The call record is created immediately (status: processing).
+    The pipeline runs in the background via heya_pipeline env subprocess.
+    Poll GET /feed/{client_id} to track progress — status flips to 'completed'
+    when the analytics are ready.
+    """
+    _require_client_access(user, client_id)
+
+    if not file.filename.lower().endswith((".wav", ".mp3", ".flac", ".m4a")):
+        raise HTTPException(status_code=400, detail="Only audio files are accepted (.wav, .mp3, .flac, .m4a)")
+
+    # Generate a unique call_id
+    ts       = int(time.time() * 1000)
+    short_id = uuid.uuid4().hex[:8]
+    call_id  = f"call_demo_{ts}_{short_id}"
+
+    # Save uploaded file
+    call_dir   = _UPLOADS_DIR / call_id
+    call_dir.mkdir(parents=True, exist_ok=True)
+    suffix     = Path(file.filename).suffix.lower()
+    audio_path = call_dir / f"audio{suffix}"
+
+    content = await file.read()
+    audio_path.write_bytes(content)
+
+    # Rough duration estimate from WAV file size (44-byte header, 16kHz mono 16-bit = 32KB/s)
+    duration_ms = max(0, int((len(content) - 44) / 32000 * 1000)) if suffix == ".wav" else 0
+
+    now_ms = int(time.time() * 1000)
+    with get_db() as db:
+        db.add(Call(
+            id                = call_id,
+            client_id         = client_id,
+            call_type         = "phone_call",
+            call_status       = "ended",
+            direction         = "inbound",
+            start_timstamp    = now_ms,
+            end_timestamp     = now_ms + duration_ms,
+            duration_ms       = duration_ms or None,
+            processing_status = "processing",
+            created_at        = datetime.utcnow(),
+        ))
+
+    # Fire pipeline in heya_pipeline env — non-blocking
+    script = Path(__file__).parent / "run_single_pipeline.py"
+    subprocess.Popen(
+        [_PIPELINE_PYTHON, str(script), "--call-id", call_id, "--audio", str(audio_path)],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+
+    return {
+        "call_id":          call_id,
+        "client_id":        client_id,
+        "status":           "processing",
+        "audio_size_bytes": len(content),
+        "message":          "Audio uploaded — pipeline is running. Poll /feed/{client_id} to track progress.",
+    }
 
 
 # ═══════════════════════════════════════════════════════════════════════════════

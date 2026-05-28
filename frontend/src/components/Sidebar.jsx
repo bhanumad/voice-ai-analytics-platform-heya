@@ -5,14 +5,12 @@ import { useClientData } from '../hooks/useClientData'
 import './Sidebar.css'
 
 const NAV = [
-  { to: '/dashboard',          label: 'Home',          end: true },
-  { to: '/dashboard/feed',     label: 'Live Feed'                },
-  { to: '/dashboard/calls',    label: 'Calls'                    },
-  { to: '/dashboard/insights', label: 'Audio Insights'           },
-  { to: '/dashboard/trends',   label: 'Trends'                   },
-  { to: '/dashboard/chat',     label: 'Ask Your Data'            },
-  { to: '/dashboard/alerts',   label: 'Alerts'                   },
-  { to: '/dashboard/search',   label: 'Search'                   },
+  { to: '/dashboard',          label: 'Home',           end: true },
+  { to: '/dashboard/calls',    label: 'Calls'                     },
+  { to: '/dashboard/insights', label: 'Audio Insights'            },
+  { to: '/dashboard/trends',   label: 'Trends'                    },
+  { to: '/dashboard/chat',     label: 'Ask Your Data'             },
+  { to: '/dashboard/search',   label: 'Search'                    },
 ]
 
 const CLIENT_DISPLAY_NAMES = {

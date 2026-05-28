@@ -33,6 +33,9 @@
   border: 1px solid var(--border2);
   border-radius: 8px;
   padding: 3px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  min-width: 0;
 }
 
 .admin-tab {
@@ -42,10 +45,11 @@
   color: var(--muted2);
   background: none;
   border: none;
-  padding: 6px 18px;
+  padding: 6px 14px;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.15s;
+  white-space: nowrap;
 }
 .admin-tab:hover { color: var(--text); }
 .admin-tab-active {
@@ -110,13 +114,10 @@
 
 .god-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 12px;
   margin-bottom: 20px;
 }
-
-@media (max-width: 1200px) { .god-kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 700px)  { .god-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
 
 .god-kpi {
   background: var(--surface);

@@ -1,10 +1,7 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import React from 'react'
+import { motion } from 'framer-motion'
 import { useClientData } from '../../hooks/useClientData'
 import { useFilters } from '../../context/FilterContext'
-import api from '../../api/apiClient'
-import MotionDrawer from '../../components/MotionDrawer'
-import AudioPlayer from '../../components/AudioPlayer'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, Cell,
@@ -155,35 +152,39 @@ function ConversationFlowCard({ n, dominantFlow, flowCounts }) {
   )
 }
 
+// Tooltip component for small info icons
+function InfoTooltip({ text }) {
+  const [visible, setVisible] = React.useState(false)
+  return (
+    <span style={{ position: 'relative', display: 'inline-flex', alignItems: 'center', marginLeft: 6 }}
+      onMouseEnter={() => setVisible(true)} onMouseLeave={() => setVisible(false)}>
+      <span style={{
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+        width: 15, height: 15, borderRadius: '50%',
+        border: '1px solid var(--muted)', color: 'var(--muted)',
+        fontSize: 9, fontWeight: 700, cursor: 'default', userSelect: 'none',
+        fontFamily: 'Inter, sans-serif',
+      }}>i</span>
+      {visible && (
+        <div style={{
+          position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)',
+          marginBottom: 8, width: 260, padding: '10px 12px',
+          background: '#1a1a24', border: '1px solid #ffffff18', borderRadius: 8,
+          fontFamily: 'Inter, sans-serif', fontSize: 11, color: '#94a3b8', lineHeight: 1.6,
+          zIndex: 100, pointerEvents: 'none',
+        }}>
+          {text}
+        </div>
+      )}
+    </span>
+  )
+}
+
 export default function AudioInsights() {
   const { insights: allInsights, emotions, topics, loading } = useClientData()
   const { applyTo, hasActiveFilters } = useFilters()
   const insights = applyTo(allInsights)
   const n = insights.length
-
-  // Drawer state
-  const [selectedRow, setSelectedRow]  = useState(null)
-  const [callDetail,  setCallDetail]   = useState(null)
-  const [detailLoad,  setDetailLoad]   = useState(false)
-  const [drawerOpen,  setDrawerOpen]   = useState(false)
-  const [sortField,   setSortField]    = useState('engagement_score')
-  const [sortDir,     setSortDir]      = useState('desc')
-
-  useEffect(() => {
-    if (!selectedRow) { setCallDetail(null); return }
-    setDetailLoad(true)
-    api.get(`/call/${selectedRow.call_id}`)
-      .then(r => setCallDetail(r.data))
-      .catch(() => setCallDetail(null))
-      .finally(() => setDetailLoad(false))
-  }, [selectedRow])
-
-  function openRow(row)  { setSelectedRow(row); setDrawerOpen(true) }
-  function closeDrawer() { setDrawerOpen(false); setSelectedRow(null) }
-  function toggleSort(field) {
-    if (sortField === field) setSortDir(d => d === 'desc' ? 'asc' : 'desc')
-    else { setSortField(field); setSortDir('desc') }
-  }
 
   // Computed values
   const avgEngagement  = mean(insights, 'engagement_score')
@@ -221,10 +222,14 @@ export default function AudioInsights() {
   const sentPie    = Object.entries(sentCounts).map(([name, value]) => ({ name: name.charAt(0).toUpperCase() + name.slice(1), value, color: SENT_COLORS[name] || '#64748b' })).filter(d => d.value > 0).sort((a, b) => b.value - a.value)
   const sentEngData = Object.entries(sentEngMap).map(([s, vals]) => ({ sentiment: s.charAt(0).toUpperCase() + s.slice(1), avgEngagement: vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10) / 10 : 0, color: SENT_COLORS[s] || '#64748b' })).sort((a, b) => b.avgEngagement - a.avgEngagement)
 
-  const sortedInsights = [...insights].sort((a, b) => {
-    const av = parseFloat(a[sortField]) || 0, bv = parseFloat(b[sortField]) || 0
-    return sortDir === 'desc' ? bv - av : av - bv
-  })
+  const trajCounts = { improving: 0, stable: 0, deteriorating: 0 }
+  insights.forEach(r => { if (r.sentiment_trajectory) trajCounts[r.sentiment_trajectory] = (trajCounts[r.sentiment_trajectory] || 0) + 1 })
+  const trajTotal       = (trajCounts.improving + trajCounts.stable + trajCounts.deteriorating) || 1
+  const avgSpeakingRate = mean(insights, 'speaking_rate')
+  const avgHesitations  = mean(insights, 'hesitation_count')
+  const avgCustPitch    = mean(insights, 'customer_avg_pitch_hz')
+  const avgAgentPitch   = mean(insights, 'agent_avg_pitch_hz')
+  const stressCallCount = insights.filter(r => parseFloat(r.customer_avg_pitch_hz) > avgCustPitch * 1.2).length
 
   return (
     <div>
@@ -241,6 +246,35 @@ export default function AudioInsights() {
           </div>
         </div>
       </div>
+
+      {/* ── Empty state — show when no audio insights are available yet ──── */}
+      {!loading && allInsights.length === 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          style={{
+            display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 24,
+          }}
+        >
+          {['Emotion Detection', 'Engagement Scoring', 'Sentiment Trajectory', 'Silence Analysis', 'Speaking Rate', 'Acoustic Stress'].map(label => (
+            <div key={label} style={{
+              background: 'var(--surface)', border: '1px solid var(--border)',
+              borderRadius: 12, padding: '24px 20px',
+              display: 'flex', flexDirection: 'column', gap: 12,
+            }}>
+              <div style={{ height: 8, background: 'var(--surface2)', borderRadius: 4, width: '60%', animation: 'shimmer 1.5s infinite' }} />
+              <div style={{ height: 80, background: 'var(--surface2)', borderRadius: 8, animation: 'shimmer 1.5s infinite' }} />
+              <div style={{
+                fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted)',
+                textAlign: 'center', paddingTop: 8,
+              }}>
+                {label} · Audio processing in progress
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      )}
 
       {/* ── Narrative Summary ─────────────────────────────────────────────── */}
       <NarrativeSummary
@@ -628,6 +662,10 @@ export default function AudioInsights() {
               title="Customer Emotion Analysis"
               sub="emotion2vec classification per utterance and call — reveals how customers feel during conversations"
             />
+            <div style={{ display: 'flex', alignItems: 'center', marginBottom: -8, paddingLeft: 2 }}>
+              <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted)', letterSpacing: '0.02em' }}>Emotion Detection</span>
+              <InfoTooltip text="Emotions are derived from vocal pitch and energy patterns detected in the audio recording — not from transcript text. Higher pitch and energy patterns signal potential frustration or stress." />
+            </div>
             <motion.div className="chart-grid" variants={rowStagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }}>
               <motion.div className="card" variants={cardIn}>
                 <div className="card-header">
@@ -777,235 +815,195 @@ export default function AudioInsights() {
       </motion.div>
 
       {/* ═══════════════════════════════════════════════════════════════════ */}
-      {/* 08 — Call Records                                                   */}
+      {/* 08 — Sentiment Trajectory                                           */}
       {/* ═══════════════════════════════════════════════════════════════════ */}
-      {insights.length > 0 && (
+      {n > 0 && trajTotal > 1 && (
         <>
           <StorySection
             num="08"
-            title="Call Records"
-            sub="Every processed call — sortable by engagement, quality, silence, or interruptions. Click any row to expand."
+            title="Sentiment Trajectory"
+            sub="How caller emotional state evolves over each call — improving signals positive de-escalation, deteriorating flags friction"
           />
+          <motion.div className="chart-grid" variants={rowStagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }}>
+            <motion.div className="card" variants={cardIn}>
+              <div className="card-header">
+                <div>
+                  <div className="card-title">Trajectory Distribution</div>
+                  <div className="card-desc">Emotional arc per call — opening vs close sentiment shift</div>
+                </div>
+                <span className="tag tag-green">TRAJECTORY</span>
+              </div>
+              <div style={{ padding: '8px 0', display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8 }}>
+                {[
+                  { label: 'Improving',     count: trajCounts.improving,     color: '#22c55e' },
+                  { label: 'Stable',        count: trajCounts.stable,        color: '#818cf8' },
+                  { label: 'Deteriorating', count: trajCounts.deteriorating, color: '#f87171' },
+                ].map(({ label, count, color }) => {
+                  const pct = (count / trajTotal) * 100
+                  return (
+                    <div key={label}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
+                        <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 13, fontWeight: 600, color }}>{label}</span>
+                        <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--muted2)' }}>{count} · {pct.toFixed(0)}%</span>
+                      </div>
+                      <div style={{ height: 6, background: 'var(--surface2)', borderRadius: 3, overflow: 'hidden' }}>
+                        <motion.div style={{ height: '100%', background: color, borderRadius: 3 }}
+                          initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8, ease: E }}/>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+              <div style={{ marginTop: 16, padding: '10px 14px', background: 'var(--surface2)', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted2)', lineHeight: 1.6 }}>
+                {trajCounts.improving > trajCounts.deteriorating
+                  ? `${((trajCounts.improving / trajTotal) * 100).toFixed(0)}% of calls end on a positive note — agents are successfully building rapport.`
+                  : `${((trajCounts.deteriorating / trajTotal) * 100).toFixed(0)}% of calls deteriorate — review agent responses in the second half of calls.`}
+              </div>
+            </motion.div>
 
-          <motion.div className="card" style={{ padding: 0, overflow: 'hidden' }}
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.4, ease: E }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '14px 20px', borderBottom: '1px solid var(--border2)', background: 'var(--surface2)' }}>
-              <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted)' }}>
-                {insights.length} processed call{insights.length !== 1 ? 's' : ''} — click any row to expand
-              </span>
-              <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: 'var(--muted)', letterSpacing: '0.06em' }}>
-                SORT: {sortField.replace('_', ' ').toUpperCase()} {sortDir === 'desc' ? '↓' : '↑'}
-              </span>
-            </div>
-            <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-                <thead>
-                  <tr style={{ background: '#ffffff04', borderBottom: '1px solid var(--border2)' }}>
-                    {[
-                      { key: 'call_id',           label: 'Call ID',    sort: false },
-                      { key: 'start_timestamp',   label: 'Date',       sort: false },
-                      { key: 'quality_score',     label: 'Quality',    sort: true  },
-                      { key: 'engagement_score',  label: 'Engagement', sort: true  },
-                      { key: 'conversation_flow', label: 'Flow',       sort: false },
-                      { key: 'silence_ratio',     label: 'Silence',    sort: true  },
-                      { key: 'interruption_count',label: 'Interrupts', sort: true  },
-                      { key: 'user_sentiment',    label: 'Sentiment',  sort: false },
-                      { key: 'dominant_emotion',  label: 'Emotion',    sort: false },
-                    ].map(col => (
-                      <th key={col.key} onClick={col.sort ? () => toggleSort(col.key) : undefined}
-                        style={{ fontFamily: "'DM Mono', monospace", fontSize: 9, letterSpacing: '0.1em', color: sortField === col.key ? 'var(--accent2)' : 'var(--muted)', textAlign: 'left', padding: '10px 16px', textTransform: 'uppercase', whiteSpace: 'nowrap', cursor: col.sort ? 'pointer' : 'default', userSelect: 'none' }}>
-                        {col.label}{col.sort && sortField === col.key ? (sortDir === 'desc' ? ' ↓' : ' ↑') : ''}
-                      </th>
-                    ))}
-                    <th style={{ width: 48, padding: '10px 16px' }} />
-                  </tr>
-                </thead>
-                <tbody>
-                  {sortedInsights.slice(0, 100).map((row, i) => {
-                    const gc  = GRADE_COLORS_MAP[row.quality_grade] || '#64748b'
-                    const ec  = EMOTION_COLORS[row.dominant_emotion] || '#64748b'
-                    const eng = parseFloat(row.engagement_score || 0)
-                    const sil = (parseFloat(row.silence_ratio || 0) * 100).toFixed(1)
-                    const sentColor = row.user_sentiment === 'positive' ? '#6ee7b7' : row.user_sentiment === 'negative' ? '#f87171' : '#818cf8'
-                    const trajIcon  = row.sentiment_trajectory === 'improving' ? '↗' : row.sentiment_trajectory === 'deteriorating' ? '↘' : '→'
-                    return (
-                      <motion.tr key={row.call_id} onClick={() => openRow(row)}
-                        initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }} whileHover={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
-                        transition={{ delay: Math.min(i * 0.03, 0.5), duration: 0.3, ease: E }}
-                        style={{ cursor: 'pointer', borderBottom: '1px solid var(--border)' }}>
-                        <td style={{ padding: '11px 16px', fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--text)' }}>{row.call_id}</td>
-                        <td style={{ padding: '11px 16px', fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--muted2)', whiteSpace: 'nowrap' }}>
-                          {row.start_timestamp ? new Date(row.start_timestamp).toLocaleDateString('en-AU', { day: '2-digit', month: 'short', year: 'numeric' }) : '—'}
-                        </td>
-                        <td style={{ padding: '11px 16px' }}>
-                          {row.quality_score != null
-                            ? <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, fontWeight: 700, color: gc }}>{row.quality_grade} <span style={{ opacity: 0.6, fontWeight: 400 }}>{row.quality_score}</span></span>
-                            : <span style={{ color: 'var(--muted)' }}>—</span>}
-                        </td>
-                        <td style={{ padding: '11px 16px' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                            <div style={{ width: 52, height: 4, background: '#ffffff0f', borderRadius: 2, overflow: 'hidden' }}>
-                              <div style={{ width: `${Math.min(eng, 100)}%`, height: '100%', background: 'linear-gradient(90deg, var(--accent2), var(--accent))', borderRadius: 2 }}/>
-                            </div>
-                            <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--accent2)' }}>{eng.toFixed(2)}</span>
-                          </div>
-                        </td>
-                        <td style={{ padding: '11px 16px' }}><span className={`flow-chip chip-${row.conversation_flow}`}>{row.conversation_flow || '—'}</span></td>
-                        <td style={{ padding: '11px 16px', fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--muted2)' }}>{sil}%</td>
-                        <td style={{ padding: '11px 16px', fontFamily: "'DM Mono', monospace", fontSize: 11, color: 'var(--muted2)' }}>{row.interruption_count ?? '—'}</td>
-                        <td style={{ padding: '11px 16px' }}><span style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, fontWeight: 500, color: sentColor }}>{trajIcon} {row.user_sentiment || '—'}</span></td>
-                        <td style={{ padding: '11px 16px' }}>
-                          {row.dominant_emotion
-                            ? <span style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: ec, textTransform: 'capitalize' }}>{row.dominant_emotion}</span>
-                            : <span style={{ color: 'var(--muted)' }}>—</span>}
-                        </td>
-                        <td style={{ padding: '11px 16px', textAlign: 'right' }}>
-                          <motion.span style={{ fontFamily: "'DM Mono', monospace", fontSize: 14, color: 'var(--accent2)', display: 'inline-block' }} whileHover={{ scale: 1.3, color: '#a78bfa' }}>▶</motion.span>
-                        </td>
-                      </motion.tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <motion.div className="card" variants={cardIn}>
+              <div className="card-header">
+                <div>
+                  <div className="card-title">Trajectory Volume</div>
+                  <div className="card-desc">Call count per trajectory type</div>
+                </div>
+                <span className="tag tag-purple">BREAKDOWN</span>
+              </div>
+              <div className="chart-wrap" style={{ height: 220 }}>
+                <ResponsiveContainer width="100%" height={220}>
+                  <BarChart
+                    data={[
+                      { name: 'Improving',     count: trajCounts.improving },
+                      { name: 'Stable',        count: trajCounts.stable },
+                      { name: 'Deteriorating', count: trajCounts.deteriorating },
+                    ]}
+                    margin={{ top: 5, right: 20, left: -10, bottom: 5 }}
+                  >
+                    <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08"/>
+                    <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 11, fontFamily: 'Inter, sans-serif' }}/>
+                    <YAxis tick={{ fill: '#64748b', fontSize: 11 }} allowDecimals={false}/>
+                    <Tooltip {...TT} formatter={v => [v + ' calls', 'Count']}/>
+                    <Bar dataKey="count" radius={[4, 4, 0, 0]} maxBarSize={60}>
+                      <Cell fill="#22c55e"/><Cell fill="#818cf8"/><Cell fill="#f87171"/>
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </motion.div>
           </motion.div>
         </>
       )}
 
-      {/* ── Call Detail Drawer ──────────────────────────────────────────────── */}
-      <MotionDrawer open={drawerOpen} onClose={closeDrawer}>
-        {() => selectedRow && (
-          <>
-            <div className="drawer-header">
-              <div>
-                <div className="drawer-title">Audio Insight</div>
-                <div className="drawer-id">{selectedRow.call_id}</div>
-              </div>
-              <button className="drawer-close" onClick={closeDrawer}>✕</button>
-            </div>
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {/* 09 — Acoustic Stress Indicators                                     */}
+      {/* ═══════════════════════════════════════════════════════════════════ */}
+      {n > 0 && (avgCustPitch > 0 || avgSpeakingRate > 0 || avgHesitations > 0) && (
+        <>
+          <StorySection
+            num="09"
+            title="Acoustic Stress Indicators"
+            sub="Pitch variance and energy patterns associated with elevated emotional states, plus speaking rate and hesitation markers"
+          />
 
-            <div className="drawer-badges">
-              {selectedRow.quality_score != null && (() => {
-                const gc = GRADE_COLORS_MAP[selectedRow.quality_grade] || '#64748b'
-                return <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 11, fontWeight: 700, color: gc, background: gc + '18', border: `1px solid ${gc}40`, borderRadius: 6, padding: '3px 10px' }}>Quality {selectedRow.quality_grade} · {selectedRow.quality_score}</span>
-              })()}
-              <span className={`flow-chip chip-${selectedRow.conversation_flow}`}>{selectedRow.conversation_flow || '—'} flow</span>
-              {selectedRow.sentiment_trajectory && (
-                <span className={`traj traj-${selectedRow.sentiment_trajectory}`} style={{ fontSize: 13 }}>
-                  {selectedRow.sentiment_trajectory === 'improving' ? '↑' : selectedRow.sentiment_trajectory === 'deteriorating' ? '↓' : '→'} {selectedRow.sentiment_trajectory}
-                </span>
-              )}
-            </div>
+          {/* Positive / coaching framing summary card */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.38 }}
+            style={{
+              marginBottom: 16, padding: '14px 18px',
+              background: stressCallCount > n * 0.3
+                ? 'rgba(248, 113, 113, 0.06)'
+                : stressCallCount > n * 0.15
+                ? 'rgba(251, 191, 36, 0.06)'
+                : 'rgba(34, 197, 94, 0.06)',
+              border: `1px solid ${stressCallCount > n * 0.3 ? '#f8717130' : stressCallCount > n * 0.15 ? '#fbbf2430' : '#22c55e30'}`,
+              borderRadius: 10,
+              fontFamily: 'Inter, sans-serif', fontSize: 13, lineHeight: 1.6,
+              color: stressCallCount > n * 0.3 ? '#f87171' : stressCallCount > n * 0.15 ? '#fbbf24' : '#22c55e',
+            }}>
+            {stressCallCount <= n * 0.15
+              ? `${n ? (100 - (stressCallCount / n * 100)).toFixed(0) : 0}% of your calls show low stress indicators — your agent is handling calls well.`
+              : stressCallCount <= n * 0.3
+              ? `We detected elevated stress signals in ${n ? ((stressCallCount / n) * 100).toFixed(0) : 0}% of calls. Review the flagged calls below for coaching opportunities.`
+              : `We detected elevated stress signals in ${n ? ((stressCallCount / n) * 100).toFixed(0) : 0}% of calls. Review flagged calls — this is a key coaching opportunity.`}
+          </motion.div>
 
-            <div className="drawer-section">
-              <div className="drawer-section-label">Recording</div>
-              <AudioPlayer callId={selectedRow.call_id} />
-            </div>
-
-            <div className="drawer-section">
-              <div className="drawer-section-label">Engagement Score</div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                <div style={{ flex: 1, background: 'var(--surface2)', borderRadius: 6, height: 10, overflow: 'hidden' }}>
-                  <motion.div initial={{ width: 0 }} animate={{ width: `${Math.min(parseFloat(selectedRow.engagement_score || 0), 100)}%` }} transition={{ duration: 0.8, ease: E }}
-                    style={{ height: '100%', background: 'linear-gradient(90deg, var(--accent2), var(--accent))', borderRadius: 6 }}/>
+          <motion.div className="chart-grid-3col" variants={rowStagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-40px' }}>
+            <motion.div className="card" variants={cardIn}>
+              <div className="card-header">
+                <div>
+                  <div className="card-title">Elevated-Pitch Calls</div>
+                  <div className="card-desc">Calls where customer pitch exceeds dataset average by &gt;20% — vocal stress proxy</div>
                 </div>
-                <span style={{ fontFamily: "'DM Mono', monospace", fontSize: 22, fontWeight: 800, color: 'var(--accent)', minWidth: 48 }}>
-                  {parseFloat(selectedRow.engagement_score || 0).toFixed(2)}
-                </span>
+                <span className="tag tag-orange">STRESS</span>
               </div>
-            </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, padding: '20px 0', flexDirection: 'column', gap: 8 }}>
+                <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 56, fontWeight: 800, letterSpacing: '-0.04em', lineHeight: 1,
+                  color: stressCallCount > n * 0.3 ? '#f87171' : stressCallCount > n * 0.15 ? '#fbbf24' : '#22c55e' }}>
+                  {stressCallCount}
+                </div>
+                <div style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted)' }}>
+                  of {n} calls · {n ? ((stressCallCount / n) * 100).toFixed(1) : 0}%
+                </div>
+              </div>
+              <div style={{ padding: '10px 14px', background: 'var(--surface2)', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted2)', lineHeight: 1.6 }}>
+                {stressCallCount > n * 0.3
+                  ? 'Elevated stress detected — identify recurring pain points as a coaching opportunity.'
+                  : stressCallCount > n * 0.15
+                  ? 'Some elevated-pitch calls detected — isolated friction worth reviewing with your agent.'
+                  : 'Low stress signal — your agent is keeping customers calm. Strong performance.'}
+              </div>
+            </motion.div>
 
-            <div className="drawer-section">
-              <div className="drawer-section-label">Talk Time Split</div>
-              {(() => {
-                const a = parseFloat(selectedRow.agent_talk_time_sec) || 0, c = parseFloat(selectedRow.customer_talk_time_sec) || 0, s = parseFloat(selectedRow.total_silence_sec) || 0, t = a + c + s || 1
-                return (
-                  <div className="talk-bars" style={{ gap: 10 }}>
-                    {[['Agent', a, 'bar-agent', 'var(--accent2)'], ['Customer', c, 'bar-customer', 'var(--accent3)'], ['Silence', s, 'bar-silence', 'var(--muted)']].map(([label, sec, cls, color]) => (
-                      <div className="talk-row" key={label}>
-                        <div className="talk-meta">
-                          <span className="talk-role" style={{ color, fontFamily: 'Inter, sans-serif' }}>{label}</span>
-                          <span className="talk-pct">{(sec/t*100).toFixed(1)}% · {sec.toFixed(1)}s</span>
-                        </div>
-                        <div className="bar-track">
-                          <motion.div className={`bar-fill ${cls}`} initial={{ width: 0 }} animate={{ width: `${sec/t*100}%` }} transition={{ duration: 0.7, ease: E }}/>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )
-              })()}
-            </div>
-
-            <div className="drawer-section">
-              <div className="drawer-section-label">Acoustic Signals</div>
-              <div className="drawer-metrics">
+            <motion.div className="card" variants={cardIn}>
+              <div className="card-header">
+                <div>
+                  <div className="card-title">Speaking Rate & Hesitation</div>
+                  <div className="card-desc">Avg words/min and hesitation events per call — signals uncertainty or discomfort</div>
+                </div>
+                <span className="tag tag-purple">RATE</span>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginTop: 16 }}>
                 {[
-                  ['Avg Pitch',      `${parseFloat(selectedRow.avg_pitch_hz || 0).toFixed(1)} Hz`,          'var(--accent2)'],
-                  ['Agent Pitch',    `${parseFloat(selectedRow.agent_avg_pitch_hz || 0).toFixed(1)} Hz`,    'var(--accent2)'],
-                  ['Customer Pitch', `${parseFloat(selectedRow.customer_avg_pitch_hz || 0).toFixed(1)} Hz`, 'var(--accent3)'],
-                  ['Avg Energy',     parseFloat(selectedRow.avg_energy || 0).toFixed(4),                    'var(--accent)'],
-                ].map(([label, value, color]) => (
-                  <div className="drawer-metric-row" key={label}>
-                    <span className="drawer-metric-label">{label}</span>
-                    <span className="drawer-metric-value" style={{ color }}>{value}</span>
+                  { label: 'Avg Speaking Rate', value: avgSpeakingRate > 0 ? `${avgSpeakingRate.toFixed(1)} w/min` : '—', color: 'var(--accent2)' },
+                  { label: 'Avg Hesitations / Call', value: avgHesitations > 0 ? avgHesitations.toFixed(1) : '—', color: avgHesitations > 5 ? 'var(--warn)' : 'var(--accent)' },
+                ].map(({ label, value, color }) => (
+                  <div key={label} style={{ padding: '12px 16px', background: 'var(--surface2)', borderRadius: 8, border: '1px solid var(--border2)' }}>
+                    <div style={{ fontFamily: 'Inter, sans-serif', fontSize: 11, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>{label}</div>
+                    <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 28, fontWeight: 800, color, letterSpacing: '-0.02em' }}>{value}</div>
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
-            <div className="drawer-section">
-              <div className="drawer-section-label">Quality Signals</div>
-              <div className="drawer-metrics">
-                {[
-                  ['Silence Ratio', `${(parseFloat(selectedRow.silence_ratio || 0)*100).toFixed(1)}%`, 'var(--accent3)'],
-                  ['Interruptions', selectedRow.interruption_count ?? '—', 'var(--warn)'],
-                  ['Hesitations',   selectedRow.hesitation_count   ?? '—', 'var(--warn)'],
-                  ['Total Turns',   selectedRow.total_turns        ?? '—', 'var(--muted2)'],
-                ].map(([label, value, color]) => (
-                  <div className="drawer-metric-row" key={label}>
-                    <span className="drawer-metric-label">{label}</span>
-                    <span className="drawer-metric-value" style={{ color }}>{value}</span>
-                  </div>
-                ))}
+            <motion.div className="card" variants={cardIn}>
+              <div className="card-header">
+                <div>
+                  <div className="card-title">Pitch Delta</div>
+                  <div className="card-desc">Customer vs agent pitch gap — wide delta may indicate emotional asymmetry</div>
+                </div>
+                <span className="tag tag-green">F0 DELTA</span>
               </div>
-            </div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 1, padding: '20px 0', flexDirection: 'column', gap: 8 }}>
+                <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 40, fontWeight: 800, letterSpacing: '-0.03em', color: 'var(--accent3)', lineHeight: 1 }}>
+                  {avgCustPitch > 0 && avgAgentPitch > 0 ? `${Math.abs(avgCustPitch - avgAgentPitch).toFixed(1)} Hz` : '—'}
+                </div>
+                <div style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted)' }}>
+                  {avgCustPitch > avgAgentPitch ? 'customer higher' : avgAgentPitch > avgCustPitch ? 'agent higher' : ''}
+                </div>
+              </div>
+              <div style={{ padding: '10px 14px', background: 'var(--surface2)', borderRadius: 8, fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted2)', lineHeight: 1.6 }}>
+                {avgCustPitch > 0 && avgAgentPitch > 0
+                  ? `Agent: ${avgAgentPitch.toFixed(1)} Hz · Customer: ${avgCustPitch.toFixed(1)} Hz. ${Math.abs(avgCustPitch - avgAgentPitch) > 40 ? 'Significant pitch asymmetry — customer may be emotionally elevated.' : 'Pitch levels are closely matched.'}`
+                  : 'Pitch data not yet available for this call set.'}
+              </div>
+            </motion.div>
+          </motion.div>
+        </>
+      )}
 
-            <div className="drawer-section">
-              <div className="drawer-section-label">Call Summary</div>
-              {detailLoad ? <div className="drawer-loading">Loading...</div>
-                : callDetail?.call_summary ? <div className="call-summary-box">{callDetail.call_summary}</div>
-                : <div style={{ color: 'var(--muted)', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>No summary available</div>}
-            </div>
-
-            <div className="drawer-section" style={{ borderBottom: 'none' }}>
-              <div className="drawer-section-label">Transcript</div>
-              {detailLoad ? <div className="drawer-loading">Loading transcript...</div>
-                : callDetail?.transcript?.length > 0
-                  ? (
-                    <div className="transcript-scroll">
-                      {callDetail.transcript.map(t => (
-                        <div key={t.index} className={`tx-turn ${t.role === 'user' ? 'tx-turn-user' : ''}`}>
-                          <span className={`tx-role-tag ${t.role === 'agent' ? 'tx-role-agent' : 'tx-role-user'}`}>{t.role === 'agent' ? 'Agent' : 'Customer'}</span>
-                          <div className="tx-bubble">
-                            {t.content}
-                            {t.emotion && t.emotion !== 'unknown' && (
-                              <span className="emotion-badge" style={{ borderColor: (EMOTION_COLORS[t.emotion] || '#64748b') + '40', color: EMOTION_COLORS[t.emotion] || '#64748b' }}>
-                                {t.emotion}{t.emotion_score != null && <span style={{ opacity: 0.6, fontSize: 9, marginLeft: 3 }}>{Math.round(t.emotion_score * 100)}%</span>}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )
-                  : <div style={{ color: 'var(--muted)', fontSize: 12, fontFamily: 'Inter, sans-serif' }}>No transcript available</div>}
-            </div>
-          </>
-        )}
-      </MotionDrawer>
+      {/* section 10 (Call Records) moved — see Calls page */}
     </div>
   )
 }
+

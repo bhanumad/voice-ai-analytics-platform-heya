@@ -1,6 +1,6 @@
 """
 rag.py  —  Heya AI Voice Analytics
-RAG Conversational Interface — LangChain / Groq / Chroma
+RAG Conversational Interface — LangChain / Groq / pgvector
 
 Zero-hallucination design
 --------------------------
@@ -14,18 +14,14 @@ The LLM never has the opportunity to invent numbers because:
   1. All statistics are injected as a pre-verified block (SQL results).
   2. The system prompt explicitly forbids numbers not in that block.
   3. The model (llama-3.3-70b-versatile) reliably follows strict instructions.
-  4. Chroma similarity_search uses a metadata `filter` at query time —
-     not just a post-retrieval Python check — so wrong-client docs can't
-     even be returned.
+  4. pgvector search is scoped with WHERE client_id = %s at SQL level —
+     wrong-client rows cannot be returned.
 
 Zero cross-data leakage design
 --------------------------------
-  1. Each client has its own Chroma collection: heya_{client_id}
-  2. Every similarity_search call passes filter={"client_id": client_id}
-     — enforced inside ChromaDB, not just in Python.
-  3. A post-retrieval assertion raises an error if any doc slips through
-     with the wrong client_id.
-  4. All SQL queries use explicit WHERE client_id = :cid bindings.
+  1. All SQL queries use explicit WHERE client_id = :cid bindings.
+  2. pgvector similarity search includes WHERE client_id = %s enforced in SQL.
+  3. A post-retrieval check guards against any slippage.
 
 Multi-turn conversation
 -----------------------
@@ -46,9 +42,9 @@ from database import get_db, Call, AudioInsight
 
 # ── Config ────────────────────────────────────────────────────────────────────
 DATABASE_URL      = os.getenv("DATABASE_URL", "")
-GROQ_API_KEY      = os.getenv("GROQ_API_KEY", "")
-USE_LLM           = bool(GROQ_API_KEY)
-MODEL_NAME        = "llama-3.3-70b-versatile"
+CEREBRAS_API_KEY  = os.getenv("CEREBRAS_API_KEY", "")
+USE_LLM           = bool(CEREBRAS_API_KEY)
+MODEL_NAME        = os.getenv("CEREBRAS_MODEL", "gpt-oss-120b")
 MAX_HISTORY_TURNS = 6
 
 CLIENT_NAMES = {
@@ -63,6 +59,16 @@ CLIENT_NAMES = {
 EMBEDDING_DIMS = 768
 OLLAMA_BASE    = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 
+def check_ollama_health() -> bool:
+    """Return True if Ollama is reachable, False otherwise."""
+    try:
+        import requests as _req
+        r = _req.get(f"{OLLAMA_BASE}/api/tags", timeout=3)
+        return r.status_code == 200
+    except Exception:
+        return False
+
+
 def get_embeddings():
     from langchain_ollama import OllamaEmbeddings
     return OllamaEmbeddings(
@@ -72,18 +78,22 @@ def get_embeddings():
 
 
 # ── LLM ───────────────────────────────────────────────────────────────────────
-def get_llm():
-    if not GROQ_API_KEY:
-        raise ValueError("GROQ_API_KEY missing — add it to backend/.env")
-    from langchain_groq import ChatGroq
-    return ChatGroq(
-        model           = MODEL_NAME,
-        temperature     = 0,
-        api_key         = GROQ_API_KEY,
-        request_timeout = 60,    # seconds — default was too short for large prompts
-        max_retries     = 2,     # retry once on transient connection errors
-        max_tokens      = 1024,  # cap response length — keeps latency predictable
+def _call_llm(prompt: str) -> str:
+    """Call Cerebras via the OpenAI-compatible SDK — no LangChain wrapper needed."""
+    if not CEREBRAS_API_KEY:
+        raise ValueError("CEREBRAS_API_KEY missing — add it to backend/.env")
+    from openai import OpenAI
+    client = OpenAI(
+        api_key  = CEREBRAS_API_KEY,
+        base_url = "https://api.cerebras.ai/v1",
     )
+    resp = client.chat.completions.create(
+        model       = MODEL_NAME,
+        messages    = [{"role": "user", "content": prompt}],
+        temperature = 0,
+        max_tokens  = 1024,
+    )
+    return resp.choices[0].message.content
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -167,6 +177,30 @@ def build_stats_context(client_id: str) -> str:
         except Exception:
             recent = []
 
+        # Agent performance breakdown (calls ⟶ agents + audio_insights join)
+        try:
+            agent_perf = db.execute(sql_text("""
+                SELECT
+                    a.persona_name,
+                    a.agent_role,
+                    a.direction,
+                    COUNT(c.id)                                           AS total_calls,
+                    ROUND(AVG(ai.engagement_score)::numeric, 1)           AS avg_eng,
+                    ROUND(AVG(ai.hesitation_count)::numeric, 1)           AS avg_hes,
+                    COUNT(CASE WHEN c.call_successful = TRUE  THEN 1 END) AS successful,
+                    COUNT(CASE WHEN c.call_successful = FALSE THEN 1 END) AS failed
+                FROM agents a
+                JOIN calls c ON c.agent_id = a.id
+                LEFT JOIN audio_insights ai ON ai.call_id = c.id
+                WHERE a.client_id = :cid
+                  AND a.agent_role != 'test'
+                  AND a.persona_name IS NOT NULL
+                GROUP BY a.persona_name, a.agent_role, a.direction
+                ORDER BY a.persona_name, a.direction
+            """), {"cid": client_id}).fetchall()
+        except Exception:
+            agent_perf = []
+
     lines = [
         f"DATA BOUNDARY: The following data is EXCLUSIVELY for {client_name} ({client_id}).",
         f"No data from any other organisation is present.",
@@ -245,6 +279,43 @@ def build_stats_context(client_id: str) -> str:
         lines += ["", "RECENT CALL SUMMARIES (most recent first):"]
         for c in recent:
             lines.append(f"  [{c.id}] sentiment={c.user_sentiment}, successful={c.call_successful}: {(c.call_summary or '').strip()[:250]}")
+
+    if agent_perf:
+        lines += ["", "AGENT PERFORMANCE BREAKDOWN (agents × calls × audio_insights):"]
+        persona_groups: dict = {}
+        for r in agent_perf:
+            pname = r.persona_name
+            if pname not in persona_groups:
+                persona_groups[pname] = []
+            persona_groups[pname].append(r)
+
+        for persona, variants in persona_groups.items():
+            total_all = sum(r.total_calls or 0 for r in variants)
+            suc_all   = sum(r.successful   or 0 for r in variants)
+            suc_pct   = round(suc_all / (total_all or 1) * 100, 1)
+            role_lbl  = (variants[0].agent_role or "").replace("_", " ").title()
+            avg_eng   = round(
+                sum(float(r.avg_eng or 0) * (r.total_calls or 0) for r in variants) / (total_all or 1), 1
+            )
+            avg_hes   = round(
+                sum(float(r.avg_hes or 0) * (r.total_calls or 0) for r in variants) / (total_all or 1), 1
+            )
+            if len(variants) == 1:
+                r = variants[0]
+                lines.append(
+                    f"  {persona} ({role_lbl}, {r.direction}): "
+                    f"{total_all} calls | {suc_pct}% success | engagement avg {avg_eng} | hesitations avg {avg_hes}/call"
+                )
+            else:
+                lines.append(
+                    f"  {persona} ({role_lbl}, inbound+outbound combined): "
+                    f"{total_all} calls | {suc_pct}% combined success | engagement avg {avg_eng} | hesitations avg {avg_hes}/call"
+                )
+                for r in variants:
+                    sub_pct = round((r.successful or 0) / (r.total_calls or 1) * 100, 1)
+                    lines.append(
+                        f"    {r.direction}: {r.total_calls} calls | {sub_pct}% success | engagement avg {r.avg_eng or 0}"
+                    )
 
     lines += ["", f"=== END OF VERIFIED DATA FOR {client_name.upper()} ==="]
     return "\n".join(lines)
@@ -363,6 +434,182 @@ def build_documents_from_db(client_id: str) -> list[Document]:
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# AGENT PROFILE DOCUMENTS
+# ═══════════════════════════════════════════════════════════════════════════════
+def build_agent_documents(client_id: str) -> list[Document]:
+    """
+    Build one Document per agent row (FK-safe for agent_embeddings.agent_id).
+    For personas with inbound + outbound variants (Sarah, Julia) each document
+    contains the combined persona stats PLUS direction-specific detail so the
+    LLM gets the full picture regardless of which variant is retrieved.
+    Returns [] if the agents table has no persona_name data yet (run migration first).
+    """
+    client_name = CLIENT_NAMES.get(client_id, client_id)
+
+    with get_db() as db:
+        # Per-agent-row stats (one row per agents.id)
+        rows = db.execute(sql_text("""
+            SELECT
+                a.id                                                        AS agent_db_id,
+                a.persona_name,
+                a.agent_role,
+                a.direction,
+                a.description,
+                COUNT(c.id)                                                 AS total_calls,
+                ROUND(AVG(ai.engagement_score)::numeric, 1)                 AS avg_eng,
+                ROUND(AVG(ai.hesitation_count)::numeric, 1)                 AS avg_hes,
+                ROUND(AVG(ai.interruption_count)::numeric, 1)               AS avg_ints,
+                ROUND(AVG(ai.silence_ratio)::numeric, 3)                    AS avg_silence,
+                COUNT(CASE WHEN c.call_successful = TRUE  THEN 1 END)       AS successful,
+                COUNT(CASE WHEN c.call_successful = FALSE THEN 1 END)       AS failed,
+                ROUND(AVG(ai.agent_talk_time_sec)::numeric, 1)              AS agent_talk,
+                ROUND(AVG(ai.customer_talk_time_sec)::numeric, 1)           AS cust_talk
+            FROM agents a
+            JOIN calls c ON c.agent_id = a.id
+            LEFT JOIN audio_insights ai ON ai.call_id = c.id
+            WHERE a.client_id = :cid
+              AND a.agent_role != 'test'
+              AND a.persona_name IS NOT NULL
+            GROUP BY a.id, a.persona_name, a.agent_role, a.direction, a.description
+            ORDER BY a.persona_name, a.direction
+        """), {"cid": client_id}).fetchall()
+
+        # Combined stats per persona (for cross-direction context)
+        combined = db.execute(sql_text("""
+            SELECT
+                a.persona_name,
+                a.agent_role,
+                COUNT(c.id)                                                 AS total_calls,
+                ROUND(AVG(ai.engagement_score)::numeric, 1)                 AS avg_eng,
+                ROUND(AVG(ai.hesitation_count)::numeric, 1)                 AS avg_hes,
+                COUNT(CASE WHEN c.call_successful = TRUE  THEN 1 END)       AS successful
+            FROM agents a
+            JOIN calls c ON c.agent_id = a.id
+            LEFT JOIN audio_insights ai ON ai.call_id = c.id
+            WHERE a.client_id = :cid
+              AND a.agent_role != 'test'
+              AND a.persona_name IS NOT NULL
+            GROUP BY a.persona_name, a.agent_role
+        """), {"cid": client_id}).fetchall()
+
+        data_rows    = [dict(r._mapping) for r in rows]
+        combined_map = {r.persona_name: dict(r._mapping) for r in combined}
+
+    if not data_rows:
+        print(f"  No agent profile data for '{client_id}' — agent documents skipped (run migrate_agent_profiles.sql first)")
+        return []
+
+    _role_ctx = {
+        "concierge":          "handles guest check-in, booking inquiries, access codes, and emergency escalation",
+        "receptionist":       "handles all inbound calls — inquiries, case updates, and routing to team members",
+        "at_fault_collector": "contacts at-fault drivers to collect insurance details and accident accounts",
+        "follow_up_emailer":  "follows up with clients to confirm they have signed their Welcome Pack engagement documents",
+    }
+
+    # Group by persona to know which have multiple directions
+    persona_map: dict = {}
+    for r in data_rows:
+        pname = r["persona_name"]
+        if pname not in persona_map:
+            persona_map[pname] = []
+        persona_map[pname].append(r)
+
+    documents = []
+
+    for r in data_rows:
+        persona     = r["persona_name"]
+        total       = r["total_calls"] or 0
+        suc         = r["successful"] or 0
+        fail        = r["failed"] or 0
+        suc_pct     = round(suc / (total or 1) * 100, 1)
+        avg_eng     = float(r["avg_eng"] or 0)
+        avg_hes     = float(r["avg_hes"] or 0)
+        avg_ints    = float(r["avg_ints"] or 0)
+        avg_silence = float(r["avg_silence"] or 0)
+        agent_talk  = float(r["agent_talk"] or 0)
+        cust_talk   = float(r["cust_talk"] or 0)
+        role        = r["agent_role"]
+        direction   = r["direction"]
+        description = r["description"] or ""
+        role_ctx    = _role_ctx.get(role, role.replace("_", " "))
+        role_lbl    = role.replace("_", " ").title()
+
+        comb        = combined_map.get(persona, {})
+        comb_total  = comb.get("total_calls") or total
+        comb_suc    = comb.get("successful") or suc
+        comb_pct    = round(comb_suc / (comb_total or 1) * 100, 1)
+
+        siblings    = persona_map.get(persona, [])
+        is_multi    = len(siblings) > 1
+
+        # ── Prose header ─────────────────────────────────────────────────────
+        if is_multi:
+            prose = (
+                f"Agent Profile: {persona} — {client_name} {role_lbl} ({direction} variant). "
+                f"{persona} {role_ctx}. "
+                f"Overall combined performance across all call directions "
+                f"({comb_total} total calls): {comb_pct}% combined success rate. "
+            )
+        else:
+            prose = (
+                f"Agent Profile: {persona} — {client_name} {role_lbl} ({direction} calls). "
+                f"{persona} {role_ctx}. "
+            )
+
+        # ── This direction's stats ────────────────────────────────────────────
+        prose += (
+            f"This {direction} variant: {total} calls, {suc_pct}% success rate "
+            f"({suc} successful, {fail} unsuccessful). "
+            f"Average engagement score: {avg_eng}/100. "
+            f"Hesitations per call: {avg_hes}"
+        )
+        if avg_hes > 10:
+            prose += " (elevated — may reflect complex or sensitive call content). "
+        elif avg_hes < 4:
+            prose += " (very low — smooth confident delivery). "
+        else:
+            prose += " (moderate). "
+
+        prose += (
+            f"Interruptions per call: {avg_ints}. "
+            f"Silence: {round(avg_silence * 100, 1)}% of call duration. "
+            f"Agent speaks avg {agent_talk}s, customer speaks avg {cust_talk}s per call. "
+        )
+
+        # ── Cross-direction comparison for multi-direction personas ──────────
+        if is_multi:
+            other = next(
+                (s for s in siblings if s["agent_db_id"] != r["agent_db_id"]), None
+            )
+            if other:
+                other_pct = round((other["successful"] or 0) / (other["total_calls"] or 1) * 100, 1)
+                prose += (
+                    f"The {other['direction']} variant has "
+                    f"{other['total_calls']} calls at {other_pct}% success rate for comparison. "
+                )
+
+        if description:
+            prose += f"Full agent purpose: {description}"
+
+        documents.append(Document(
+            page_content = prose.strip(),
+            metadata     = {
+                "doc_type":     "agent_profile",
+                "agent_id":     r["agent_db_id"],
+                "persona_name": persona,
+                "agent_role":   role,
+                "direction":    direction,
+                "client_id":    client_id,
+                "total_calls":  total,
+                "success_rate": suc_pct,
+            }
+        ))
+
+    print(f"  Built {len(documents)} agent profile document(s) for '{client_id}'")
+    return documents
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # PGVECTOR STORE
 # ═══════════════════════════════════════════════════════════════════════════════
 def _pg_conn():
@@ -373,24 +620,72 @@ def _pg_conn():
     return conn
 
 
+def _ensure_agent_embeddings_table():
+    """
+    Create agent_embeddings table + indexes if they don't exist.
+    Safe to call on every rebuild — all DDL uses IF NOT EXISTS.
+    Uses vector(768) to match the nomic-embed-text model used for call_embeddings.
+    """
+    conn = _pg_conn()
+    cur  = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS agent_embeddings (
+            id          BIGSERIAL    PRIMARY KEY,
+            agent_id    TEXT         NOT NULL REFERENCES agents(id) ON DELETE CASCADE,
+            client_id   TEXT         NOT NULL,
+            content     TEXT,
+            embedding   vector(768),
+            metadata    JSONB        DEFAULT '{}',
+            created_at  TIMESTAMPTZ  DEFAULT NOW()
+        )
+    """)
+    cur.execute(
+        "CREATE INDEX IF NOT EXISTS idx_ae_client ON agent_embeddings (client_id)"
+    )
+    cur.execute("""
+        CREATE INDEX IF NOT EXISTS idx_ae_hnsw
+            ON agent_embeddings
+            USING hnsw (embedding vector_cosine_ops)
+            WITH (m = 16, ef_construction = 64)
+    """)
+    conn.commit()
+    cur.close()
+    conn.close()
+
+
 def build_vector_store(client_id: str, **_kwargs):
-    """Embed all calls for a client into the call_embeddings PostgreSQL table."""
+    """
+    Embed all calls AND agent profiles for a client into PostgreSQL.
+      · call_documents  → call_embeddings   (FK to calls.id)
+      · agent_documents → agent_embeddings  (FK to agents.id, separate table)
+    Both tables are searched by _secure_semantic_search().
+    """
     print(f"\nBuilding pgvector store for: {client_id}")
+    if not check_ollama_health():
+        raise RuntimeError(
+            "Ollama is not running. Start it with:\n"
+            "  C:\\Users\\Bhanu\\AppData\\Local\\Programs\\Ollama\\ollama.exe serve\n"
+            "Then retry the embed request."
+        )
     embeddings = get_embeddings()
-    documents  = build_documents_from_db(client_id)
-    if not documents:
-        raise ValueError(f"No documents for '{client_id}'. Run pipeline first.")
+
+    call_documents  = build_documents_from_db(client_id)
+    agent_documents = build_agent_documents(client_id)
+
+    if not call_documents:
+        raise ValueError(f"No call documents for '{client_id}'. Run pipeline first.")
+
+    # Ensure agent_embeddings table exists before inserting
+    _ensure_agent_embeddings_table()
 
     conn = _pg_conn()
     cur  = conn.cursor()
 
-    # Clear existing embeddings for this client so rebuild is idempotent
+    # ── Call documents → call_embeddings ─────────────────────────────────────
     cur.execute("DELETE FROM call_embeddings WHERE client_id = %s", (client_id,))
+    call_vectors = embeddings.embed_documents([d.page_content for d in call_documents])
 
-    texts      = [d.page_content for d in documents]
-    vectors    = embeddings.embed_documents(texts)   # single batched API call
-
-    for doc, vec in zip(documents, vectors):
+    for doc, vec in zip(call_documents, call_vectors):
         cur.execute(
             """
             INSERT INTO call_embeddings (call_id, client_id, content, embedding, metadata)
@@ -405,10 +700,33 @@ def build_vector_store(client_id: str, **_kwargs):
             ),
         )
 
+    # ── Agent profile documents → agent_embeddings ───────────────────────────
+    if agent_documents:
+        cur.execute("DELETE FROM agent_embeddings WHERE client_id = %s", (client_id,))
+        agent_vectors = embeddings.embed_documents([d.page_content for d in agent_documents])
+
+        for doc, vec in zip(agent_documents, agent_vectors):
+            cur.execute(
+                """
+                INSERT INTO agent_embeddings (agent_id, client_id, content, embedding, metadata)
+                VALUES (%s, %s, %s, %s, %s::jsonb)
+                """,
+                (
+                    doc.metadata.get("agent_id"),
+                    client_id,
+                    doc.page_content,
+                    vec,
+                    __import__("json").dumps(doc.metadata),
+                ),
+            )
+
     conn.commit()
     cur.close()
     conn.close()
-    print(f"  {len(documents)} call(s) embedded into PostgreSQL call_embeddings")
+    print(
+        f"  {len(call_documents)} call docs + {len(agent_documents)} agent profile docs "
+        f"embedded into PostgreSQL"
+    )
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -562,8 +880,11 @@ def _direct_sql_answer(question: str, client_id: str) -> str | None:
             insight = ai_q().count()
             return f"You have {total} total calls. {insight} of these have been fully processed with audio insights."
 
-        # Success rate
-        if any(k in q for k in ["success rate", "how many successful", "successful calls", "call success"]):
+        # Success rate — skip if this is an agent-comparison question (handled below)
+        _AGENT_Q = {"which agent", "best agent", "worst agent", "compare agent", "all agents",
+                    "agent performance", "agent breakdown", "agent comparison", "agent ranking"}
+        if any(k in q for k in ["success rate", "how many successful", "successful calls", "call success"]) \
+                and not any(k in q for k in _AGENT_Q):
             total   = c_q().count()
             success = c_q().filter(Call.call_successful == True).count()
             fail    = c_q().filter(Call.call_successful == False).count()
@@ -635,6 +956,227 @@ def _direct_sql_answer(question: str, client_id: str) -> str | None:
                 return "Busiest hours: " + ", ".join(parts) + "."
             return "No timestamp data."
 
+        # Most recent / last call  (with audio insights + agent)
+        if any(k in q for k in ["last call", "most recent call", "latest call", "most recent",
+                                  "newest call", "when did i receive", "when was the last",
+                                  "when was my last", "recent call"]):
+            from datetime import datetime
+            row = db.execute(sql_text("""
+                SELECT c.id, c.start_timstamp, c.direction, c.call_successful,
+                       c.user_sentiment, c.duration_ms, c.call_summary,
+                       a.persona_name   AS agent_name,
+                       a.agent_role,
+                       ai.engagement_score, ai.silence_ratio, ai.hesitation_count,
+                       ai.interruption_count, ai.conversation_flow, ai.sentiment_trajectory,
+                       ai.agent_talk_time_sec, ai.customer_talk_time_sec
+                FROM calls c
+                LEFT JOIN agents a ON c.agent_id = a.id
+                LEFT JOIN audio_insights ai ON c.id = ai.call_id
+                WHERE c.client_id=:cid AND c.start_timstamp IS NOT NULL AND c.start_timstamp > 0
+                ORDER BY c.start_timstamp DESC
+                LIMIT 1
+            """), {"cid": client_id}).fetchone()
+            if row:
+                dt      = datetime.fromtimestamp(row.start_timstamp / 1000)
+                dt_str  = dt.strftime("%d %B %Y at %I:%M %p")
+                dur_s   = round(float(row.duration_ms or 0) / 1000, 1)
+                outcome = "successful" if row.call_successful else "unsuccessful"
+                agent_s = ""
+                if row.agent_name:
+                    role_s  = (row.agent_role or "").replace("_", " ").title()
+                    agent_s = f" Handled by: {row.agent_name} ({role_s})."
+                base = (
+                    f"Your most recent call was received on {dt_str}. "
+                    f"Call ID: {row.id}. Direction: {row.direction or 'unknown'}. "
+                    f"Outcome: {outcome}. Customer sentiment: {row.user_sentiment or 'unknown'}. "
+                    f"Duration: {dur_s}s.{agent_s}"
+                )
+                wants_insights = any(k in q for k in [
+                    "insight", "detail", "audio", "engagement", "silence",
+                    "hesitation", "interruption", "flow", "trajectory", "score",
+                ])
+                if wants_insights and row.engagement_score is not None:
+                    eng     = float(row.engagement_score)
+                    sil     = round(float(row.silence_ratio or 0) * 100, 1)
+                    hes     = int(row.hesitation_count or 0)
+                    ints    = int(row.interruption_count or 0)
+                    flow    = row.conversation_flow or "unknown"
+                    traj    = row.sentiment_trajectory or "unknown"
+                    a_talk  = round(float(row.agent_talk_time_sec or 0), 1)
+                    c_talk  = round(float(row.customer_talk_time_sec or 0), 1)
+                    summary = (row.call_summary or "").strip()
+                    base += (
+                        f"\n\nAudio Insights:"
+                        f"\n  Engagement score: {eng:.1f}/100"
+                        f"\n  Conversation flow: {flow.capitalize()}"
+                        f"\n  Sentiment trajectory: {traj.capitalize()}"
+                        f"\n  Silence: {sil}% of call"
+                        f"\n  Hesitations: {hes}"
+                        f"\n  Interruptions: {ints}"
+                        f"\n  Agent talk time: {a_talk}s | Customer talk time: {c_talk}s"
+                    )
+                    if summary:
+                        base += f"\n  Summary: {summary[:300]}"
+                return base
+            return "No calls with timestamp data found."
+
+        # ── "Which agent attended/handled the most recent call?" ─────────────────
+        _RECENT_AGENT_Q = (
+            any(k in q for k in ["attended", "handled the last", "handled the most recent",
+                                   "took the last", "took the most recent",
+                                   "for the last call", "for the most recent call",
+                                   "agent for the recent", "who was on the"]) or
+            (any(k in q for k in ["which agent", "who"]) and
+             any(k in q for k in ["last call", "most recent call", "latest call", "recent call"]))
+        )
+        if _RECENT_AGENT_Q:
+            from datetime import datetime
+            row = db.execute(sql_text("""
+                SELECT c.id, c.start_timstamp, c.direction, c.call_successful,
+                       a.persona_name AS agent_name, a.agent_role
+                FROM calls c
+                LEFT JOIN agents a ON c.agent_id = a.id
+                WHERE c.client_id=:cid AND c.start_timstamp IS NOT NULL AND c.start_timstamp > 0
+                ORDER BY c.start_timstamp DESC
+                LIMIT 1
+            """), {"cid": client_id}).fetchone()
+            if row:
+                dt     = datetime.fromtimestamp(row.start_timstamp / 1000)
+                dt_str = dt.strftime("%d %B %Y at %I:%M %p")
+                if row.agent_name:
+                    role_s = (row.agent_role or "").replace("_", " ").title()
+                    return (
+                        f"The most recent call (received {dt_str}, Call ID: {row.id}) "
+                        f"was handled by {row.agent_name} ({role_s})."
+                    )
+                return (
+                    f"The most recent call (received {dt_str}, Call ID: {row.id}) "
+                    f"has no agent assigned in the database."
+                )
+
+        # ── Agent name / persona fast-paths (calls ⟶ agents + audio_insights) ──
+        # Detects agent persona names and role keywords — returns exact SQL answers.
+        _AGENT_NAMES = {
+            "sasha":              "Sasha",
+            "justine":            "Justine",
+            "sarah":              "Sarah",
+            "julia":              "Julia",
+            "at fault driver":    "Sarah",
+            "at-fault driver":    "Sarah",
+            "welcome pack":       "Julia",
+            "follow-up emailer":  "Julia",
+            "follow up emailer":  "Julia",
+            "concierge":          "Sasha",
+            "artel agent":        "Sasha",
+            "mvaa receptionist":  "Justine",
+        }
+        _COMPARE_KEYS = [
+            "which agent", "best agent", "worst agent", "compare agent",
+            "all agents", "agent performance", "agent breakdown",
+            "agent comparison", "agent ranking", "agents performing",
+            "agent summary", "how are agents",
+        ]
+
+        detected_persona = None
+        for kw, pname in _AGENT_NAMES.items():
+            if kw in q:
+                detected_persona = pname
+                break
+
+        wants_compare = any(k in q for k in _COMPARE_KEYS)
+        # "Why / explain / reason" questions need LLM reasoning — let them fall through
+        wants_explanation = any(k in q for k in [
+            "why", "reason", "cause", "explain", "what is causing",
+            "how can", "how should", "what should", "improve", "suggest",
+        ])
+
+        if detected_persona and not wants_compare and not wants_explanation:
+            # Single-persona stats — aggregates inbound+outbound for Sarah & Julia
+            p_rows = db.execute(sql_text("""
+                SELECT
+                    a.persona_name, a.agent_role, a.direction,
+                    COUNT(c.id)                                             AS total_calls,
+                    ROUND(AVG(ai.engagement_score)::numeric, 1)             AS avg_eng,
+                    ROUND(AVG(ai.hesitation_count)::numeric, 1)             AS avg_hes,
+                    ROUND(AVG(ai.interruption_count)::numeric, 1)           AS avg_ints,
+                    ROUND(AVG(ai.silence_ratio) * 100, 1)                   AS silence_pct,
+                    COUNT(CASE WHEN c.call_successful = TRUE  THEN 1 END)   AS successful,
+                    COUNT(CASE WHEN c.call_successful = FALSE THEN 1 END)   AS failed,
+                    ROUND(AVG(ai.agent_talk_time_sec)::numeric, 1)          AS agent_talk,
+                    ROUND(AVG(ai.customer_talk_time_sec)::numeric, 1)       AS cust_talk
+                FROM agents a
+                JOIN calls c ON c.agent_id = a.id
+                LEFT JOIN audio_insights ai ON ai.call_id = c.id
+                WHERE a.client_id = :cid AND a.persona_name = :persona
+                GROUP BY a.persona_name, a.agent_role, a.direction
+                ORDER BY a.direction
+            """), {"cid": client_id, "persona": detected_persona}).fetchall()
+
+            if not p_rows:
+                return f"No data found for agent '{detected_persona}' in your account."
+
+            total_calls = sum(r.total_calls or 0 for r in p_rows)
+            total_suc   = sum(r.successful   or 0 for r in p_rows)
+            suc_pct     = round(total_suc / (total_calls or 1) * 100, 1)
+            avg_eng     = round(
+                sum(float(r.avg_eng or 0) * (r.total_calls or 0) for r in p_rows)
+                / (total_calls or 1), 1
+            )
+            avg_hes     = round(
+                sum(float(r.avg_hes or 0) * (r.total_calls or 0) for r in p_rows)
+                / (total_calls or 1), 1
+            )
+            role_lbl    = (p_rows[0].agent_role or "").replace("_", " ").title()
+
+            out = (
+                f"{detected_persona} ({role_lbl}): {total_calls} total calls, "
+                f"{suc_pct}% success rate ({total_suc} successful). "
+                f"Average engagement: {avg_eng}/100. Average hesitations: {avg_hes}/call."
+            )
+            if len(p_rows) > 1:
+                parts = []
+                for r in p_rows:
+                    sub_pct = round((r.successful or 0) / (r.total_calls or 1) * 100, 1)
+                    parts.append(
+                        f"{r.direction} — {r.total_calls} calls ({sub_pct}% success, eng avg {r.avg_eng})"
+                    )
+                out += " Direction breakdown: " + " | ".join(parts) + "."
+            return out
+
+        if wants_compare:
+            # All agents ranked by success rate
+            a_rows = db.execute(sql_text("""
+                SELECT
+                    a.persona_name, a.agent_role,
+                    COUNT(c.id)                                             AS total_calls,
+                    ROUND(AVG(ai.engagement_score)::numeric, 1)             AS avg_eng,
+                    ROUND(AVG(ai.hesitation_count)::numeric, 1)             AS avg_hes,
+                    COUNT(CASE WHEN c.call_successful = TRUE  THEN 1 END)   AS successful
+                FROM agents a
+                JOIN calls c ON c.agent_id = a.id
+                LEFT JOIN audio_insights ai ON ai.call_id = c.id
+                WHERE a.client_id = :cid
+                  AND a.agent_role != 'test'
+                  AND a.persona_name IS NOT NULL
+                GROUP BY a.persona_name, a.agent_role
+                ORDER BY (COUNT(CASE WHEN c.call_successful = TRUE THEN 1 END)::float
+                          / NULLIF(COUNT(c.id), 0)) DESC
+            """), {"cid": client_id}).fetchall()
+
+            if not a_rows:
+                return "No agent data found for your account."
+
+            parts = []
+            for r in a_rows:
+                sp   = round((r.successful or 0) / (r.total_calls or 1) * 100, 1)
+                rlbl = (r.agent_role or "").replace("_", " ").title()
+                parts.append(
+                    f"  {r.persona_name} ({rlbl}): {r.total_calls} calls, "
+                    f"{sp}% success, engagement avg {r.avg_eng or 0}, "
+                    f"hesitations avg {r.avg_hes or 0}/call"
+                )
+            return "Agent performance comparison (ranked by success rate):\n" + "\n".join(parts)
+
     return None
 
 
@@ -676,6 +1218,9 @@ def _secure_semantic_search(question: str, client_id: str, **_kwargs) -> tuple[s
 
     Returns (context_text, [call_ids]) or ("", []) if unavailable.
     """
+    if not check_ollama_health():
+        print("[RAG] Ollama not reachable — skipping semantic search, using stats-only mode")
+        return "", []
     try:
         embeddings = get_embeddings()
         queries    = _expand_query(question)
@@ -701,6 +1246,26 @@ def _secure_semantic_search(question: str, client_id: str, **_kwargs) -> tuple[s
                     seen[call_id] = content
             if len(seen) >= 12:
                 break
+
+        # Also search agent_embeddings for agent profile documents.
+        # One pass with the raw question is enough — agent profiles are few and distinct.
+        try:
+            vec_q = embeddings.embed_query(question)
+            cur.execute(
+                """
+                SELECT 'agent:' || agent_id AS doc_id, content
+                FROM   agent_embeddings
+                WHERE  client_id = %s
+                ORDER  BY embedding <=> %s::vector
+                LIMIT  3
+                """,
+                (client_id, vec_q),
+            )
+            for doc_id, content in cur.fetchall():
+                if doc_id and doc_id not in seen:
+                    seen[doc_id] = content
+        except Exception as e:
+            print(f"[RAG] agent_embeddings search skipped: {e}")
 
         cur.close()
         conn.close()
@@ -760,9 +1325,18 @@ STRICT RULES — MUST FOLLOW WITHOUT EXCEPTION:
 1. Answer ONLY using numbers and facts from [VERIFIED STATISTICS] or [CALL RECORDS].
 2. NEVER write a number not present in the provided data.
 3. NEVER reference a call ID not listed in [CALL RECORDS].
-4. NEVER speculate or extrapolate beyond what the data explicitly states.
-5. If the question cannot be answered from the data, say exactly:
-   "I don't have enough data to answer that. I can tell you about: [list what you DO have]"
+4. NEVER invent metrics. Only use: success rate, engagement score, hesitation count,
+   silence ratio, interruption count, talk times, sentiment, flow, trajectory, call counts.
+5. INTERPRETATION — translate everyday language to available data before answering:
+   - "angry / frustrated / upset"  → negative sentiment + deteriorating trajectory + low engagement
+   - "happy / satisfied"           → positive sentiment + improving trajectory + high engagement
+   - "worst call"                  → lowest engagement + poor flow + unsuccessful
+   - "best call"                   → highest engagement + smooth flow + successful
+   - "most silent"                 → highest silence ratio
+   - "chaotic / most interrupted"  → highest interruption count
+   Use whatever data exists to give the closest meaningful answer.
+6. Only say "I don't have enough data" if the question asks for a metric that genuinely
+   does not exist in the schema (e.g. "revenue", "NPS score", "call recording").
 
 CONVERSATION MEMORY RULES:
 6. [CONVERSATION HISTORY] contains the full chat so far — use it to answer follow-up questions.
@@ -803,7 +1377,26 @@ def query(question: str, client_id: str,
 
     is_followup = bool(history) and _is_followup(question)
 
-    # ── 1. SQL fast-path — skip for follow-ups (needs LLM + conversation context)
+    # ── 1. Text-to-SQL — primary path for all structured/analytical questions ──
+    # Skipped for follow-ups (need conversation context) and qualitative questions.
+    _QUALITATIVE_SIGNALS = [
+        "why", "explain", "reason", "what happened", "tell me about",
+        "describe", "what went wrong", "how did", "what caused",
+        "give me insight", "walk me through", "what can you tell",
+    ]
+    _wants_qualitative = any(k in question.lower() for k in _QUALITATIVE_SIGNALS)
+
+    if not is_followup and not _wants_qualitative:
+        try:
+            import text_to_sql
+            t2s = text_to_sql.answer(question, client_id)
+            if t2s:
+                print(f"[RAG] Text-to-SQL hit")
+                return t2s
+        except Exception as _e:
+            print(f"[RAG] Text-to-SQL error, falling through: {_e}")
+
+    # ── 2. SQL fast-path — simple keyword-matched queries (fast, no LLM) ─────
     if not is_followup:
         direct = _direct_sql_answer(question, client_id)
         if direct:
@@ -832,7 +1425,7 @@ def query(question: str, client_id: str,
     if not USE_LLM:
         return {
             "question":   question,
-            "answer":     f"Add GROQ_API_KEY to backend/.env for AI answers.\n\n{stats_ctx}",
+            "answer":     f"Add CEREBRAS_API_KEY to backend/.env for AI answers.\n\n{stats_ctx}",
             "route":      "no_llm",
             "confidence": "VERIFIED",
             "sources":    sources,
@@ -866,9 +1459,7 @@ def query(question: str, client_id: str,
 
     # ── 6. LLM generation ────────────────────────────────────────────────────
     try:
-        from langchain_core.output_parsers import StrOutputParser
-        llm    = get_llm()
-        answer = (llm | StrOutputParser()).invoke(full_prompt)
+        answer = _call_llm(full_prompt)
     except Exception as e:
         return {
             "question":   question,

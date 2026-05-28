@@ -10,6 +10,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
   padding: 32px 0 40px;
   border-bottom: 1px solid var(--border2);
   margin-bottom: 40px;
@@ -301,7 +303,7 @@ header {
 
 /* ── Chart wrap ── */
 .chart-wrap {
-  height: 200px;
+  /* height is controlled by each ResponsiveContainer's height prop */
 }
 
 /* ── Engagement Gauge ── */
@@ -520,10 +522,12 @@ header {
 .table-wrap {
   overflow-x: auto;
   margin-top: 16px;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
   width: 100%;
+  min-width: 1060px;
   border-collapse: collapse;
   font-size: 12px;
 }
@@ -710,6 +714,8 @@ tr:hover td { background: var(--surface2); }
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 28px;
 }
 

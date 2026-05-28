@@ -1,1 +1,1 @@
-SELECT * FROM calls;
+SELECT * FROM agents;

@@ -166,6 +166,12 @@ def export_report(
     avg_eng  = round(sum(r.get("engagement_score", 0) for r in insights) / (n or 1), 1)
     avg_sil  = round(sum(r.get("silence_ratio",   0) for r in insights) / (n or 1) * 100, 1)
 
+    # Engagement benchmark — 62.0 is the Voice AI industry baseline
+    BENCHMARK_SCORE = 62.0
+    eng_delta       = round(avg_eng - BENCHMARK_SCORE, 1)
+    benchmark_label = f"{abs(eng_delta)} pts above industry baseline" if eng_delta >= 0 else f"{abs(eng_delta)} pts below industry baseline"
+    benchmark_color = "#22c55e" if eng_delta >= 0 else "#f97316"
+
     flow_counts = {"smooth": 0, "moderate": 0, "poor": 0}
     traj_counts = {"improving": 0, "stable": 0, "deteriorating": 0}
     for r in insights:
@@ -391,7 +397,8 @@ def export_report(
       <div class="kpi-card">
         <div class="kpi-label">Avg Engagement</div>
         <div class="kpi-value" style="color:{eng_color(avg_eng)};">{avg_eng}</div>
-        <div class="kpi-sub">out of 100</div>
+        <div class="kpi-sub" style="color:{benchmark_color};">{benchmark_label}</div>
+        <div class="kpi-sub" style="color:#94a3b8;font-size:9px;">vs. Voice AI industry baseline (62.0)</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Avg Call Length</div>

@@ -5,7 +5,9 @@ import { useAuth } from '../context/AuthContext'
 import api from '../api/apiClient'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
-  Tooltip, ResponsiveContainer, Cell, Legend,
+  Tooltip, ResponsiveContainer, Cell, Legend, ReferenceLine,
+  LineChart, Line, AreaChart, Area,
+  PieChart, Pie, RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
 } from 'recharts'
 import AudioPlayer from '../components/AudioPlayer'
 import '../App.css'
@@ -38,6 +40,17 @@ function clientHealth(c) {
   return 'healthy'
 }
 
+function meanOf(arr, key) {
+  const vals = arr.map(r => parseFloat(r[key]) || 0).filter(v => v > 0)
+  return vals.length ? vals.reduce((s, v) => s + v, 0) / vals.length : 0
+}
+
+function modeOf(arr, key) {
+  const counts = {}
+  arr.forEach(r => { if (r[key]) counts[r[key]] = (counts[r[key]] || 0) + 1 })
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || '—'
+}
+
 function IcoMic() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ width: '100%', height: '100%' }}>
@@ -67,6 +80,23 @@ function EmotionBadge({ emotion, score }) {
 
 const REFRESH_SEC = 30
 
+const ADMIN_ALERT_TYPES = [
+  { id: 'high_silence',             label: 'High Silence Ratio',        desc: 'Fires when >10% of calls exceed 30% dead air' },
+  { id: 'poor_conversation_flow',   label: 'Poor Conversation Flow',     desc: 'Fires when >40% of calls are classified as poor flow' },
+  { id: 'low_success_rate',         label: 'Low Call Success Rate',      desc: 'Fires when success rate falls below 80%' },
+  { id: 'low_engagement',           label: 'Low Engagement Score',       desc: 'Fires when average engagement drops below 65/100' },
+  { id: 'deteriorating_trajectory', label: 'Deteriorating Trajectories', desc: 'Fires when >35% of calls show declining caller energy' },
+  { id: 'high_interruptions',       label: 'High Interruption Rate',     desc: 'Fires when average interruptions exceed 3 per call' },
+  { id: 'negative_sentiment',       label: 'High Negative Sentiment',    desc: 'Fires when >25% of callers end with negative sentiment' },
+  { id: 'weekly_digest',            label: 'Weekly Performance Digest',  desc: 'Summary email every week with KPIs and top recommendations' },
+]
+
+const ALERT_STATUS_META = {
+  sent:     { color: '#22c55e', label: 'Sent'    },
+  failed:   { color: '#ef4444', label: 'Failed'  },
+  cooldown: { color: '#64748b', label: 'Cooldown' },
+}
+
 export default function AdminApp() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
@@ -86,7 +116,9 @@ export default function AdminApp() {
   const [selected,      setSelected]      = useState(null)
   const [clientStats,   setClientStats]   = useState(null)
   const [clientInsights,setClientInsights]= useState([])
+  const [clientRecs,    setClientRecs]    = useState([])
   const [drillLoad,     setDrillLoad]     = useState(false)
+  const [recsExpanded,  setRecsExpanded]  = useState(null)
   const [callRow,       setCallRow]       = useState(null)
   const [callDetail,    setCallDetail]    = useState(null)
   const [callDetailLoad,setCallDetailLoad]= useState(false)
@@ -97,6 +129,102 @@ export default function AdminApp() {
   const [createMsg,     setCreateMsg]     = useState({ err: '', ok: '' })
   const [creating,      setCreating]      = useState(false)
   const [deleting,      setDeleting]      = useState(null)
+
+  // Alerts tab state
+  const [alertClientId, setAlertClientId] = useState('')
+  const [alertConfigs,  setAlertConfigs]  = useState({})
+  const [alertHistory,  setAlertHistory]  = useState([])
+  const [alertDrafts,   setAlertDrafts]   = useState({})
+  const [alertLoading,  setAlertLoading]  = useState(false)
+  const [alertSaving,   setAlertSaving]   = useState(null)
+  const [alertTesting,  setAlertTesting]  = useState(null)
+  const [alertRunning,  setAlertRunning]  = useState(false)
+  const [alertToast,    setAlertToast]    = useState(null)
+
+  const [analyticsClientId, setAnalyticsClientId] = useState('')
+  const [analyticsStats,    setAnalyticsStats]    = useState(null)
+  const [analyticsInsights, setAnalyticsInsights] = useState([])
+  const [analyticsLoad,     setAnalyticsLoad]     = useState(false)
+  const [analyticsRefresh,  setAnalyticsRefresh]  = useState(0)
+
+  // Intelligence tab
+  const [intelStats,    setIntelStats]    = useState(null)
+  const [intelLoad,     setIntelLoad]     = useState(false)
+  const [intelClientId, setIntelClientId] = useState('')
+  const [intelDays,     setIntelDays]     = useState(30)
+  const [intelRefresh,  setIntelRefresh]  = useState(0)
+  const [chatClientId,  setChatClientId]  = useState('')
+  const [chatMessages,  setChatMessages]  = useState([{ role: 'system', text: 'Select a client above and ask anything about their call data — every answer is grounded in real call records.' }])
+  const [chatInput,     setChatInput]     = useState('')
+  const [chatLoading,   setChatLoading]   = useState(false)
+  const chatBottomRef = useRef(null)
+
+  function showAlertToast(msg, ok = true) {
+    setAlertToast({ msg, ok })
+    setTimeout(() => setAlertToast(null), 3500)
+  }
+
+  function fetchAlerts(cid) {
+    if (!cid) return
+    setAlertLoading(true)
+    Promise.all([api.get(`/alerts/config/${cid}`), api.get(`/alerts/history/${cid}`)])
+      .then(([cfg, hist]) => {
+        const cfgMap = {}
+        ;(cfg.data.configs || []).forEach(c => { cfgMap[c.alert_type] = c })
+        setAlertConfigs(cfgMap)
+        setAlertHistory(hist.data.logs || [])
+        const d = {}
+        ADMIN_ALERT_TYPES.forEach(({ id }) => {
+          d[id] = { enabled: cfgMap[id]?.enabled ?? false, email: cfgMap[id]?.email ?? '', min_priority: cfgMap[id]?.min_priority ?? 'warning' }
+        })
+        setAlertDrafts(d)
+      })
+      .catch(() => showAlertToast('Failed to load alert settings', false))
+      .finally(() => setAlertLoading(false))
+  }
+
+  async function saveAlertConfig(type) {
+    const draft = alertDrafts[type]
+    if (!draft?.email?.includes('@')) { showAlertToast('Enter a valid email address', false); return }
+    setAlertSaving(type)
+    try {
+      await api.post(`/alerts/config/${alertClientId}`, { alert_type: type, enabled: draft.enabled, email: draft.email, min_priority: draft.min_priority })
+      showAlertToast(`Saved — ${type.replace(/_/g, ' ')}`)
+      const r = await api.get(`/alerts/config/${alertClientId}`)
+      const cfgMap = {}
+      ;(r.data.configs || []).forEach(c => { cfgMap[c.alert_type] = c })
+      setAlertConfigs(cfgMap)
+    } catch { showAlertToast('Save failed', false) }
+    finally { setAlertSaving(null) }
+  }
+
+  async function sendAlertTest(type) {
+    const draft = alertDrafts[type]
+    if (!draft?.email?.includes('@')) { showAlertToast('Enter a valid email address', false); return }
+    setAlertTesting(type)
+    try {
+      const r = await api.post(`/alerts/test/${alertClientId}`, { alert_type: type, enabled: true, email: draft.email, min_priority: draft.min_priority })
+      showAlertToast(r.data.status === 'sent' ? `Test sent to ${draft.email}` : `Failed: ${r.data.message}`, r.data.status === 'sent')
+    } catch { showAlertToast('Test failed — check SMTP settings', false) }
+    finally { setAlertTesting(null) }
+  }
+
+  async function runAlertChecks() {
+    setAlertRunning(true)
+    try {
+      await api.post(`/alerts/check/${alertClientId}`)
+      showAlertToast('Alert checks running in background')
+      setTimeout(async () => {
+        const r = await api.get(`/alerts/history/${alertClientId}`)
+        setAlertHistory(r.data.logs || [])
+      }, 3000)
+    } catch { showAlertToast('Failed to trigger checks', false) }
+    finally { setAlertRunning(false) }
+  }
+
+  function updateAlertDraft(type, field, value) {
+    setAlertDrafts(d => ({ ...d, [type]: { ...d[type], [field]: value } }))
+  }
 
   function fetchOverview(silent = false) {
     if (!silent) setLoading(true)
@@ -167,12 +295,81 @@ export default function AdminApp() {
     }
   }, [tab, usersFetched])
 
-  async function drillInto(client) {
-    setSelected(client); setDrillLoad(true)
+  useEffect(() => {
+    const c = overview?.clients
+    if (tab === 'alerts' && !alertClientId && c?.length > 0) {
+      setAlertClientId(c[0].client_id)
+    }
+  }, [tab, alertClientId, overview])
+
+  useEffect(() => {
+    if (tab === 'alerts' && alertClientId) fetchAlerts(alertClientId)
+  }, [tab, alertClientId])
+
+  useEffect(() => {
+    const c = overview?.clients
+    if (tab === 'analytics' && !analyticsClientId && c?.length > 0) {
+      setAnalyticsClientId(c[0].client_id)
+    }
+  }, [tab, analyticsClientId, overview])
+
+  useEffect(() => {
+    if (tab !== 'analytics' || !analyticsClientId) return
+    setAnalyticsLoad(true)
+    Promise.all([api.get(`/stats/${analyticsClientId}`), api.get(`/insights/${analyticsClientId}`)])
+      .then(([s, i]) => { setAnalyticsStats(s.data); setAnalyticsInsights(i.data.insights || []) })
+      .catch(console.error)
+      .finally(() => setAnalyticsLoad(false))
+  }, [tab, analyticsClientId, analyticsRefresh])
+
+  // Intelligence — auto-select first client for chat
+  useEffect(() => {
+    const c = overview?.clients
+    if (tab === 'intelligence' && !chatClientId && c?.length > 0) setChatClientId(c[0].client_id)
+  }, [tab, chatClientId, overview])
+
+  // Intelligence — fetch query analytics
+  useEffect(() => {
+    if (tab !== 'intelligence') return
+    setIntelLoad(true)
+    const p = new URLSearchParams({ days: intelDays })
+    if (intelClientId) p.set('client_id', intelClientId)
+    api.get(`/admin/query-analytics?${p}`)
+      .then(r => setIntelStats(r.data))
+      .catch(console.error)
+      .finally(() => setIntelLoad(false))
+  }, [tab, intelClientId, intelDays, intelRefresh])
+
+  // Intelligence — scroll chat to bottom
+  useEffect(() => { chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [chatMessages])
+
+  async function sendAdminChat(q) {
+    const question = (q || chatInput).trim()
+    if (!question || chatLoading || !chatClientId) return
+    setChatInput('')
+    setChatMessages(prev => [...prev, { role: 'user', text: question }])
+    setChatLoading(true)
     try {
-      const [s, i] = await Promise.all([api.get(`/stats/${client.client_id}`), api.get(`/insights/${client.client_id}`)])
+      const res = await api.post('/query', { question, client_id: chatClientId, history: [] })
+      setChatMessages(prev => [...prev, { role: 'assistant', text: res.data.answer, route: res.data.route, confidence: res.data.confidence }])
+    } catch (e) {
+      setChatMessages(prev => [...prev, { role: 'assistant', text: e.response?.data?.detail || 'Query failed.', route: 'error' }])
+    } finally {
+      setChatLoading(false)
+    }
+  }
+
+  async function drillInto(client) {
+    setSelected(client); setDrillLoad(true); setClientRecs([]); setRecsExpanded(null)
+    try {
+      const [s, i, r] = await Promise.all([
+        api.get(`/stats/${client.client_id}`),
+        api.get(`/insights/${client.client_id}`),
+        api.get(`/recommendations/${client.client_id}`),
+      ])
       setClientStats(s.data)
       setClientInsights(i.data.insights || [])
+      setClientRecs(r.data.recommendations || [])
     } catch (e) { console.error(e) }
     finally { setDrillLoad(false) }
   }
@@ -215,6 +412,7 @@ export default function AdminApp() {
     success:    c.success_rate,
     engagement: c.avg_engagement || 0,
     efficiency: c.total_calls ? Math.round(c.processed_calls / c.total_calls * 100) : 0,
+    silence:    c.silence_ratio ? Math.round(c.silence_ratio * 1000) / 10 : 0,
   }))
 
   const KPIS = [
@@ -244,7 +442,7 @@ export default function AdminApp() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div className="admin-tabs">
-            {['overview', 'feed', 'users'].map(t => (
+            {['overview', 'analytics', 'intelligence', 'feed', 'users', 'alerts'].map(t => (
               <motion.button
                 key={t}
                 className={`admin-tab ${tab === t ? 'admin-tab-active' : ''}`}
@@ -336,7 +534,7 @@ export default function AdminApp() {
               <div className="section-label" style={{ marginTop: 8 }}>CLIENT MATRIX</div>
               <motion.div
                 className="card"
-                style={{ padding: 0, overflow: 'hidden', marginBottom: 24 }}
+                style={{ padding: 0, overflow: 'clip', marginBottom: 24 }}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.45, ease: E }}
@@ -449,6 +647,40 @@ export default function AdminApp() {
                           </BarChart>
                         ),
                       },
+                      {
+                        title: 'Silence Ratio Comparison', desc: 'avg silence per client — >15% is elevated, >40% hurts success rate', tag: 'SILENCE', tagClass: 'tag-purple',
+                        chart: (
+                          <BarChart data={comparisonData} margin={{ top: 5, right: 16, left: -10, bottom: 5 }}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" />
+                            <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 11 }} />
+                            <YAxis tick={{ fill: '#64748b', fontSize: 11 }} unit="%" domain={[0, 60]} />
+                            <Tooltip {...TT} formatter={v => [`${v}%`, 'Silence Ratio']} />
+                            <ReferenceLine y={15} stroke="#fbbf24" strokeDasharray="4 3" label={{ value: 'Warning 15%', fill: '#fbbf24', fontSize: 9 }} />
+                            <Bar dataKey="silence" radius={[3,3,0,0]} maxBarSize={60}>
+                              {comparisonData.map((d, i) => (
+                                <Cell key={i} fill={d.silence > 40 ? '#ef4444' : d.silence > 15 ? '#fbbf24' : '#22c55e'} />
+                              ))}
+                            </Bar>
+                          </BarChart>
+                        ),
+                      },
+                      {
+                        title: 'Engagement vs Industry Baseline', desc: 'client avg engagement score vs 62.0 Voice AI baseline', tag: 'BENCHMARK', tagClass: 'tag-green',
+                        chart: (
+                          <BarChart data={comparisonData} margin={{ top: 5, right: 16, left: -10, bottom: 5 }}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" />
+                            <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 11 }} />
+                            <YAxis tick={{ fill: '#64748b', fontSize: 11 }} domain={[0, 100]} />
+                            <Tooltip {...TT} formatter={v => [`${v.toFixed(1)}/100`, 'Engagement']} />
+                            <ReferenceLine y={62} stroke="#818cf8" strokeDasharray="4 3" label={{ value: 'Baseline 62.0', fill: '#818cf8', fontSize: 9 }} />
+                            <Bar dataKey="engagement" radius={[3,3,0,0]} maxBarSize={60}>
+                              {comparisonData.map((d, i) => (
+                                <Cell key={i} fill={d.engagement >= 62 ? '#22c55e' : d.engagement >= 45 ? '#fbbf24' : '#ef4444'} />
+                              ))}
+                            </Bar>
+                          </BarChart>
+                        ),
+                      },
                     ].map((c, i) => (
                       <motion.div
                         key={c.title}
@@ -473,6 +705,36 @@ export default function AdminApp() {
                 </>
               )}
 
+              {/* Cross-client correlation callout — dynamically generated from real stats */}
+              {clients.length >= 2 && (() => {
+                const sorted = [...clients].sort((a, b) => (b.silence_ratio || 0) - (a.silence_ratio || 0))
+                const hi = sorted[0]
+                const lo = sorted[sorted.length - 1]
+                if (!hi?.silence_ratio || !lo?.silence_ratio || hi.client_id === lo.client_id) return null
+                const diff = ((hi.silence_ratio - lo.silence_ratio) * 100).toFixed(1)
+                if (parseFloat(diff) < 2) return null
+                return (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5, duration: 0.38 }}
+                    style={{
+                      margin: '0 0 20px 0', padding: '14px 18px',
+                      background: 'rgba(129, 140, 248, 0.05)',
+                      border: '1px solid rgba(129, 140, 248, 0.2)',
+                      borderRadius: 10, display: 'flex', alignItems: 'flex-start', gap: 12,
+                    }}>
+                    <span style={{ fontSize: 16, marginTop: 1 }}>💡</span>
+                    <div style={{ fontFamily: 'Inter, sans-serif', fontSize: 12, color: 'var(--muted2)', lineHeight: 1.7 }}>
+                      <strong style={{ color: 'var(--accent2)' }}>Insight:</strong>{' '}
+                      <strong style={{ color: 'var(--text)' }}>{hi.name}</strong> has {diff}% higher silence ratio than{' '}
+                      <strong style={{ color: 'var(--text)' }}>{lo.name}</strong>.
+                      Calls with silence &gt; 40% show lower success rates — consider reviewing{' '}
+                      {hi.name}&apos;s agent pacing and response timing.
+                    </div>
+                  </motion.div>
+                )
+              })()}
+
               {/* Drill-down Panel */}
               <AnimatePresence>
                 {selected && (
@@ -487,7 +749,7 @@ export default function AdminApp() {
                     <div className="section-label" style={{ marginBottom: 16 }}>
                       DRILL-DOWN: <span style={{ color: 'var(--accent2)' }}>{selected.name}</span>
                       <span style={{ fontFamily: "'DM Mono'", fontSize: 10, color: 'var(--muted)', marginLeft: 8 }}>{selected.client_id}</span>
-                      <button className="clear-btn" onClick={() => { setSelected(null); setClientStats(null); setClientInsights([]) }}>✕ close</button>
+                      <button className="clear-btn" onClick={() => { setSelected(null); setClientStats(null); setClientInsights([]); setClientRecs([]) }}>✕ close</button>
                     </div>
 
                     {drillLoad && <div className="loading-bar" />}
@@ -495,7 +757,7 @@ export default function AdminApp() {
                     {clientStats && (
                       <motion.div
                         className="god-kpi-grid"
-                        style={{ gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: 20 }}
+                        style={{ marginBottom: 20 }}
                         variants={kpiStagger} initial="hidden" animate="show"
                       >
                         {[
@@ -513,22 +775,59 @@ export default function AdminApp() {
                       </motion.div>
                     )}
 
-                    {clientInsights.length > 0 && (
-                      <motion.div
-                        className="card"
-                        style={{ padding: 0, overflow: 'hidden' }}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2, duration: 0.4, ease: E }}
-                      >
-                        <div className="table-wrap" style={{ margin: 0 }}>
-                          <table className="god-table">
-                            <thead>
-                              <tr>
-                                <th>CALL ID</th><th>DATE</th><th>QUALITY</th><th>FLOW</th>
-                                <th>ENGAGEMENT</th><th>SILENCE</th><th>INTERRUPTS</th><th>OUTCOME</th>
-                              </tr>
-                            </thead>
+                    {clientInsights.length > 0 && (() => {
+                      const ci = clientInsights
+                      const trajC = { improving: 0, stable: 0, deteriorating: 0 }
+                      ci.forEach(r => { if (r.sentiment_trajectory) trajC[r.sentiment_trajectory] = (trajC[r.sentiment_trajectory] || 0) + 1 })
+                      const trajTotal = (trajC.improving + trajC.stable + trajC.deteriorating) || 1
+                      const agentPitches = ci.map(r => parseFloat(r.agent_avg_pitch_hz)).filter(v => v > 0)
+                      const agentPitchMean = agentPitches.length ? agentPitches.reduce((s, v) => s + v, 0) / agentPitches.length : 0
+                      const agentPitchStd  = agentPitches.length > 1 ? Math.sqrt(agentPitches.reduce((s, v) => s + Math.pow(v - agentPitchMean, 2), 0) / agentPitches.length) : 0
+                      const consistencyScore = agentPitchMean > 0 ? Math.max(0, Math.round(100 - (agentPitchStd / agentPitchMean * 100))) : null
+                      const avgCustP = meanOf(ci, 'customer_avg_pitch_hz')
+                      const stressCount = ci.filter(r => parseFloat(r.customer_avg_pitch_hz) > avgCustP * 1.2).length
+
+                      const SEVEN = [
+                        { label: 'ENGAGEMENT',        value: meanOf(ci, 'engagement_score').toFixed(1) + '/100', color: 'var(--accent2)' },
+                        { label: 'DOMINANT EMOTION',  value: modeOf(ci, 'dominant_emotion'),                    color: EMOTION_COLORS[modeOf(ci, 'dominant_emotion')] || 'var(--muted2)' },
+                        { label: 'TRAJECTORY',        value: `${((trajC.improving / trajTotal) * 100).toFixed(0)}% improving`, color: '#22c55e' },
+                        { label: 'SILENCE RATIO',     value: (meanOf(ci, 'silence_ratio') * 100).toFixed(1) + '%',             color: 'var(--accent3)' },
+                        { label: 'AVG INTERRUPTS',    value: meanOf(ci, 'interruption_count').toFixed(1),                      color: 'var(--warn)' },
+                        { label: 'AVG HESITATIONS',   value: meanOf(ci, 'hesitation_count').toFixed(1),                        color: meanOf(ci, 'hesitation_count') > 5 ? 'var(--warn)' : 'var(--accent)' },
+                        { label: 'AGENT CONSISTENCY', value: consistencyScore != null ? consistencyScore + '/100' : '—',       color: consistencyScore != null && consistencyScore >= 80 ? '#22c55e' : consistencyScore != null && consistencyScore >= 60 ? '#fbbf24' : '#ef4444' },
+                      ]
+                      return (
+                        <>
+                          <div className="section-label" style={{ marginBottom: 10, marginTop: 4, fontSize: 10 }}>7 ANALYTICS METRICS</div>
+                          <motion.div
+                            style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 8, marginBottom: 20 }}
+                            variants={kpiStagger} initial="hidden" animate="show"
+                          >
+                            {SEVEN.map(k => (
+                              <motion.div key={k.label} variants={fadeUp}
+                                style={{ background: 'var(--surface)', border: '1px solid var(--border2)', borderRadius: 8, padding: '10px 12px' }}>
+                                <div style={{ fontFamily: "'DM Mono'", fontSize: 9, color: 'var(--muted)', letterSpacing: '0.08em', marginBottom: 6 }}>{k.label}</div>
+                                <div style={{ fontFamily: "'DM Mono'", fontSize: 13, fontWeight: 700, color: k.color }}>{k.value}</div>
+                              </motion.div>
+                            ))}
+                          </motion.div>
+
+                          <motion.div
+                            className="card"
+                            style={{ padding: 0, overflow: 'clip' }}
+                            initial={{ opacity: 0, y: 12 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2, duration: 0.4, ease: E }}
+                          >
+                            <div className="table-wrap" style={{ margin: 0 }}>
+                              <table className="god-table">
+                                <thead>
+                                  <tr>
+                                    <th>CALL ID</th><th>DATE</th><th>QUALITY</th><th>FLOW</th>
+                                    <th>ENGAGEMENT</th><th>SILENCE</th><th>INTERRUPTS</th>
+                                    <th>TRAJECTORY</th><th>EMOTION</th><th>OUTCOME</th>
+                                  </tr>
+                                </thead>
                             <motion.tbody variants={rowStagger} initial="hidden" animate="show">
                               {clientInsights.slice(0, 50).map(r => (
                                 <motion.tr key={r.call_id} className="god-row" variants={fadeUp} onClick={() => setCallRow(r)}>
@@ -542,6 +841,18 @@ export default function AdminApp() {
                                   <td style={{ fontFamily: "'DM Mono'", fontSize: 12, color: 'var(--muted2)' }}>{(parseFloat(r.silence_ratio || 0) * 100).toFixed(1)}%</td>
                                   <td style={{ fontFamily: "'DM Mono'", fontSize: 12, color: 'var(--muted2)' }}>{r.interruption_count ?? '—'}</td>
                                   <td>
+                                    {r.sentiment_trajectory
+                                      ? <span className={`traj traj-${r.sentiment_trajectory}`} style={{ fontSize: 11 }}>
+                                          {r.sentiment_trajectory === 'improving' ? '↑' : r.sentiment_trajectory === 'deteriorating' ? '↓' : '→'} {r.sentiment_trajectory}
+                                        </span>
+                                      : <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
+                                  </td>
+                                  <td>
+                                    {r.dominant_emotion && EMOTION_COLORS[r.dominant_emotion]
+                                      ? <span style={{ fontFamily: "'DM Mono'", fontSize: 11, color: EMOTION_COLORS[r.dominant_emotion] }}>{r.dominant_emotion}</span>
+                                      : <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
+                                  </td>
+                                  <td>
                                     {r.call_successful === true  && <span className="tag tag-success" style={{ fontSize: 10 }}>OK</span>}
                                     {r.call_successful === false && <span className="tag tag-fail"    style={{ fontSize: 10 }}>FAIL</span>}
                                     {r.call_successful == null   && <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
@@ -552,12 +863,678 @@ export default function AdminApp() {
                           </table>
                         </div>
                       </motion.div>
+                        </>
+                      )
+                    })()}
+
+                    {/* Recommendations */}
+                    {clientRecs.length > 0 && (
+                      <motion.div initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3, duration:0.35 }}>
+                        <div className="section-label" style={{ marginTop:24, marginBottom:12, fontSize:10 }}>
+                          PORTFOLIO RECOMMENDATIONS
+                          {clientRecs.filter(r => r.priority === 'critical').length > 0 && (
+                            <span className="rec-critical-badge" style={{ marginLeft:8 }}>
+                              {clientRecs.filter(r => r.priority === 'critical').length} critical
+                            </span>
+                          )}
+                        </div>
+                        <div className="rec-list">
+                          {clientRecs.map(rec => {
+                            const PMETA = { critical:{color:'#ef4444',border:'#ef444430',bg:'#ef444408',label:'CRITICAL'}, warning:{color:'#fb923c',border:'#fb923c30',bg:'#fb923c08',label:'WARNING'}, info:{color:'#fbbf24',border:'#fbbf2430',bg:'#fbbf2408',label:'INFO'} }
+                            const meta = PMETA[rec.priority] || PMETA.info
+                            const isOpen = recsExpanded === rec.id
+                            return (
+                              <div key={rec.id} className="rec-card" style={{ borderColor: meta.border, background: meta.bg }}>
+                                <div className="rec-header">
+                                  <div className="rec-header-left">
+                                    <span className="rec-priority-tag" style={{ color: meta.color, borderColor: meta.border }}>{meta.label}</span>
+                                    <span className="rec-title">{rec.title}</span>
+                                  </div>
+                                  <div className="rec-header-right">
+                                    {rec.affected_calls > 0 && <span className="rec-count" style={{ color: meta.color }}>{rec.affected_calls} calls</span>}
+                                    <span className="rec-trend" style={{ color: rec.trend === 'worsening' ? '#ef4444' : rec.trend === 'improving' ? '#22c55e' : 'var(--muted)' }}>
+                                      {rec.trend === 'worsening' ? '↓' : rec.trend === 'improving' ? '↑' : '→'} {rec.trend}
+                                    </span>
+                                  </div>
+                                </div>
+                                <p className="rec-insight">{rec.insight}</p>
+                                <div className="rec-metric" style={{ borderColor: meta.border, color: meta.color }}>{rec.metric}</div>
+                                <button className="rec-action-toggle" style={{ color: meta.color }} onClick={() => setRecsExpanded(isOpen ? null : rec.id)}>
+                                  {isOpen ? '▲ Hide action' : '▼ Recommended action'}
+                                </button>
+                                <AnimatePresence>
+                                  {isOpen && (
+                                    <motion.div className="rec-action" style={{ borderColor: meta.border, overflow:'hidden' }}
+                                      initial={{ height:0, opacity:0 }} animate={{ height:'auto', opacity:1 }} exit={{ height:0, opacity:0 }}
+                                      transition={{ duration:0.22, ease:'easeOut' }}>
+                                      {rec.action}
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </motion.div>
                     )}
                   </motion.div>
                 )}
               </AnimatePresence>
             </>
           )}
+
+          {/* ════════════════════ ANALYTICS ════════════════════ */}
+          {tab === 'analytics' && (
+            <>
+              <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:20 }}>
+                <div className="section-label" style={{ marginBottom:0 }}>AUDIO ANALYTICS DASHBOARD</div>
+                <div style={{ display:'flex', alignItems:'center', gap:12 }}>
+                  <select
+                    value={analyticsClientId}
+                    onChange={e => { setAnalyticsClientId(e.target.value); setAnalyticsStats(null); setAnalyticsInsights([]) }}
+                    style={{ fontFamily:"'DM Mono'", fontSize:12, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 12px', cursor:'pointer' }}>
+                    {clients.map(c => <option key={c.client_id} value={c.client_id}>{c.name}</option>)}
+                  </select>
+                  <motion.button
+                    onClick={() => setAnalyticsRefresh(r => r + 1)}
+                    style={{ fontFamily:"'DM Mono'", fontSize:11, padding:'6px 14px', borderRadius:6, border:'1px solid var(--border2)', background:'transparent', color:'var(--muted2)', cursor:'pointer', letterSpacing:'0.04em' }}
+                    whileHover={{ borderColor:'var(--accent2)', color:'var(--accent2)' }}
+                    whileTap={{ scale:0.96 }}>
+                    ↺ Refresh
+                  </motion.button>
+                </div>
+              </div>
+
+              {analyticsLoad && <div className="loading-bar" />}
+
+              {analyticsStats && analyticsInsights.length > 0 && (() => {
+                const ai = analyticsInsights
+                const trajC = { improving: 0, stable: 0, deteriorating: 0 }
+                ai.forEach(r => { if (r.sentiment_trajectory) trajC[r.sentiment_trajectory] = (trajC[r.sentiment_trajectory] || 0) + 1 })
+                const trajTotal = (trajC.improving + trajC.stable + trajC.deteriorating) || 1
+                const agentPitches = ai.map(r => parseFloat(r.agent_avg_pitch_hz)).filter(v => v > 0)
+                const agentPitchMean = agentPitches.length ? agentPitches.reduce((s, v) => s + v, 0) / agentPitches.length : 0
+                const agentPitchStd  = agentPitches.length > 1 ? Math.sqrt(agentPitches.reduce((s, v) => s + Math.pow(v - agentPitchMean, 2), 0) / agentPitches.length) : 0
+                const consistencyScore = agentPitchMean > 0 ? Math.max(0, Math.round(100 - (agentPitchStd / agentPitchMean * 100))) : null
+                const avgCustP = meanOf(ai, 'customer_avg_pitch_hz')
+
+                const emotionDist = Object.entries(
+                  ai.reduce((acc, r) => { if (r.dominant_emotion) acc[r.dominant_emotion] = (acc[r.dominant_emotion]||0)+1; return acc }, {})
+                ).map(([emotion, count]) => ({ emotion, count })).sort((a, b) => b.count - a.count)
+
+                const engBuckets = [
+                  { range: '0–25',  count: ai.filter(r => (parseFloat(r.engagement_score)||0) < 25).length, fill: '#ef4444' },
+                  { range: '25–50', count: ai.filter(r => { const v=parseFloat(r.engagement_score)||0; return v>=25&&v<50 }).length, fill: '#fbbf24' },
+                  { range: '50–75', count: ai.filter(r => { const v=parseFloat(r.engagement_score)||0; return v>=50&&v<75 }).length, fill: '#818cf8' },
+                  { range: '75+',   count: ai.filter(r => (parseFloat(r.engagement_score)||0) >= 75).length, fill: '#22c55e' },
+                ]
+                const trajChartData = [
+                  { name: 'Improving',     count: trajC.improving,     fill: '#22c55e' },
+                  { name: 'Stable',        count: trajC.stable,        fill: '#818cf8' },
+                  { name: 'Deteriorating', count: trajC.deteriorating, fill: '#ef4444' },
+                ]
+                const silBuckets = [
+                  { range: '<10%',   count: ai.filter(r => (parseFloat(r.silence_ratio)||0) < 0.10).length, fill: '#22c55e' },
+                  { range: '10–25%', count: ai.filter(r => { const v=parseFloat(r.silence_ratio)||0; return v>=0.10&&v<0.25 }).length, fill: '#6ee7b7' },
+                  { range: '25–40%', count: ai.filter(r => { const v=parseFloat(r.silence_ratio)||0; return v>=0.25&&v<0.40 }).length, fill: '#fbbf24' },
+                  { range: '40–65%', count: ai.filter(r => { const v=parseFloat(r.silence_ratio)||0; return v>=0.40&&v<0.65 }).length, fill: '#fb923c' },
+                  { range: '>65%',   count: ai.filter(r => (parseFloat(r.silence_ratio)||0) >= 0.65).length, fill: '#ef4444' },
+                ]
+                const intBuckets = [
+                  { range: '0',   count: ai.filter(r => (r.interruption_count||0) === 0).length, fill: '#22c55e' },
+                  { range: '1–3', count: ai.filter(r => { const v=r.interruption_count||0; return v>=1&&v<=3 }).length, fill: '#818cf8' },
+                  { range: '4–7', count: ai.filter(r => { const v=r.interruption_count||0; return v>=4&&v<=7 }).length, fill: '#fbbf24' },
+                  { range: '8+',  count: ai.filter(r => (r.interruption_count||0) >= 8).length, fill: '#ef4444' },
+                ]
+                const hesBuckets = [
+                  { range: '0–2',  count: ai.filter(r => (r.hesitation_count||0) <= 2).length, fill: '#22c55e' },
+                  { range: '3–5',  count: ai.filter(r => { const v=r.hesitation_count||0; return v>=3&&v<=5 }).length, fill: '#818cf8' },
+                  { range: '6–10', count: ai.filter(r => { const v=r.hesitation_count||0; return v>=6&&v<=10 }).length, fill: '#fbbf24' },
+                  { range: '11+',  count: ai.filter(r => (r.hesitation_count||0) > 10).length, fill: '#ef4444' },
+                ]
+                const acStressData = [
+                  { label: 'Normal',      count: ai.filter(r => { const p=parseFloat(r.customer_avg_pitch_hz)||0; return p>0&&p<=avgCustP*1.2 }).length, fill: '#22c55e' },
+                  { label: 'Elevated',    count: ai.filter(r => { const p=parseFloat(r.customer_avg_pitch_hz)||0; return p>avgCustP*1.2&&p<=avgCustP*1.5 }).length, fill: '#fbbf24' },
+                  { label: 'High Stress', count: ai.filter(r => (parseFloat(r.customer_avg_pitch_hz)||0) > avgCustP*1.5).length, fill: '#ef4444' },
+                ]
+                const agentVarData = agentPitchMean > 0 ? [
+                  { label: 'Consistent', count: ai.filter(r => { const p=parseFloat(r.agent_avg_pitch_hz)||0; return p>0&&Math.abs(p-agentPitchMean)/agentPitchMean<0.10 }).length, fill: '#22c55e' },
+                  { label: 'Moderate',   count: ai.filter(r => { const p=parseFloat(r.agent_avg_pitch_hz)||0; const d=Math.abs(p-agentPitchMean)/agentPitchMean; return p>0&&d>=0.10&&d<0.20 }).length, fill: '#fbbf24' },
+                  { label: 'High Var.',  count: ai.filter(r => { const p=parseFloat(r.agent_avg_pitch_hz)||0; return p>0&&Math.abs(p-agentPitchMean)/agentPitchMean>=0.20 }).length, fill: '#ef4444' },
+                ] : []
+
+                const radarData = [
+                  { metric: 'Engagement',   value: parseFloat(meanOf(ai, 'engagement_score').toFixed(1)) },
+                  { metric: 'Trajectory',   value: parseFloat(((trajC.improving / trajTotal) * 100).toFixed(1)) },
+                  { metric: 'Low Silence',  value: parseFloat(Math.max(0, 100 - meanOf(ai, 'silence_ratio') * 200).toFixed(1)) },
+                  { metric: 'Low Friction', value: parseFloat(Math.max(0, 100 - meanOf(ai, 'interruption_count') * 12).toFixed(1)) },
+                  { metric: 'Consistency',  value: consistencyScore || 0 },
+                ]
+
+                return (
+                  <>
+                    {/* Snapshot KPIs */}
+                    <motion.div
+                      className="god-kpi-grid"
+                      style={{ marginBottom: 28 }}
+                      variants={kpiStagger} initial="hidden" animate="show"
+                    >
+                      {[
+                        { label: 'CALLS ANALYSED',    value: ai.length,                                                       sub: 'with audio insights',   color: 'var(--accent)' },
+                        { label: 'AVG ENGAGEMENT',    value: meanOf(ai, 'engagement_score').toFixed(1) + '/100',              sub: 'composite vocal score',  color: 'var(--accent2)' },
+                        { label: 'IMPROVING TRAJ',    value: `${((trajC.improving / trajTotal) * 100).toFixed(0)}%`,          sub: 'calls with +ve energy',  color: '#22c55e' },
+                        { label: 'AGENT CONSISTENCY', value: consistencyScore != null ? consistencyScore + '/100' : '—',      sub: 'pitch variance score',   color: consistencyScore != null && consistencyScore >= 80 ? '#22c55e' : '#fbbf24' },
+                      ].map(k => (
+                        <motion.div key={k.label} className="god-kpi" variants={fadeUp}>
+                          <div className="god-kpi-label">{k.label}</div>
+                          <div className="god-kpi-value" style={{ color: k.color }}>{k.value}</div>
+                          <div className="god-kpi-sub">{k.sub}</div>
+                        </motion.div>
+                      ))}
+                    </motion.div>
+
+                    {/* ── Section 1: Emotion & Engagement ── */}
+                    <div className="section-label" style={{ marginBottom: 8 }}>EMOTION &amp; ENGAGEMENT</div>
+                    <div style={{ marginBottom: 16, fontSize: 12, color: 'var(--muted2)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                      Emotion detection is derived from vocal pitch and energy — not NLP text analysis. Engagement is a composite of speaking rate, response latency, and vocal energy (0–100 scale, industry baseline 62.0).
+                    </div>
+                    <div className="chart-grid" style={{ marginBottom: 32 }}>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.05, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Emotion Detection</div><div className="card-desc">dominant emotion per call — vocal pitch &amp; energy signal</div></div>
+                          <span className="tag tag-purple">PER-CALL</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={270}>
+                            <PieChart>
+                              <Pie data={emotionDist} dataKey="count" nameKey="emotion" cx="50%" cy="42%" innerRadius={50} outerRadius={85} paddingAngle={3}>
+                                {emotionDist.map((d, i) => <Cell key={i} fill={EMOTION_COLORS[d.emotion] || '#818cf8'} />)}
+                              </Pie>
+                              <Tooltip {...TT} formatter={(v, n) => [v + ' calls', n]} />
+                              <Legend iconSize={8} iconType="circle" formatter={v => <span style={{ color:'#94a3b8', fontSize:10 }}>{v}</span>} />
+                            </PieChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.10, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Engagement Scoring</div><div className="card-desc">score distribution — 75+ high, 50–75 mid, below 50 low</div></div>
+                          <span className="tag tag-green">DISTRIBUTION</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={240}>
+                            <BarChart data={engBuckets} margin={{ top:8, right:12, left:-10, bottom:5 }}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" />
+                              <XAxis dataKey="range" tick={{ fill:'#64748b', fontSize:11 }} />
+                              <YAxis tick={{ fill:'#64748b', fontSize:11 }} />
+                              <Tooltip {...TT} formatter={v => [v, 'Calls']} />
+                              <Bar dataKey="count" radius={[4,4,0,0]} maxBarSize={60}>
+                                {engBuckets.map((d, i) => <Cell key={i} fill={d.fill} />)}
+                              </Bar>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                    </div>
+
+                    {/* ── Section 2: Sentiment & Silence ── */}
+                    <div className="section-label" style={{ marginBottom: 8 }}>SENTIMENT &amp; SILENCE</div>
+                    <div style={{ marginBottom: 16, fontSize: 12, color: 'var(--muted2)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                      Sentiment trajectory tracks the caller's emotional arc from call open to close. Silence ratio flags disengagement — calls above 40% dead air show measurably lower resolution rates.
+                    </div>
+                    <div className="chart-grid" style={{ marginBottom: 32 }}>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.05, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Sentiment Trajectory</div><div className="card-desc">how caller emotional state evolves from open to close</div></div>
+                          <span className="tag tag-green">TRAJECTORY</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={270}>
+                            <PieChart>
+                              <Pie data={trajChartData} dataKey="count" nameKey="name" cx="50%" cy="42%" innerRadius={50} outerRadius={85} paddingAngle={4}>
+                                {trajChartData.map((d, i) => <Cell key={i} fill={d.fill} />)}
+                              </Pie>
+                              <Tooltip {...TT} formatter={(v, n) => [v + ' calls', n]} />
+                              <Legend iconSize={8} iconType="circle" formatter={v => <span style={{ color:'#94a3b8', fontSize:10 }}>{v}</span>} />
+                            </PieChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.10, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Silence Analysis</div><div className="card-desc">extended pauses indicating confusion, disengagement or friction</div></div>
+                          <span className="tag tag-purple">SILENCE</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={240}>
+                            <AreaChart data={silBuckets} margin={{ top:8, right:12, left:-10, bottom:5 }}>
+                              <defs>
+                                <linearGradient id="silGrad" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="5%"  stopColor="#818cf8" stopOpacity={0.3} />
+                                  <stop offset="95%" stopColor="#818cf8" stopOpacity={0.02} />
+                                </linearGradient>
+                              </defs>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" />
+                              <XAxis dataKey="range" tick={{ fill:'#64748b', fontSize:11 }} />
+                              <YAxis tick={{ fill:'#64748b', fontSize:11 }} />
+                              <Tooltip {...TT} formatter={v => [v, 'Calls']} />
+                              <Area type="monotone" dataKey="count" stroke="#818cf8" fill="url(#silGrad)" strokeWidth={2.5} dot={{ fill:'#818cf8', r:4, strokeWidth:0 }} activeDot={{ r:6 }} />
+                            </AreaChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                    </div>
+
+                    {/* ── Section 3: Friction & Hesitation ── */}
+                    <div className="section-label" style={{ marginBottom: 8 }}>FRICTION &amp; HESITATION</div>
+                    <div style={{ marginBottom: 16, fontSize: 12, color: 'var(--muted2)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                      Interruptions signal urgency, frustration, or overlapping conversation flow. Hesitation markers indicate caller uncertainty or agent pacing problems.
+                    </div>
+                    <div className="chart-grid" style={{ marginBottom: 32 }}>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.05, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Interruption Analysis</div><div className="card-desc">overlapping speech events per call — urgency &amp; poor flow signal</div></div>
+                          <span className="tag tag-fail">FRICTION</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={240}>
+                            <BarChart data={intBuckets} margin={{ top:8, right:12, left:-10, bottom:5 }}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" />
+                              <XAxis dataKey="range" tick={{ fill:'#64748b', fontSize:11 }} />
+                              <YAxis tick={{ fill:'#64748b', fontSize:11 }} />
+                              <Tooltip {...TT} formatter={v => [v, 'Calls']} />
+                              <Bar dataKey="count" radius={[4,4,0,0]} maxBarSize={60}>
+                                {intBuckets.map((d, i) => <Cell key={i} fill={d.fill} />)}
+                              </Bar>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.10, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Speaking Rate &amp; Hesitation</div><div className="card-desc">hesitation markers signalling uncertainty or discomfort</div></div>
+                          <span className="tag tag-purple">HESITATION</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={240}>
+                            <LineChart data={hesBuckets} margin={{ top:8, right:12, left:-10, bottom:5 }}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" />
+                              <XAxis dataKey="range" tick={{ fill:'#64748b', fontSize:11 }} />
+                              <YAxis tick={{ fill:'#64748b', fontSize:11 }} />
+                              <Tooltip {...TT} formatter={v => [v, 'Calls']} />
+                              <Line type="monotone" dataKey="count" stroke="#c084fc" strokeWidth={2.5} dot={{ fill:'#c084fc', r:5, strokeWidth:2, stroke:'#0d0d14' }} activeDot={{ r:7, fill:'#c084fc' }} />
+                            </LineChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                    </div>
+
+                    {/* ── Section 4: Acoustic Signals ── */}
+                    <div className="section-label" style={{ marginBottom: 8 }}>ACOUSTIC SIGNALS</div>
+                    <div style={{ marginBottom: 16, fontSize: 12, color: 'var(--muted2)', fontFamily: 'Inter, sans-serif', lineHeight: 1.6 }}>
+                      Customer pitch elevation above the per-client baseline flags acoustic stress. Agent consistency tracks pitch deviation across calls — high variance indicates inconsistent delivery tone.
+                    </div>
+                    <div className="chart-grid" style={{ marginBottom: 32 }}>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.05, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Acoustic Stress Indicators</div><div className="card-desc">customer pitch elevation above per-client baseline</div></div>
+                          <span className="tag tag-fail">STRESS</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={270}>
+                            <PieChart>
+                              <Pie data={acStressData} dataKey="count" nameKey="label" cx="50%" cy="42%" innerRadius={50} outerRadius={85} paddingAngle={4}>
+                                {acStressData.map((d, i) => <Cell key={i} fill={d.fill} />)}
+                              </Pie>
+                              <Tooltip {...TT} formatter={(v, n) => [v + ' calls', n]} />
+                              <Legend iconSize={8} iconType="circle" formatter={v => <span style={{ color:'#94a3b8', fontSize:10 }}>{v}</span>} />
+                            </PieChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.10, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Client Quality Radar</div><div className="card-desc">engagement · trajectory · silence · friction · agent consistency (0–100)</div></div>
+                          <span className="tag tag-green">RADAR</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={240}>
+                            <RadarChart cx="50%" cy="50%" outerRadius={85} data={radarData}>
+                              <PolarGrid stroke="#ffffff12" />
+                              <PolarAngleAxis dataKey="metric" tick={{ fill:'#64748b', fontSize:10 }} />
+                              <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill:'#475569', fontSize:9 }} tickCount={4} />
+                              <Radar dataKey="value" stroke="#818cf8" fill="#818cf8" fillOpacity={0.18} strokeWidth={2} dot={{ fill:'#818cf8', r:3, strokeWidth:0 }} />
+                              <Tooltip {...TT} formatter={v => [v.toFixed(1) + '/100', 'Score']} />
+                            </RadarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                    </div>
+                  </>
+                )
+              })()}
+
+              {!analyticsLoad && analyticsStats && analyticsInsights.length === 0 && (
+                <div style={{ padding:'60px 0', textAlign:'center', color:'var(--muted)', fontFamily:"'DM Mono'", fontSize:12 }}>
+                  No audio insights processed yet for this client
+                </div>
+              )}
+
+              {!analyticsLoad && !analyticsStats && analyticsClientId && (
+                <div style={{ padding:'60px 0', textAlign:'center', color:'var(--muted)', fontFamily:"'DM Mono'", fontSize:12 }}>
+                  Loading data…
+                </div>
+              )}
+            </>
+          )}
+
+          {/* ════════════════════ INTELLIGENCE ════════════════════ */}
+          {tab === 'intelligence' && (() => {
+            const ROUTE_COLORS = {
+              text_to_sql:'#22c55e', sql_direct:'#22c55e', sql_aggregation:'#22c55e',
+              semantic:'#818cf8', semantic_search:'#818cf8',
+              rag:'#6ee7b7', llm_stats:'#6ee7b7',
+              'llm_stats+semantic':'#818cf8',
+              'followup+llm_stats':'#6ee7b7',
+              'followup+llm_stats+semantic':'#818cf8',
+              agent_react:'#c084fc',
+              error:'#ef4444', Error:'#ef4444',
+              unknown:'#64748b',
+            }
+            const routeLabel = {
+              text_to_sql:'Text→SQL', sql_direct:'SQL Direct', sql_aggregation:'SQL Agg',
+              semantic:'Semantic', semantic_search:'Semantic',
+              rag:'RAG', llm_stats:'LLM Stats',
+              'llm_stats+semantic':'LLM+Semantic',
+              'followup+llm_stats':'RAG Follow-up',
+              'followup+llm_stats+semantic':'RAG+Semantic',
+              agent_react:'ReAct Agent',
+              error:'Error', Error:'Error',
+              unknown:'Unknown',
+            }
+            const fmtMs = ms => ms == null ? '—' : ms >= 1000 ? `${(ms/1000).toFixed(1)}s` : `${ms}ms`
+            const totals       = intelStats?.totals
+            const topRoute     = intelStats?.route_distribution?.[0]?.route
+
+            return (
+              <>
+                {/* Header controls */}
+                <div className="card" style={{ padding:'14px 20px', marginBottom:20, display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:10 }}>
+                  <div style={{ display:'flex', alignItems:'center', gap:10 }}>
+                    <div className="section-label" style={{ marginBottom:0 }}>QUERY INTELLIGENCE</div>
+                    <span className="tag tag-purple" style={{ fontSize:9 }}>RAG Analytics</span>
+                  </div>
+                  <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                    <select value={intelClientId} onChange={e => setIntelClientId(e.target.value)}
+                      style={{ fontFamily:"'DM Mono'", fontSize:11, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 12px', cursor:'pointer', outline:'none' }}>
+                      <option value="">All clients</option>
+                      {clients.map(c => <option key={c.client_id} value={c.client_id}>{c.name}</option>)}
+                    </select>
+                    <select value={intelDays} onChange={e => setIntelDays(Number(e.target.value))}
+                      style={{ fontFamily:"'DM Mono'", fontSize:11, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 12px', cursor:'pointer', outline:'none' }}>
+                      {[7,14,30,60,90].map(d => <option key={d} value={d}>Last {d} days</option>)}
+                    </select>
+                    <motion.button onClick={() => setIntelRefresh(r => r+1)}
+                      style={{ fontFamily:"'DM Mono'", fontSize:11, padding:'6px 14px', borderRadius:6, border:'1px solid var(--border2)', background:'transparent', color:'var(--muted2)', cursor:'pointer' }}
+                      whileHover={{ borderColor:'var(--accent2)', color:'var(--accent2)' }} whileTap={{ scale:0.96 }}>
+                      ↺ Refresh
+                    </motion.button>
+                  </div>
+                </div>
+
+                {intelLoad && <div className="loading-bar" />}
+
+                {/* KPI strip — single horizontal stat card */}
+                {(() => {
+                  const avgMs = totals?.avg_response_ms
+                  const fmtMs = avgMs ? (avgMs >= 1000 ? `${(avgMs/1000).toFixed(1)}s` : `${avgMs}ms`) : '—'
+                  const kpis = [
+                    { label:'TOTAL QUERIES',  value: totals?.total_queries  ?? '—', sub:`last ${intelDays} days`,    color:'var(--accent2)' },
+                    { label:'ACTIVE CLIENTS', value: totals?.active_clients ?? '—', sub:'clients with queries',      color:'var(--accent)' },
+                    { label:'AVG RESPONSE',   value: fmtMs,                          sub:'median query latency',     color:'#6ee7b7' },
+                    { label:'TOP ROUTE',      value: topRoute ? (routeLabel[topRoute] || topRoute) : '—', sub:'most-used path', color: ROUTE_COLORS[topRoute] || 'var(--muted2)' },
+                  ]
+                  return (
+                    <motion.div className="card" style={{ padding:0, display:'flex', marginBottom:24, overflow:'hidden' }}
+                      variants={kpiStagger} initial="hidden" animate="show">
+                      {kpis.map((k, i) => (
+                        <motion.div key={k.label} variants={fadeUp} style={{
+                          flex:1, minWidth:0,
+                          padding:'18px 22px',
+                          borderRight: i < kpis.length - 1 ? '1px solid var(--border2)' : 'none',
+                        }}>
+                          <div style={{ fontFamily:"'DM Mono'", fontSize:9, letterSpacing:'0.1em', color:'var(--muted)', textTransform:'uppercase', marginBottom:10 }}>{k.label}</div>
+                          <div style={{ fontFamily:"'Syne', system-ui", fontSize:26, fontWeight:800, letterSpacing:'-0.03em', lineHeight:1.1, color:k.color, marginBottom:6, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{k.value}</div>
+                          <div style={{ fontFamily:"'DM Mono'", fontSize:9, color:'var(--muted)', letterSpacing:'0.04em' }}>{k.sub}</div>
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )
+                })()}
+
+                {intelStats && (
+                  <>
+                    {/* Charts row */}
+                    <div className="chart-grid" style={{ marginBottom:24 }}>
+                      {/* Route distribution */}
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.05, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Route Distribution</div><div className="card-desc">how queries are resolved — SQL, semantic, or ReAct agent</div></div>
+                          <span className="tag tag-green">ROUTING</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={Math.max(180, intelStats.route_distribution.length * 36 + 20)}>
+                            <BarChart
+                              data={intelStats.route_distribution.map(r => ({ ...r, label: routeLabel[r.route] || r.route }))}
+                              layout="vertical"
+                              margin={{ top:4, right:24, left:4, bottom:4 }}
+                            >
+                              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" horizontal={false} />
+                              <XAxis type="number" tick={{ fill:'#64748b', fontSize:11 }} axisLine={false} tickLine={false} />
+                              <YAxis type="category" dataKey="label" tick={{ fill:'#94a3b8', fontSize:11 }} width={110} axisLine={false} tickLine={false} />
+                              <Tooltip {...TT} formatter={v => [v, 'Queries']} />
+                              <Bar dataKey="count" radius={[0,4,4,0]} maxBarSize={22}>
+                                {intelStats.route_distribution.map((d, i) => <Cell key={i} fill={ROUTE_COLORS[d.route] || '#818cf8'} />)}
+                              </Bar>
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+
+                      {/* Daily volume */}
+                      <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.1, duration:0.38, ease:E }}>
+                        <div className="card-header">
+                          <div><div className="card-title">Query Volume</div><div className="card-desc">daily query count across all clients</div></div>
+                          <span className="tag tag-purple">TREND</span>
+                        </div>
+                        <div className="chart-wrap">
+                          <ResponsiveContainer width="100%" height={200}>
+                            <AreaChart data={intelStats.daily_volume} margin={{ top:8, right:12, left:-10, bottom:5 }}>
+                              <defs>
+                                <linearGradient id="qGrad" x1="0" y1="0" x2="0" y2="1">
+                                  <stop offset="5%"  stopColor="#818cf8" stopOpacity={0.35} />
+                                  <stop offset="95%" stopColor="#818cf8" stopOpacity={0.02} />
+                                </linearGradient>
+                              </defs>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" />
+                              <XAxis dataKey="day" tick={{ fill:'#64748b', fontSize:9 }} interval="preserveStartEnd" />
+                              <YAxis tick={{ fill:'#64748b', fontSize:11 }} />
+                              <Tooltip {...TT} formatter={v => [v, 'Queries']} />
+                              <Area type="monotone" dataKey="queries" stroke="#818cf8" fill="url(#qGrad)" strokeWidth={2.5} dot={{ fill:'#818cf8', r:3, strokeWidth:0 }} activeDot={{ r:5 }} />
+                            </AreaChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </motion.div>
+                    </div>
+
+                    {/* Bottom tables row — minmax(0,1fr) forces true 50/50 regardless of content */}
+                    <div style={{ display:'grid', gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)', gap:16, alignItems:'start', marginBottom:32 }}>
+
+                      {/* Top questions */}
+                      <motion.div className="card" style={{ padding:0, overflow:'clip' }} initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.15, duration:0.38, ease:E }}>
+                        <div style={{ padding:'16px 18px 10px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+                          <div className="card-title">Top Questions</div>
+                          <span className="tag tag-purple">FREQ</span>
+                        </div>
+                        <div style={{ overflowX:'auto' }}>
+                          <table className="god-table" style={{ minWidth:380 }}>
+                            <thead>
+                              <tr>
+                                <th>Question</th>
+                                <th style={{ width:36, textAlign:'center' }}>×</th>
+                                <th style={{ width:110 }}>Route</th>
+                                <th style={{ width:72 }}>Avg</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {intelStats.top_questions.length === 0 ? (
+                                <tr><td colSpan={4} style={{ textAlign:'center', padding:24, color:'var(--muted)', fontSize:12 }}>No queries logged yet</td></tr>
+                              ) : intelStats.top_questions.map((q, i) => (
+                                <tr key={i} className="god-row">
+                                  <td style={{ fontFamily:'Inter,sans-serif', fontSize:12, maxWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }} title={q.query}>{q.query}</td>
+                                  <td style={{ fontFamily:"'DM Mono'", fontSize:12, fontWeight:700, color:'var(--accent2)', textAlign:'center' }}>{q.frequency}</td>
+                                  <td>
+                                    <span style={{ fontFamily:"'DM Mono'", fontSize:9, color:ROUTE_COLORS[q.route]||'var(--muted)', background:(ROUTE_COLORS[q.route]||'#64748b')+'18', border:`1px solid ${(ROUTE_COLORS[q.route]||'#64748b')}40`, borderRadius:4, padding:'2px 7px' }}>
+                                      {routeLabel[q.route]||q.route||'—'}
+                                    </span>
+                                  </td>
+                                  <td style={{ fontFamily:"'DM Mono'", fontSize:11, color:'var(--muted2)', whiteSpace:'nowrap' }}>{fmtMs(q.avg_ms)}</td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </motion.div>
+
+                      {/* Per-client breakdown */}
+                      <motion.div className="card" style={{ padding:0, overflow:'clip' }} initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2, duration:0.38, ease:E }}>
+                        <div style={{ padding:'16px 18px 10px', display:'flex', alignItems:'center', justifyContent:'space-between' }}>
+                          <div className="card-title">Per-Client Activity</div>
+                          <span className="tag tag-green">CLIENTS</span>
+                        </div>
+                        <div style={{ overflowX:'auto' }}>
+                          <table className="god-table" style={{ minWidth:340 }}>
+                            <thead>
+                              <tr>
+                                <th>Client</th>
+                                <th style={{ width:64 }}>Queries</th>
+                                <th style={{ width:110 }}>Top Route</th>
+                                <th style={{ width:80 }}>Last Query</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {intelStats.per_client.length === 0 ? (
+                                <tr><td colSpan={4} style={{ textAlign:'center', padding:24, color:'var(--muted)', fontSize:12 }}>No data yet</td></tr>
+                              ) : intelStats.per_client.map((c, i) => (
+                                <tr key={i} className="god-row">
+                                  <td style={{ fontSize:12, fontWeight:700, maxWidth:0, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{c.client_name}</td>
+                                  <td style={{ fontFamily:"'DM Mono'", fontSize:12, fontWeight:700, color:'var(--accent2)' }}>{c.total_queries}</td>
+                                  <td>
+                                    <span style={{ fontFamily:"'DM Mono'", fontSize:9, color:ROUTE_COLORS[c.top_route]||'var(--muted)', background:(ROUTE_COLORS[c.top_route]||'#64748b')+'18', border:`1px solid ${(ROUTE_COLORS[c.top_route]||'#64748b')}40`, borderRadius:4, padding:'2px 7px' }}>
+                                      {routeLabel[c.top_route]||c.top_route||'—'}
+                                    </span>
+                                  </td>
+                                  <td style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted)', whiteSpace:'nowrap' }}>
+                                    {c.last_query_at ? new Date(c.last_query_at).toLocaleDateString('en-AU',{day:'2-digit',month:'short'}) : '—'}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </motion.div>
+
+                    </div>
+                  </>
+                )}
+
+                {/* ── Admin RAG Chat ── */}
+                <div className="section-label" style={{ marginBottom:12 }}>ADMIN DATA CHAT</div>
+                <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.25, duration:0.38, ease:E }}>
+                  {/* Client selector */}
+                  <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:16, paddingBottom:14, borderBottom:'1px solid var(--border)' }}>
+                    <span style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted)', letterSpacing:'0.08em' }}>QUERYING</span>
+                    <select value={chatClientId} onChange={e => { setChatClientId(e.target.value); setChatMessages([{ role:'system', text:'Select a client above and ask anything about their call data — every answer is grounded in real call records.' }]) }}
+                      style={{ fontFamily:"'DM Mono'", fontSize:12, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 12px', cursor:'pointer' }}>
+                      <option value="">— pick a client —</option>
+                      {clients.map(c => <option key={c.client_id} value={c.client_id}>{c.name}</option>)}
+                    </select>
+                    <div style={{ flex:1 }} />
+                    <span className="tag tag-purple" style={{ fontSize:9 }}>RAG</span>
+                    <span className="tag tag-green"  style={{ fontSize:9 }}>Live DB</span>
+                    <motion.button onClick={() => setChatMessages([{ role:'system', text:'Select a client above and ask anything about their call data — every answer is grounded in real call records.' }])}
+                      className="export-btn" style={{ fontSize:10, padding:'4px 10px' }}
+                      whileHover={{ scale:1.04 }} whileTap={{ scale:0.95 }}>
+                      Clear
+                    </motion.button>
+                  </div>
+
+                  {/* Messages */}
+                  <div style={{ maxHeight:380, overflowY:'auto', display:'flex', flexDirection:'column', gap:12, marginBottom:14 }}>
+                    {chatMessages.map((m, i) => (
+                      <div key={i} style={{ display:'flex', gap:10, alignItems:'flex-start' }}>
+                        <div style={{ flexShrink:0, width:30, height:30, borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, fontWeight:700, fontFamily:"'DM Mono'",
+                          background: m.role==='user' ? '#818cf820' : m.role==='system' ? '#6ee7b715' : '#22c55e18',
+                          color:      m.role==='user' ? 'var(--accent2)' : m.role==='system' ? '#6ee7b7' : '#22c55e',
+                          border:     `1px solid ${m.role==='user' ? '#818cf830' : m.role==='system' ? '#6ee7b730' : '#22c55e30'}`,
+                        }}>
+                          {m.role==='user' ? 'You' : m.role==='system' ? 'H' : 'AI'}
+                        </div>
+                        <div style={{ flex:1, background:'var(--surface)', border:'1px solid var(--border)', borderRadius:10, padding:'10px 14px', fontSize:13, lineHeight:1.65, whiteSpace:'pre-wrap', color:'var(--text)' }}>
+                          {m.text}
+                          {m.route && m.route !== 'error' && (
+                            <div style={{ marginTop:8 }}>
+                              <span style={{ fontFamily:"'DM Mono'", fontSize:9, color: ROUTE_COLORS[m.route]||'var(--muted)', background:(ROUTE_COLORS[m.route]||'#64748b')+'18', border:`1px solid ${(ROUTE_COLORS[m.route]||'#64748b')}40`, borderRadius:4, padding:'1px 7px' }}>
+                                {routeLabel[m.route]||m.route}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                    {chatLoading && (
+                      <div style={{ display:'flex', gap:10, alignItems:'flex-start' }}>
+                        <div style={{ width:30, height:30, borderRadius:'50%', background:'#22c55e18', border:'1px solid #22c55e30', display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, color:'#22c55e', fontFamily:"'DM Mono'" }}>AI</div>
+                        <div style={{ background:'var(--surface)', border:'1px solid var(--border)', borderRadius:10, padding:'12px 16px' }}>
+                          <div className="chat-typing"><span/><span/><span/></div>
+                        </div>
+                      </div>
+                    )}
+                    <div ref={chatBottomRef} />
+                  </div>
+
+                  {/* Suggestion pills */}
+                  <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginBottom:10 }}>
+                    {['How many calls do I have?','What is the success rate?','Which agent is performing worst?','What topics are most common?','Show me the worst calls'].map(p => (
+                      <motion.span key={p}
+                        onClick={() => sendAdminChat(p)}
+                        whileHover={{ scale:1.04, y:-1 }} whileTap={{ scale:0.95 }}
+                        style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--accent2)', background:'#818cf810', border:'1px solid #818cf828', borderRadius:20, padding:'4px 11px', cursor: chatClientId ? 'pointer' : 'not-allowed', opacity: chatClientId ? 1 : 0.4 }}>
+                        {p}
+                      </motion.span>
+                    ))}
+                  </div>
+
+                  {/* Input */}
+                  <div style={{ display:'flex', gap:8 }}>
+                    <input
+                      value={chatInput}
+                      onChange={e => setChatInput(e.target.value)}
+                      onKeyDown={e => e.key==='Enter' && sendAdminChat()}
+                      placeholder={chatClientId ? `Ask about ${clients.find(c=>c.client_id===chatClientId)?.name||'this client'}…` : 'Select a client first…'}
+                      disabled={chatLoading || !chatClientId}
+                      style={{ flex:1, fontFamily:"'DM Mono'", fontSize:12, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:8, padding:'9px 14px', outline:'none' }}
+                    />
+                    <motion.button onClick={() => sendAdminChat()} disabled={chatLoading || !chatInput.trim() || !chatClientId}
+                      style={{ fontFamily:"'DM Mono'", fontSize:12, padding:'9px 20px', borderRadius:8, border:'none', background:'var(--accent2)', color:'#0d0d14', fontWeight:700, cursor:'pointer', opacity: (!chatInput.trim()||!chatClientId) ? 0.4 : 1 }}
+                      whileHover={{ scale:1.04 }} whileTap={{ scale:0.95 }}>
+                      Send →
+                    </motion.button>
+                  </div>
+                </motion.div>
+              </>
+            )
+          })()}
 
           {/* ════════════════════ FEED ════════════════════ */}
           {tab === 'feed' && (
@@ -586,7 +1563,7 @@ export default function AdminApp() {
               {feedLoad && <div className="loading-bar" />}
               <motion.div
                 className="card"
-                style={{ padding: 0, overflow: 'hidden' }}
+                style={{ padding: 0, overflow: 'clip' }}
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, ease: E }}
               >
@@ -677,7 +1654,7 @@ export default function AdminApp() {
                   <span className="tag tag-purple">PROVISION</span>
                 </div>
                 <form onSubmit={handleCreateUser} style={{ marginTop: 16 }}>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 160px', gap: 12, marginBottom: 12 }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 12, marginBottom: 12 }}>
                     <div>
                       <div style={{ fontFamily: "'DM Mono'", fontSize: 10, color: 'var(--muted)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: 6 }}>Email</div>
                       <input className="filter-search" type="email" placeholder="user@example.com" style={{ width: '100%' }}
@@ -728,7 +1705,7 @@ export default function AdminApp() {
 
               <motion.div
                 className="card"
-                style={{ padding: 0, overflow: 'hidden' }}
+                style={{ padding: 0, overflow: 'clip' }}
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.4, ease: E }}
               >
@@ -773,6 +1750,162 @@ export default function AdminApp() {
                   </table>
                 </div>
               </motion.div>
+            </>
+          )}
+
+          {/* ════════════════════ ALERTS ════════════════════ */}
+          {tab === 'alerts' && (
+            <>
+              <div className="section-label">CLIENT ALERT CONFIGURATION</div>
+
+              {/* Toast */}
+              <AnimatePresence>
+                {alertToast && (
+                  <motion.div
+                    style={{ position:'fixed', top:72, right:24, zIndex:9999, padding:'10px 18px', borderRadius:10, fontSize:13, fontFamily:'Inter,sans-serif', fontWeight:500, background: alertToast.ok ? '#6ee7b720' : '#f8717120', border: `1px solid ${alertToast.ok ? '#6ee7b740' : '#f8717140'}`, color: alertToast.ok ? '#6ee7b7' : '#f87171', backdropFilter:'blur(8px)' }}
+                    initial={{ opacity:0, y:-14, scale:0.95 }} animate={{ opacity:1, y:0, scale:1 }} exit={{ opacity:0, y:-10, scale:0.95 }}
+                    transition={{ type:'spring', stiffness:340, damping:24 }}>
+                    {alertToast.msg}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Client selector */}
+              <motion.div className="card" style={{ padding:'16px 20px', marginBottom:16, display:'flex', alignItems:'center', gap:16 }}
+                initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.3 }}>
+                <span style={{ fontFamily:"'DM Mono'", fontSize:11, color:'var(--muted)', letterSpacing:'0.06em' }}>CLIENT</span>
+                <select
+                  value={alertClientId}
+                  onChange={e => setAlertClientId(e.target.value)}
+                  style={{ fontFamily:"'DM Mono'", fontSize:12, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 12px', cursor:'pointer' }}>
+                  {clients.map(c => <option key={c.client_id} value={c.client_id}>{c.name} ({c.client_id})</option>)}
+                </select>
+                <div style={{ flex:1 }} />
+                <motion.button
+                  onClick={() => { api.post(`/alerts/digest/${alertClientId}`).then(() => showAlertToast('Digest sending')).catch(() => showAlertToast('Failed', false)) }}
+                  style={{ fontFamily:"'DM Mono'", fontSize:11, padding:'6px 14px', borderRadius:6, border:'1px solid var(--border2)', background:'transparent', color:'var(--muted2)', cursor:'pointer', letterSpacing:'0.04em' }}
+                  whileHover={{ borderColor:'var(--accent2)', color:'var(--accent2)' }} whileTap={{ scale:0.96 }}>
+                  Send Digest
+                </motion.button>
+                <motion.button
+                  onClick={runAlertChecks} disabled={alertRunning}
+                  style={{ fontFamily:"'DM Mono'", fontSize:11, padding:'6px 14px', borderRadius:6, border:'1px solid var(--accent2)', background:'var(--accent2)', color:'#000', cursor:'pointer', letterSpacing:'0.04em', opacity: alertRunning ? 0.6 : 1 }}
+                  whileHover={{ opacity:0.85 }} whileTap={{ scale:0.96 }}>
+                  {alertRunning ? 'Checking...' : 'Run Checks'}
+                </motion.button>
+              </motion.div>
+
+              {alertLoading ? (
+                <div className="loading-bar" />
+              ) : (
+                <>
+                  {/* Alert type cards */}
+                  <motion.div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(340px,1fr))', gap:12, marginBottom:32 }}
+                    initial="hidden" animate="show"
+                    variants={{ hidden:{}, show:{ transition:{ staggerChildren:0.06 } } }}>
+                    {ADMIN_ALERT_TYPES.map(({ id, label, desc }) => {
+                      const draft    = alertDrafts[id] || { enabled:false, email:'', min_priority:'warning' }
+                      const saved    = alertConfigs[id]
+                      const isSaving = alertSaving === id
+                      const isTesting = alertTesting === id
+                      const isDirty  = JSON.stringify(draft) !== JSON.stringify({ enabled: saved?.enabled ?? false, email: saved?.email ?? '', min_priority: saved?.min_priority ?? 'warning' })
+                      return (
+                        <motion.div key={id}
+                          variants={{ hidden:{opacity:0,y:16}, show:{opacity:1,y:0,transition:{duration:0.3}} }}
+                          style={{ background:'var(--surface)', border:`1px solid ${draft.enabled ? 'var(--accent2)' : 'var(--border)'}`, borderRadius:12, padding:'14px 16px', transition:'border-color 0.2s' }}>
+                          <div style={{ display:'flex', alignItems:'flex-start', gap:12 }}>
+                            <div style={{ flex:1 }}>
+                              <div style={{ fontFamily:'Inter,sans-serif', fontSize:13, fontWeight:600, color:'var(--text)', marginBottom:3 }}>{label}</div>
+                              <div style={{ fontFamily:'Inter,sans-serif', fontSize:11, color:'var(--muted)', lineHeight:1.5 }}>{desc}</div>
+                            </div>
+                            <label style={{ display:'flex', alignItems:'center', cursor:'pointer', flexShrink:0 }}>
+                              <input type="checkbox" checked={draft.enabled} onChange={e => updateAlertDraft(id, 'enabled', e.target.checked)} style={{ display:'none' }} />
+                              <span style={{ display:'inline-flex', width:36, height:20, borderRadius:10, background: draft.enabled ? 'var(--accent2)' : 'var(--surface3,#2a2a3a)', border:'1px solid var(--border2)', position:'relative', transition:'background 0.2s', cursor:'pointer' }}>
+                                <span style={{ position:'absolute', top:2, left: draft.enabled ? 18 : 2, width:14, height:14, borderRadius:'50%', background:'#fff', transition:'left 0.18s', boxShadow:'0 1px 3px #0004' }} />
+                              </span>
+                            </label>
+                          </div>
+                          <AnimatePresence initial={false}>
+                          {draft.enabled && (
+                            <motion.div initial={{height:0,opacity:0}} animate={{height:'auto',opacity:1}} exit={{height:0,opacity:0}} transition={{duration:0.22}} style={{overflow:'hidden'}}>
+                              <div style={{ marginTop:12, display:'flex', gap:8, flexWrap:'wrap' }}>
+                                <input type="email" value={draft.email} placeholder="Email address"
+                                  onChange={e => updateAlertDraft(id, 'email', e.target.value)}
+                                  style={{ flex:1, minWidth:180, fontFamily:"'DM Mono'", fontSize:11, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 10px' }} />
+                                {id !== 'weekly_digest' && (
+                                  <select value={draft.min_priority} onChange={e => updateAlertDraft(id, 'min_priority', e.target.value)}
+                                    style={{ fontFamily:"'DM Mono'", fontSize:11, background:'var(--surface2)', color:'var(--muted2)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 10px' }}>
+                                    <option value="warning">Warning +</option>
+                                    <option value="critical">Critical only</option>
+                                  </select>
+                                )}
+                              </div>
+                              <div style={{ marginTop:10, display:'flex', alignItems:'center', gap:8 }}>
+                                {saved?.last_triggered && (
+                                  <span style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted)', flex:1 }}>
+                                    Last: {new Date(saved.last_triggered).toLocaleString('en-AU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
+                                  </span>
+                                )}
+                                <div style={{ flex:1 }} />
+                                <motion.button onClick={() => sendAlertTest(id)} disabled={isTesting}
+                                  style={{ fontFamily:"'DM Mono'", fontSize:10, padding:'4px 10px', borderRadius:5, border:'1px solid var(--border2)', background:'transparent', color:'var(--muted2)', cursor:'pointer' }}
+                                  whileHover={{ borderColor:'var(--accent3)', color:'var(--accent3)' }} whileTap={{ scale:0.95 }}>
+                                  {isTesting ? 'Sending...' : 'Test email'}
+                                </motion.button>
+                                <motion.button onClick={() => saveAlertConfig(id)} disabled={isSaving || !isDirty}
+                                  style={{ fontFamily:"'DM Mono'", fontSize:10, padding:'4px 10px', borderRadius:5, border:`1px solid ${isDirty ? 'var(--accent2)' : 'var(--border)'}`, background: isDirty ? 'var(--accent2)' : 'transparent', color: isDirty ? '#000' : 'var(--muted)', cursor: isDirty ? 'pointer' : 'default' }}
+                                  whileHover={{ opacity:0.85 }} whileTap={{ scale:0.95 }}>
+                                  {isSaving ? 'Saving...' : isDirty ? 'Save' : 'Saved ✓'}
+                                </motion.button>
+                              </div>
+                            </motion.div>
+                          )}
+                          </AnimatePresence>
+                        </motion.div>
+                      )
+                    })}
+                  </motion.div>
+
+                  {/* Alert history */}
+                  <div className="section-label">ALERT HISTORY</div>
+                  <motion.div className="card" style={{ padding:0, overflow:'clip' }}
+                    initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.15, duration:0.3 }}>
+                    {alertHistory.length === 0 ? (
+                      <div style={{ padding:24, color:'var(--muted)', fontFamily:"'DM Mono'", fontSize:12, textAlign:'center' }}>
+                        No alerts sent yet — save a config and click "Run Checks"
+                      </div>
+                    ) : (
+                      <table className="god-table">
+                        <thead>
+                          <tr>
+                            <th>Alert Type</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Sent At</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {alertHistory.map((log, i) => {
+                            const meta = ALERT_STATUS_META[log.status] || ALERT_STATUS_META.failed
+                            return (
+                              <motion.tr key={log.id || i}
+                                initial={{ opacity:0, x:-10 }} animate={{ opacity:1, x:0 }}
+                                transition={{ delay: i * 0.04, duration:0.2 }}>
+                                <td style={{ fontFamily:"'DM Mono'", fontSize:11 }}>{log.alert_type?.replace(/_/g,' ') || '—'}</td>
+                                <td style={{ fontFamily:"'DM Mono'", fontSize:11, maxWidth:280, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{log.subject || '—'}</td>
+                                <td><span style={{ fontFamily:"'DM Mono'", fontSize:10, fontWeight:700, color: meta.color }}>{meta.label}</span></td>
+                                <td style={{ fontFamily:"'DM Mono'", fontSize:11, whiteSpace:'nowrap' }}>
+                                  {log.sent_at ? new Date(log.sent_at).toLocaleString('en-AU',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}) : '—'}
+                                </td>
+                              </motion.tr>
+                            )
+                          })}
+                        </tbody>
+                      </table>
+                    )}
+                  </motion.div>
+                </>
+              )}
             </>
           )}
 

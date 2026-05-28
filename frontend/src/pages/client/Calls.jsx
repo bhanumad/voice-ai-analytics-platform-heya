@@ -1,10 +1,5 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import {
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, Cell, PieChart, Pie, Legend,
-  AreaChart, Area,
-} from 'recharts'
 import { useClientData } from '../../hooks/useClientData'
 import { useFilters } from '../../context/FilterContext'
 import api from '../../api/apiClient'
@@ -62,6 +57,33 @@ function EmotionBadge({ emotion, score }) {
   )
 }
 
+const GRADE_COLORS = { A: '#22c55e', B: '#6ee7b7', C: '#fbbf24', D: '#fb923c', F: '#ef4444' }
+
+const STATUS_META = {
+  processing: { color: '#fbbf24', label: 'PROCESSING', pulse: true  },
+  complete:   { color: '#22c55e', label: 'COMPLETE',   pulse: false },
+  ingested:   { color: '#818cf8', label: 'INGESTED',   pulse: false },
+  failed:     { color: '#ef4444', label: 'FAILED',     pulse: false },
+}
+
+function getLiveStatus(c) {
+  if (c.processing_status === 'pending_audio') return 'processing'
+  if (c.processing_status === 'failed')        return 'failed'
+  if (c.quality_score != null)                 return 'complete'
+  return 'ingested'
+}
+
+function timeAgo(ts) {
+  if (!ts) return '—'
+  const diff = Date.now() - ts
+  if (diff < 30000)    return 'just now'
+  if (diff < 3600000)  return `${Math.floor(diff / 60000)}m ago`
+  if (diff < 86400000) return `${Math.floor(diff / 3600000)}h ago`
+  return new Date(ts).toLocaleDateString('en-AU', { day: '2-digit', month: 'short' })
+}
+
+const LIVE_POLL_SEC = 5
+
 async function downloadCSV(clientId) {
   const res = await api.get(`/export/csv/${clientId}`, { responseType: 'blob' })
   const url  = URL.createObjectURL(new Blob([res.data], { type: 'text/csv' }))
@@ -84,12 +106,67 @@ export default function Calls() {
     dateFrom, setDateFrom, dateTo, setDateTo,
     filterFlow, setFilterFlow, filterDir, setFilterDir,
     filterTraj, setFilterTraj, filterTopic, setFilterTopic,
+    filterAgent, setFilterAgent,
     clearFilters,
   } = useFilters()
+
+  // Derive unique agent names from the loaded insights (dynamic — works for any client)
+  const agentOptions = useMemo(() => (
+    [...new Set(insights.map(r => r.agent_name).filter(Boolean))].sort()
+  ), [insights])
+  const [viewMode,      setViewMode]      = useState('analytics')
   const [search,        setSearch]        = useState('')
   const [selected,      setSelected]      = useState(null)
   const [callDetail,    setCallDetail]    = useState(null)
   const [detailLoading, setDetailLoading] = useState(false)
+
+  // Live feed state
+  const [liveCalls,     setLiveCalls]     = useState([])
+  const [liveNewIds,    setLiveNewIds]    = useState(new Set())
+  const [liveLastSync,  setLiveLastSync]  = useState(null)
+  const [liveCountdown, setLiveCountdown] = useState(LIVE_POLL_SEC)
+  const [liveLoading,   setLiveLoading]   = useState(false)
+  const liveSeenRef = useRef(new Set())
+
+  const fetchLive = useCallback((silent = false) => {
+    if (!clientId) return
+    if (!silent) setLiveLoading(true)
+    api.get(`/feed/${clientId}`)
+      .then(r => {
+        const fresh = r.data.calls || []
+        const freshNew = new Set()
+        fresh.forEach(c => {
+          if (!liveSeenRef.current.has(c.call_id)) {
+            freshNew.add(c.call_id)
+            liveSeenRef.current.add(c.call_id)
+          }
+        })
+        setLiveCalls(fresh)
+        if (freshNew.size > 0) {
+          setLiveNewIds(freshNew)
+          setTimeout(() => setLiveNewIds(new Set()), 3500)
+        }
+        setLiveLastSync(new Date())
+        setLiveCountdown(LIVE_POLL_SEC)
+      })
+      .catch(console.error)
+      .finally(() => setLiveLoading(false))
+  }, [clientId])
+
+  useEffect(() => {
+    if (viewMode === 'live') fetchLive()
+  }, [viewMode, fetchLive])
+
+  useEffect(() => {
+    if (viewMode !== 'live') return
+    const tick = setInterval(() => {
+      setLiveCountdown(c => {
+        if (c <= 1) { fetchLive(true); return LIVE_POLL_SEC }
+        return c - 1
+      })
+    }, 1000)
+    return () => clearInterval(tick)
+  }, [viewMode, fetchLive])
 
   useEffect(() => {
     if (!selected || !clientId) { setCallDetail(null); return }
@@ -102,16 +179,20 @@ export default function Calls() {
 
   const filtered = insights.filter(r => {
     if (search && !r.call_id.toLowerCase().includes(search.toLowerCase())) return false
-    if (filterFlow !== 'all' && r.conversation_flow     !== filterFlow) return false
-    if (filterDir  !== 'all' && r.direction             !== filterDir)  return false
-    if (filterTraj  !== 'all' && r.sentiment_trajectory !== filterTraj)  return false
-    if (filterTopic !== 'all' && r.topic                !== filterTopic) return false
+    if (filterFlow  !== 'all' && r.conversation_flow     !== filterFlow)  return false
+    if (filterDir   !== 'all' && r.direction             !== filterDir)   return false
+    if (filterTraj  !== 'all' && r.sentiment_trajectory  !== filterTraj)  return false
+    if (filterTopic !== 'all' && r.topic                 !== filterTopic) return false
+    if (filterAgent !== 'all' && r.agent_name            !== filterAgent) return false
     if (dateFrom && r.start_timestamp) {
-      if (r.start_timestamp < new Date(dateFrom).getTime()) return false
+      const d = new Date(r.start_timestamp)
+      const ld = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
+      if (ld < dateFrom) return false
     }
     if (dateTo && r.start_timestamp) {
-      // include the whole "to" day by adding 23:59:59
-      if (r.start_timestamp > new Date(dateTo).getTime() + 86399999) return false
+      const d = new Date(r.start_timestamp)
+      const ld = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
+      if (ld > dateTo) return false
     }
     return true
   })
@@ -120,79 +201,8 @@ export default function Calls() {
     (b.start_timestamp || 0) - (a.start_timestamp || 0)
   )
 
-  // ── Chart data — derived from `filtered`, updates on every filter change ──
-  const chartData = useMemo(() => {
-    const hist = [
-      { range: '0–20',   count: 0 },
-      { range: '20–40',  count: 0 },
-      { range: '40–60',  count: 0 },
-      { range: '60–80',  count: 0 },
-      { range: '80–100', count: 0 },
-    ]
-    const flowMap   = { smooth: 0, moderate: 0, poor: 0 }
-    const trajMap   = { improving: 0, stable: 0, deteriorating: 0 }
-    const outcomeMap = { successful: 0, unsuccessful: 0 }
-    const timeMap   = {}
-
-    filtered.forEach(r => {
-      // engagement histogram
-      const eng = parseFloat(r.engagement_score) || 0
-      hist[Math.min(Math.floor(eng / 20), 4)].count++
-
-      // flow
-      if (r.conversation_flow in flowMap) flowMap[r.conversation_flow]++
-
-      // trajectory
-      if (r.sentiment_trajectory in trajMap) trajMap[r.sentiment_trajectory]++
-
-      // outcome
-      if (r.call_successful === true)  outcomeMap.successful++
-      if (r.call_successful === false) outcomeMap.unsuccessful++
-
-      // calls over time — bucket by YYYY-MM-DD
-      if (r.start_timestamp) {
-        const d   = new Date(r.start_timestamp)
-        const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`
-        if (!timeMap[key]) timeMap[key] = {
-          dateKey: key,
-          label: d.toLocaleDateString('en-AU', { day:'2-digit', month:'short' }),
-          count: 0,
-        }
-        timeMap[key].count++
-      }
-    })
-
-    const flowData = [
-      { name: 'Smooth',   value: flowMap.smooth,   color: '#6ee7b7' },
-      { name: 'Moderate', value: flowMap.moderate, color: '#fb923c' },
-      { name: 'Poor',     value: flowMap.poor,     color: '#f87171' },
-    ].filter(d => d.value > 0)
-
-    const trajData = [
-      { name: 'Improving',     value: trajMap.improving,     fill: '#6ee7b7' },
-      { name: 'Stable',        value: trajMap.stable,        fill: '#818cf8' },
-      { name: 'Deteriorating', value: trajMap.deteriorating, fill: '#f87171' },
-    ]
-
-    const outcomeData = [
-      { name: 'Successful',   value: outcomeMap.successful,   fill: '#6ee7b7' },
-      { name: 'Unsuccessful', value: outcomeMap.unsuccessful, fill: '#f87171' },
-    ]
-
-    const timeData = Object.values(timeMap).sort((a, b) => a.dateKey.localeCompare(b.dateKey))
-
-    return { hist, flowData, trajData, outcomeData, timeData }
-  }, [filtered])
-
-  const TT = {
-    contentStyle: { background: '#1a1a24', border: '1px solid #ffffff18', borderRadius: 8, fontSize: 12 },
-    labelStyle:   { color: '#f1f5f9' },
-    itemStyle:    { color: '#94a3b8' },
-    cursor:       { fill: '#ffffff08' },
-  }
-
   const filtersActive = search || filterFlow !== 'all' || filterDir !== 'all' ||
-    filterTraj !== 'all' || filterTopic !== 'all' || dateFrom || dateTo
+    filterTraj !== 'all' || filterTopic !== 'all' || filterAgent !== 'all' || dateFrom || dateTo
 
   return (
     <div>
@@ -201,22 +211,62 @@ export default function Calls() {
       <div className="page-header">
         <div>
           <h2 className="page-title">Calls</h2>
-          <div className="page-sub">{filtered.length} of {insights.length} calls shown</div>
+          <div className="page-sub">
+            {viewMode === 'live'
+              ? `${liveCalls.length} most recent calls · auto-updates every ${LIVE_POLL_SEC}s`
+              : `${filtered.length} of ${insights.length} calls shown`}
+          </div>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <motion.button className="export-btn" onClick={() => downloadCSV(clientId)}
-            whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 20 }}>
-            ↓ Export CSV
-          </motion.button>
-          <motion.button className="export-btn export-btn-primary" onClick={() => openReport(clientId)}
-            whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
-            transition={{ type: 'spring', stiffness: 400, damping: 20 }}>
-            ↗ PDF Report
-          </motion.button>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+          {/* View mode toggle */}
+          <div style={{ display: 'flex', background: 'var(--surface2)', borderRadius: 8, padding: 3, gap: 2 }}>
+            {[{ id: 'analytics', label: 'Analytics' }, { id: 'live', label: '● Live' }].map(({ id, label }) => (
+              <motion.button key={id} onClick={() => setViewMode(id)}
+                style={{
+                  fontFamily: "'DM Mono'", fontSize: 11, letterSpacing: '0.04em',
+                  padding: '5px 12px', borderRadius: 6, border: 'none', cursor: 'pointer',
+                  background: viewMode === id ? 'var(--surface3, #2a2a3a)' : 'transparent',
+                  color: viewMode === id ? (id === 'live' ? '#22c55e' : 'var(--text)') : 'var(--muted)',
+                  transition: 'all 0.15s ease',
+                }}
+                whileTap={{ scale: 0.95 }}>
+                {label}
+              </motion.button>
+            ))}
+          </div>
+          {viewMode === 'analytics' && <>
+            <motion.button className="export-btn" onClick={() => downloadCSV(clientId)}
+              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}>
+              ↓ Export CSV
+            </motion.button>
+            <motion.button className="export-btn export-btn-primary" onClick={() => openReport(clientId)}
+              whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 20 }}>
+              ↗ PDF Report
+            </motion.button>
+          </>}
+          {viewMode === 'live' && (
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: "'DM Mono'", fontSize: 10, letterSpacing: '0.06em' }}>
+              <AnimatePresence>
+                {liveNewIds.size > 0 && (
+                  <motion.span
+                    initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
+                    style={{ color: '#22c55e', background: '#22c55e15', border: '1px solid #22c55e40', borderRadius: 6, padding: '3px 10px' }}>
+                    +{liveNewIds.size} new
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 6px #22c55e', display: 'inline-block', animation: 'pulse-green 2s infinite' }} />
+              <span style={{ color: '#22c55e' }}>LIVE</span>
+              <span style={{ color: 'var(--muted)', marginLeft: 6 }}>refresh in {liveCountdown}s</span>
+              {liveLastSync && <span style={{ color: 'var(--muted)' }}>· {liveLastSync.toLocaleTimeString('en-AU', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>}
+            </div>
+          )}
         </div>
       </div>
 
+      {viewMode === 'analytics' && (<>
       {/* Filter bar */}
       <div className="filter-bar">
         <input
@@ -254,6 +304,14 @@ export default function Calls() {
           <option value="follow_up">Follow Up</option>
           <option value="general">General</option>
         </select>
+        {agentOptions.length > 0 && (
+          <select className="filter-select" value={filterAgent} onChange={e => setFilterAgent(e.target.value)}>
+            <option value="all">All agents</option>
+            {agentOptions.map(name => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+          </select>
+        )}
         <div className="filter-date-group">
           <label className="filter-date-label">From</label>
           <input
@@ -272,7 +330,7 @@ export default function Calls() {
             onChange={e => setDateTo(e.target.value)}
           />
         </div>
-        {(search || filterFlow !== 'all' || filterDir !== 'all' || filterTraj !== 'all' || filterTopic !== 'all' || dateFrom || dateTo) && (
+        {(search || filterFlow !== 'all' || filterDir !== 'all' || filterTraj !== 'all' || filterTopic !== 'all' || filterAgent !== 'all' || dateFrom || dateTo) && (
           <motion.button className="filter-clear" onClick={() => { setSearch(''); clearFilters() }}
             whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
             initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
@@ -306,141 +364,17 @@ export default function Calls() {
             )}
           </div>
 
-          {filtered.length > 0 && (
-            <div className="chart-grid" style={{ marginBottom: 8 }}>
-
-              {/* Engagement distribution */}
-              <div className="card">
-                <div className="card-header">
-                  <div>
-                    <div className="card-title">Engagement Distribution</div>
-                    <div className="card-desc">score buckets for filtered calls</div>
-                  </div>
-                  <span className="tag tag-purple">HISTOGRAM</span>
-                </div>
-                <div className="chart-wrap">
-                  <ResponsiveContainer width="100%" height={180}>
-                    <BarChart data={chartData.hist} margin={{ top:4, right:8, left:-24, bottom:0 }}>
-                      <defs>
-                        <linearGradient id="eng-grad-calls" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%"   stopColor="#818cf8"/>
-                          <stop offset="100%" stopColor="#6ee7b7" stopOpacity={0.6}/>
-                        </linearGradient>
-                      </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08"/>
-                      <XAxis dataKey="range" tick={{ fill:'#64748b', fontSize:10 }}/>
-                      <YAxis allowDecimals={false} tick={{ fill:'#64748b', fontSize:10 }}/>
-                      <Tooltip {...TT} formatter={v => [v, 'calls']}/>
-                      <Bar dataKey="count" fill="url(#eng-grad-calls)" radius={[4,4,0,0]}/>
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Calls over time */}
-              <div className="card">
-                <div className="card-header">
-                  <div>
-                    <div className="card-title">Calls Over Time</div>
-                    <div className="card-desc">daily volume for filtered calls</div>
-                  </div>
-                  <span className="tag tag-green">TIMELINE</span>
-                </div>
-                <div className="chart-wrap">
-                  {chartData.timeData.length > 1 ? (
-                    <ResponsiveContainer width="100%" height={180}>
-                      <AreaChart data={chartData.timeData} margin={{ top:4, right:8, left:-24, bottom:0 }}>
-                        <defs>
-                          <linearGradient id="time-grad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%"   stopColor="#6ee7b7" stopOpacity={0.4}/>
-                            <stop offset="100%" stopColor="#6ee7b7" stopOpacity={0}/>
-                          </linearGradient>
-                        </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08"/>
-                        <XAxis dataKey="label" tick={{ fill:'#64748b', fontSize:10 }} interval="preserveStartEnd"/>
-                        <YAxis allowDecimals={false} tick={{ fill:'#64748b', fontSize:10 }}/>
-                        <Tooltip {...TT} formatter={v => [v, 'calls']}/>
-                        <Area type="monotone" dataKey="count" stroke="#6ee7b7" strokeWidth={2} fill="url(#time-grad)"/>
-                      </AreaChart>
-                    </ResponsiveContainer>
-                  ) : (
-                    <div style={{ height:180, display:'flex', alignItems:'center', justifyContent:'center', color:'var(--muted)', fontSize:12 }}>
-                      {chartData.timeData.length === 1
-                        ? `All ${filtered.length} calls on ${chartData.timeData[0].label}`
-                        : 'No timestamp data'}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Flow breakdown */}
-              <div className="card">
-                <div className="card-header">
-                  <div>
-                    <div className="card-title">Call Flow</div>
-                    <div className="card-desc">smooth / moderate / poor</div>
-                  </div>
-                  <span className="tag tag-green">FLOW</span>
-                </div>
-                <div className="chart-wrap">
-                  <ResponsiveContainer width="100%" height={180}>
-                    <PieChart>
-                      <Pie data={chartData.flowData} cx="50%" cy="50%" innerRadius={46} outerRadius={70} dataKey="value" paddingAngle={3}>
-                        {chartData.flowData.map((d, i) => <Cell key={i} fill={d.color}/>)}
-                      </Pie>
-                      <Tooltip {...TT} formatter={(v, name) => [v + ' calls', name]}/>
-                      <Legend iconSize={8} formatter={v => <span style={{ color:'#94a3b8', fontSize:10 }}>{v}</span>}/>
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-              {/* Trajectory + Outcome */}
-              <div className="card">
-                <div className="card-header">
-                  <div>
-                    <div className="card-title">Trajectory &amp; Outcome</div>
-                    <div className="card-desc">sentiment trend + call success</div>
-                  </div>
-                  <span className="tag tag-purple">BREAKDOWN</span>
-                </div>
-                <div className="chart-wrap">
-                  <ResponsiveContainer width="100%" height={180}>
-                    <BarChart
-                      data={[
-                        ...chartData.trajData,
-                        { name: '', value: 0, fill: 'transparent' },
-                        ...chartData.outcomeData,
-                      ]}
-                      margin={{ top:4, right:8, left:-24, bottom:0 }}
-                      layout="vertical"
-                    >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" horizontal={false}/>
-                      <XAxis type="number" allowDecimals={false} tick={{ fill:'#64748b', fontSize:10 }}/>
-                      <YAxis type="category" dataKey="name" tick={{ fill:'#94a3b8', fontSize:10 }} width={80}/>
-                      <Tooltip {...TT} formatter={v => [v, 'calls']}/>
-                      <Bar dataKey="value" radius={[0,4,4,0]}>
-                        {[...chartData.trajData, { fill:'transparent' }, ...chartData.outcomeData].map((d, i) => (
-                          <Cell key={i} fill={d.fill || 'transparent'}/>
-                        ))}
-                      </Bar>
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </div>
-
-            </div>
-          )}
         </motion.div>
       </AnimatePresence>
 
       {/* Call table */}
-      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
+      <div className="card" style={{ padding: 0, overflow: 'clip' }}>
         <div className="table-wrap" style={{ margin: 0 }}>
           <table>
             <thead>
               <tr>
                 <th>Call ID</th>
+                <th>Agent</th>
                 <th>Date &amp; Time</th>
                 <th>Duration</th>
                 <th>Direction</th>
@@ -456,7 +390,7 @@ export default function Calls() {
             </thead>
             <tbody>
               {sorted.length === 0 ? (
-                <tr><td colSpan={12} style={{ textAlign: 'center', padding: 24, color: 'var(--muted)' }}>
+                <tr><td colSpan={13} style={{ textAlign: 'center', padding: 24, color: 'var(--muted)' }}>
                   {loading ? 'Loading...' : 'No calls match your filters'}
                 </td></tr>
               ) : sorted.map(r => {
@@ -467,6 +401,17 @@ export default function Calls() {
                   whileHover={{ backgroundColor: '#ffffff06' }}
                   transition={{ duration: 0.12 }}>
                   <td style={{ fontFamily: "'DM Mono'", fontSize: 11 }}>{r.call_id}</td>
+                  <td>
+                    {r.agent_name
+                      ? <span style={{
+                          fontFamily: "'DM Mono'", fontSize: 11, fontWeight: 600,
+                          color: 'var(--accent2)',
+                          background: '#818cf812',
+                          border: '1px solid #818cf830',
+                          borderRadius: 5, padding: '2px 8px', whiteSpace: 'nowrap',
+                        }}>{r.agent_name}</span>
+                      : <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
+                  </td>
                   <td style={{ fontFamily: "'DM Mono'", fontSize: 11, whiteSpace: 'nowrap' }}>
                     {r.start_timestamp
                       ? new Date(r.start_timestamp).toLocaleString('en-AU', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })
@@ -528,6 +473,106 @@ export default function Calls() {
           </table>
         </div>
       </div>
+
+      </>)}
+
+      {/* Live Feed view */}
+      {viewMode === 'live' && (
+        <>
+          {liveLoading && <div className="loading-bar" />}
+          <motion.div
+            style={{ display: 'flex', gap: 20, marginBottom: 16, flexWrap: 'wrap' }}
+            initial="hidden" animate="show"
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.07 } } }}
+          >
+            {Object.entries(STATUS_META).map(([key, meta]) => (
+              <motion.div key={key}
+                variants={{ hidden: { opacity: 0, x: -8 }, show: { opacity: 1, x: 0, transition: { duration: 0.2 } } }}
+                style={{ display: 'flex', alignItems: 'center', gap: 6, fontFamily: "'DM Mono'", fontSize: 10, color: 'var(--muted)', letterSpacing: '0.06em' }}>
+                <span style={{ width: 7, height: 7, borderRadius: '50%', background: meta.color, display: 'inline-block' }} />
+                {meta.label}
+              </motion.div>
+            ))}
+          </motion.div>
+          <div className="card" style={{ padding: 0, overflow: 'clip' }}>
+            <div className="table-wrap" style={{ margin: 0 }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th style={{ width: 16 }}></th>
+                    <th>STATUS</th>
+                    <th>CALL ID</th>
+                    <th>DIRECTION</th>
+                    <th>WHEN</th>
+                    <th>DURATION</th>
+                    <th>QUALITY</th>
+                    <th>EMOTION</th>
+                    <th>FLOW</th>
+                    <th>OUTCOME</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {liveCalls.length === 0 ? (
+                    <tr><td colSpan={10} style={{ textAlign: 'center', padding: 32, color: 'var(--muted)' }}>
+                      {liveLoading ? 'Loading...' : 'No calls yet — they will appear here as they arrive'}
+                    </td></tr>
+                  ) : liveCalls.map(c => {
+                    const status = getLiveStatus(c)
+                    const sm     = STATUS_META[status]
+                    const isNew  = liveNewIds.has(c.call_id)
+                    const gc     = GRADE_COLORS[c.quality_grade] || '#64748b'
+                    const em     = EMOTION_META[c.dominant_emotion]
+                    return (
+                      <motion.tr key={c.call_id} onClick={() => setSelected(c)}
+                        style={{
+                          cursor: 'pointer',
+                          background: isNew ? '#22c55e08' : 'transparent',
+                          borderLeft: isNew ? '2px solid #22c55e40' : '2px solid transparent',
+                          transition: 'background 1s ease, border-color 1s ease',
+                        }}
+                        whileHover={{ backgroundColor: '#ffffff06' }}
+                        transition={{ duration: 0.12 }}>
+                        <td style={{ paddingLeft: 12 }}>
+                          <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: sm.color, boxShadow: `0 0 5px ${sm.color}80`, animation: sm.pulse ? 'pulse-green 1.2s infinite' : 'none' }} />
+                        </td>
+                        <td><span style={{ fontFamily: "'DM Mono'", fontSize: 10, letterSpacing: '0.06em', color: sm.color }}>{sm.label}</span></td>
+                        <td style={{ fontFamily: "'DM Mono'", fontSize: 11 }}>{c.call_id}</td>
+                        <td>
+                          {c.direction
+                            ? <span className={`tag ${c.direction === 'inbound' ? 'tag-green' : 'tag-purple'}`} style={{ fontSize: 10 }}>{c.direction}</span>
+                            : <span style={{ color: 'var(--muted)' }}>—</span>}
+                        </td>
+                        <td style={{ fontFamily: "'DM Mono'", fontSize: 11, color: 'var(--muted2)', whiteSpace: 'nowrap' }}>{timeAgo(c.start_timestamp)}</td>
+                        <td style={{ fontFamily: "'DM Mono'", fontSize: 11, color: 'var(--muted2)' }}>{c.duration_ms ? `${Math.round(c.duration_ms / 1000)}s` : '—'}</td>
+                        <td>
+                          {c.quality_score != null
+                            ? <span style={{ fontFamily: "'DM Mono'", fontSize: 11, fontWeight: 700, color: gc }}>{c.quality_grade} <span style={{ opacity: 0.6, fontWeight: 400 }}>{c.quality_score}</span></span>
+                            : <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
+                        </td>
+                        <td>
+                          {em
+                            ? <span style={{ fontFamily: "'DM Mono'", fontSize: 11, color: em.color }}>{c.dominant_emotion}</span>
+                            : <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
+                        </td>
+                        <td>
+                          {c.conversation_flow
+                            ? <span className={`flow-chip chip-${c.conversation_flow}`}>{c.conversation_flow}</span>
+                            : <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
+                        </td>
+                        <td>
+                          {c.call_successful === true  && <span className="tag tag-success" style={{ fontSize: 10 }}>OK</span>}
+                          {c.call_successful === false && <span className="tag tag-fail"    style={{ fontSize: 10 }}>Failed</span>}
+                          {c.call_successful == null   && <span style={{ color: 'var(--muted)', fontSize: 12 }}>—</span>}
+                        </td>
+                      </motion.tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Detail Drawer */}
       <MotionDrawer open={!!selected} onClose={() => setSelected(null)}>{() => <>

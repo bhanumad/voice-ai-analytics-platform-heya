@@ -5,17 +5,15 @@ import { AuthProvider, useAuth } from './context/AuthContext'
 import { FilterProvider } from './context/FilterContext'
 import './index.css'
 
-import Login         from './pages/Login'
-import AdminApp      from './pages/AdminApp'
-import ClientLayout  from './pages/client/ClientLayout'
-import Home          from './pages/client/Home'
-import Calls         from './pages/client/Calls'
-import AudioInsights from './pages/client/AudioInsights'
-import Trends        from './pages/client/Trends'
-import AskYourData   from './pages/client/AskYourData'
-import Alerts        from './pages/client/Alerts'
-import Search        from './pages/client/Search'
-import Feed          from './pages/client/Feed'
+import Login          from './pages/Login'
+import AdminApp       from './pages/AdminApp'
+import ClientLayout   from './pages/client/ClientLayout'
+import Home           from './pages/client/Home'
+import Calls          from './pages/client/Calls'
+import AudioInsights  from './pages/client/AudioInsights'
+import Trends         from './pages/client/Trends'
+import AskYourData    from './pages/client/AskYourData'
+import Search         from './pages/client/Search'
 
 // Shows a full-screen dark spinner while the auth state is resolving from localStorage.
 // Prevents any flash of the wrong page before we know if the user is logged in.
@@ -77,12 +75,10 @@ createRoot(document.getElementById('root')).render(
             <ProtectedRoute requireRole="client"><FilterProvider><ClientLayout /></FilterProvider></ProtectedRoute>
           }>
             <Route index            element={<Home />} />
-            <Route path="feed"      element={<Feed />} />
             <Route path="calls"     element={<Calls />} />
             <Route path="insights"  element={<AudioInsights />} />
             <Route path="trends"    element={<Trends />} />
             <Route path="chat"      element={<AskYourData />} />
-            <Route path="alerts"    element={<Alerts />} />
             <Route path="search"    element={<Search />} />
           </Route>
 
