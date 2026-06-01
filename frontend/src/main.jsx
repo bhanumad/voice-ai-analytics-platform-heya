@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { FilterProvider } from './context/FilterContext'
+import { ThemeProvider } from './context/ThemeContext'
 import './index.css'
 
 import Login          from './pages/Login'
@@ -28,7 +29,7 @@ function Loading() {
     }}>
       <div style={{
         width: 32, height: 32,
-        border: '3px solid #ffffff10',
+        border: '3px solid var(--border2)',
         borderTop: '3px solid var(--accent2)',
         borderRadius: '50%',
         animation: 'spin 0.8s linear infinite',
@@ -59,6 +60,7 @@ function RootRedirect() {
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+    <ThemeProvider>
     <AuthProvider>
       <BrowserRouter>
         <Routes>
@@ -87,5 +89,6 @@ createRoot(document.getElementById('root')).render(
         </Routes>
       </BrowserRouter>
     </AuthProvider>
+    </ThemeProvider>
   </StrictMode>
 )

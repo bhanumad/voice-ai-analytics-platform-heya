@@ -14,9 +14,9 @@ const cardIn  = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, trans
 const rowStagger = { hidden: {}, show: { transition: { staggerChildren: 0.09 } } }
 
 const TT = {
-  contentStyle: { background: '#1a1a24', border: '1px solid #ffffff18', borderRadius: 8, fontFamily: 'Inter, sans-serif' },
-  labelStyle:   { color: '#f1f5f9', fontSize: 12 },
-  itemStyle:    { color: '#94a3b8', fontSize: 12 },
+  contentStyle: { background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 8, fontFamily: 'Inter, sans-serif' },
+  labelStyle:   { color: 'var(--tooltip-text)', fontSize: 12 },
+  itemStyle:    { color: 'var(--tooltip-item)', fontSize: 12 },
 }
 
 const EMOTION_COLORS = {
@@ -169,8 +169,8 @@ function InfoTooltip({ text }) {
         <div style={{
           position: 'absolute', bottom: '100%', left: '50%', transform: 'translateX(-50%)',
           marginBottom: 8, width: 260, padding: '10px 12px',
-          background: '#1a1a24', border: '1px solid #ffffff18', borderRadius: 8,
-          fontFamily: 'Inter, sans-serif', fontSize: 11, color: '#94a3b8', lineHeight: 1.6,
+          background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 8,
+          fontFamily: 'Inter, sans-serif', fontSize: 11, color: 'var(--muted2)', lineHeight: 1.6,
           zIndex: 100, pointerEvents: 'none',
         }}>
           {text}
@@ -311,7 +311,7 @@ export default function AudioInsights() {
                   <stop offset="100%" stopColor="#6ee7b7" />
                 </linearGradient>
               </defs>
-              <path d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="#ffffff0f" strokeWidth="10" strokeLinecap="round"/>
+              <path className="gauge-track" d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="#ffffff0f" strokeWidth="10" strokeLinecap="round"/>
               <path d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="url(#gg)" strokeWidth="10"
                 strokeLinecap="round" strokeDasharray="220" strokeDashoffset={n ? gaugeOffset : 220}
                 style={{ transition: 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)' }}/>

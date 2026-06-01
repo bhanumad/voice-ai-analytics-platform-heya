@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
+import { useTheme } from '../context/ThemeContext'
 import api from '../api/apiClient'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
@@ -21,9 +22,9 @@ const kpiStagger = { hidden: {}, show: { transition: { staggerChildren: 0.07 } }
 const rowStagger = { hidden: {}, show: { transition: { staggerChildren: 0.04 } } }
 
 const TT = {
-  contentStyle: { background: '#0d0d14', border: '1px solid #818cf830', borderRadius: 6, fontFamily: "'DM Mono'" },
-  labelStyle:   { color: '#f1f5f9', fontSize: 11 },
-  itemStyle:    { color: '#94a3b8', fontSize: 11 },
+  contentStyle: { background: 'var(--tooltip-bg)', border: '1px solid var(--border2)', borderRadius: 6, fontFamily: "'DM Mono'" },
+  labelStyle:   { color: 'var(--tooltip-text)', fontSize: 11 },
+  itemStyle:    { color: 'var(--tooltip-item)', fontSize: 11 },
 }
 
 const GRADE_COLORS  = { A: '#22c55e', B: '#6ee7b7', C: '#fbbf24', D: '#fb923c', F: '#ef4444' }
@@ -100,6 +101,7 @@ const ALERT_STATUS_META = {
 export default function AdminApp() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const { theme, toggleTheme } = useTheme()
 
   const [tab,           setTab]           = useState('overview')
   const [feedCalls,     setFeedCalls]     = useState([])
@@ -108,7 +110,20 @@ export default function AdminApp() {
   const [feedNewIds,    setFeedNewIds]    = useState(new Set())
   const [feedSync,      setFeedSync]      = useState(null)
   const [feedCountdown, setFeedCountdown] = useState(5)
-  const feedSeenRef = useRef(new Set())
+  const feedSeenRef   = useRef(new Set())
+  const feedFiltersRef = useRef({})
+
+  // Feed filter state
+  const [feedFilterClient,   setFeedFilterClient]   = useState('')
+  const [feedFilterAgent,    setFeedFilterAgent]    = useState('')
+  const [feedFilterDateFrom, setFeedFilterDateFrom] = useState('')
+  const [feedFilterDateTo,   setFeedFilterDateTo]   = useState('')
+  const [feedFilterDir,      setFeedFilterDir]      = useState('')
+  const [feedFilterFlow,     setFeedFilterFlow]     = useState('')
+  const [feedFilterTraj,     setFeedFilterTraj]     = useState('')
+  const [feedFilterSent,     setFeedFilterSent]     = useState('')
+  const [feedFilterTopic,    setFeedFilterTopic]    = useState('')
+  const [feedAgents,         setFeedAgents]         = useState([])
   const [overview,      setOverview]      = useState(null)
   const [loading,       setLoading]       = useState(true)
   const [countdown,     setCountdown]     = useState(REFRESH_SEC)
@@ -251,9 +266,19 @@ export default function AdminApp() {
       .finally(() => setCallDetailLoad(false))
   }, [callRow])
 
-  const fetchAdminFeed = useCallback((silent = false) => {
+  const fetchAdminFeed = useCallback((silent = false, filters = {}) => {
     if (!silent) setFeedLoad(true)
-    api.get('/admin/feed')
+    const p = new URLSearchParams({ limit: 500 })
+    if (filters.client_id)  p.set('client_id',  filters.client_id)
+    if (filters.agent_id)   p.set('agent_id',   filters.agent_id)
+    if (filters.date_from)  p.set('date_from',  filters.date_from)
+    if (filters.date_to)    p.set('date_to',    filters.date_to)
+    if (filters.direction)  p.set('direction',  filters.direction)
+    if (filters.flow)       p.set('flow',       filters.flow)
+    if (filters.trajectory) p.set('trajectory', filters.trajectory)
+    if (filters.sentiment)  p.set('sentiment',  filters.sentiment)
+    if (filters.topic)      p.set('topic',      filters.topic)
+    api.get(`/admin/calls?${p}`)
       .then(r => {
         const fresh = r.data.calls || []
         const freshNew = new Set()
@@ -276,11 +301,44 @@ export default function AdminApp() {
       .finally(() => setFeedLoad(false))
   }, [])
 
-  useEffect(() => { if (tab === 'feed' && !feedFetched) fetchAdminFeed() }, [tab, feedFetched, fetchAdminFeed])
+  // Keep filters ref in sync so auto-refresh timer always uses latest filters
+  useEffect(() => {
+    feedFiltersRef.current = {
+      client_id:  feedFilterClient   || null,
+      agent_id:   feedFilterAgent    || null,
+      date_from:  feedFilterDateFrom ? new Date(feedFilterDateFrom).getTime()           : null,
+      date_to:    feedFilterDateTo   ? new Date(feedFilterDateTo + 'T23:59:59').getTime(): null,
+      direction:  feedFilterDir  || null,
+      flow:       feedFilterFlow || null,
+      trajectory: feedFilterTraj || null,
+      sentiment:  feedFilterSent || null,
+      topic:      feedFilterTopic|| null,
+    }
+  }, [feedFilterClient, feedFilterAgent, feedFilterDateFrom, feedFilterDateTo,
+      feedFilterDir, feedFilterFlow, feedFilterTraj, feedFilterSent, feedFilterTopic])
+
+  // Fetch agents when client filter changes; reset agent selection
+  useEffect(() => {
+    setFeedFilterAgent('')
+    if (!feedFilterClient) { setFeedAgents([]); return }
+    api.get(`/admin/agents?client_id=${feedFilterClient}`)
+      .then(r => setFeedAgents(r.data.agents || []))
+      .catch(() => setFeedAgents([]))
+  }, [feedFilterClient])
+
+  // Re-fetch when tab opens or any filter changes
+  useEffect(() => {
+    if (tab !== 'feed') return
+    const f = feedFiltersRef.current
+    fetchAdminFeed(false, f)
+  }, [tab, feedFilterClient, feedFilterAgent, feedFilterDateFrom, feedFilterDateTo,
+      feedFilterDir, feedFilterFlow, feedFilterTraj, feedFilterSent, feedFilterTopic])
+
+  // Auto-refresh timer — passes latest filters via ref
   useEffect(() => {
     if (tab !== 'feed') return
     const tick = setInterval(() => {
-      setFeedCountdown(c => { if (c <= 1) { fetchAdminFeed(true); return 5 } return c - 1 })
+      setFeedCountdown(c => { if (c <= 1) { fetchAdminFeed(true, feedFiltersRef.current); return 5 } return c - 1 })
     }, 1000)
     return () => clearInterval(tick)
   }, [tab, fetchAdminFeed])
@@ -349,14 +407,69 @@ export default function AdminApp() {
     setChatInput('')
     setChatMessages(prev => [...prev, { role: 'user', text: question }])
     setChatLoading(true)
+
+    const history = chatMessages
+      .filter(m => m.role === 'user' || m.role === 'assistant')
+      .slice(-12)
+      .map(m => ({ role: m.role, content: m.text }))
+
     try {
-      const res = await api.post('/query', { question, client_id: chatClientId, history: [] })
+      const res = await api.post('/query', { question, client_id: chatClientId, history })
       setChatMessages(prev => [...prev, { role: 'assistant', text: res.data.answer, route: res.data.route, confidence: res.data.confidence }])
     } catch (e) {
       setChatMessages(prev => [...prev, { role: 'assistant', text: e.response?.data?.detail || 'Query failed.', route: 'error' }])
     } finally {
       setChatLoading(false)
     }
+  }
+
+  function clearFeedFilters() {
+    setFeedFilterClient(''); setFeedFilterAgent('');   setFeedFilterDateFrom('')
+    setFeedFilterDateTo(''); setFeedFilterDir('');     setFeedFilterFlow('')
+    setFeedFilterTraj('');   setFeedFilterSent('');    setFeedFilterTopic('')
+  }
+
+  function exportFeedCSV() {
+    if (!feedCalls.length) return
+    const headers = [
+      'Call ID','Client','Agent','Agent Role','Direction','Date','Time','Duration (s)',
+      'Processing Status','Quality Grade','Quality Score','Engagement /100',
+      'Silence %','Interruptions','Hesitations','Flow','Trajectory',
+      'Sentiment','Emotion','Topic','Agent Talk (s)','Customer Talk (s)','Outcome',
+    ]
+    const rows = feedCalls.map(c => [
+      c.call_id,
+      c.client_name || c.client_id || '',
+      c.agent_name  || '',
+      (c.agent_role || '').replace(/_/g,' '),
+      c.direction   || '',
+      c.start_timestamp ? new Date(c.start_timestamp).toLocaleDateString('en-AU') : '',
+      c.start_timestamp ? new Date(c.start_timestamp).toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}) : '',
+      c.duration_ms ? Math.round(c.duration_ms/1000) : '',
+      c.processing_status || '',
+      c.quality_grade  || '',
+      c.quality_score  ?? '',
+      c.engagement_score  != null ? parseFloat(c.engagement_score).toFixed(1)  : '',
+      c.silence_ratio     != null ? (c.silence_ratio*100).toFixed(1)            : '',
+      c.interruption_count ?? '',
+      c.hesitation_count   ?? '',
+      c.conversation_flow   || '',
+      c.sentiment_trajectory|| '',
+      c.user_sentiment      || '',
+      c.dominant_emotion    || '',
+      c.topic               || '',
+      c.agent_talk_time_sec    != null ? parseFloat(c.agent_talk_time_sec).toFixed(1)    : '',
+      c.customer_talk_time_sec != null ? parseFloat(c.customer_talk_time_sec).toFixed(1) : '',
+      c.call_successful === true ? 'Success' : c.call_successful === false ? 'Failed' : 'Unknown',
+    ])
+    const csv = [headers,...rows].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n')
+    const blob = new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'})
+    const url  = URL.createObjectURL(blob)
+    const a    = document.createElement('a')
+    a.href = url
+    a.download = `heya_calls_${new Date().toISOString().split('T')[0]}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
   }
 
   async function drillInto(client) {
@@ -455,6 +568,16 @@ export default function AdminApp() {
             ))}
           </div>
           <span className="admin-badge">HEYA_ADMIN</span>
+          <motion.button
+            className="logout-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            whileHover={{ borderColor: 'var(--accent2)', color: 'var(--accent2)' }}
+            whileTap={{ scale: 0.96 }}
+            style={{ minWidth: 36 }}
+          >
+            {theme === 'dark' ? '☀' : '🌙'}
+          </motion.button>
           <motion.button
             className="logout-btn"
             onClick={() => { logout(); navigate('/login') }}
@@ -578,7 +701,7 @@ export default function AdminApp() {
                             <td style={{ fontFamily: "'DM Mono'", fontSize: 14, fontWeight: 700 }}>{c.total_calls}</td>
                             <td>
                               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <div style={{ width: 52, height: 4, background: '#ffffff0f', borderRadius: 2, overflow: 'hidden' }}>
+                                <div style={{ width: 52, height: 4, background: 'var(--track-bg)', borderRadius: 2, overflow: 'hidden' }}>
                                   <div style={{ width: `${effPct}%`, height: '100%', background: effPct === 100 ? '#22c55e' : '#818cf8', borderRadius: 2 }} />
                                 </div>
                                 <span style={{ fontFamily: "'DM Mono'", fontSize: 11, color: 'var(--muted2)' }}>{c.processed_calls}/{c.total_calls}</span>
@@ -1237,6 +1360,10 @@ export default function AdminApp() {
               'llm_stats+semantic':'#818cf8',
               'followup+llm_stats':'#6ee7b7',
               'followup+llm_stats+semantic':'#818cf8',
+              admin_platform:'#c084fc',
+              'admin_platform+semantic':'#c084fc',
+              'followup+admin_platform':'#c084fc',
+              'followup+admin_platform+semantic':'#c084fc',
               agent_react:'#c084fc',
               error:'#ef4444', Error:'#ef4444',
               unknown:'#64748b',
@@ -1248,6 +1375,10 @@ export default function AdminApp() {
               'llm_stats+semantic':'LLM+Semantic',
               'followup+llm_stats':'RAG Follow-up',
               'followup+llm_stats+semantic':'RAG+Semantic',
+              admin_platform:'Platform RAG',
+              'admin_platform+semantic':'Platform+Semantic',
+              'followup+admin_platform':'Platform Follow-up',
+              'followup+admin_platform+semantic':'Platform+Semantic',
               agent_react:'ReAct Agent',
               error:'Error', Error:'Error',
               unknown:'Unknown',
@@ -1452,22 +1583,38 @@ export default function AdminApp() {
                 <div className="section-label" style={{ marginBottom:12 }}>ADMIN DATA CHAT</div>
                 <motion.div className="card" initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.25, duration:0.38, ease:E }}>
                   {/* Client selector */}
-                  <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:16, paddingBottom:14, borderBottom:'1px solid var(--border)' }}>
-                    <span style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted)', letterSpacing:'0.08em' }}>QUERYING</span>
-                    <select value={chatClientId} onChange={e => { setChatClientId(e.target.value); setChatMessages([{ role:'system', text:'Select a client above and ask anything about their call data — every answer is grounded in real call records.' }]) }}
-                      style={{ fontFamily:"'DM Mono'", fontSize:12, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 12px', cursor:'pointer' }}>
-                      <option value="">— pick a client —</option>
-                      {clients.map(c => <option key={c.client_id} value={c.client_id}>{c.name}</option>)}
-                    </select>
-                    <div style={{ flex:1 }} />
-                    <span className="tag tag-purple" style={{ fontSize:9 }}>RAG</span>
-                    <span className="tag tag-green"  style={{ fontSize:9 }}>Live DB</span>
-                    <motion.button onClick={() => setChatMessages([{ role:'system', text:'Select a client above and ask anything about their call data — every answer is grounded in real call records.' }])}
-                      className="export-btn" style={{ fontSize:10, padding:'4px 10px' }}
-                      whileHover={{ scale:1.04 }} whileTap={{ scale:0.95 }}>
-                      Clear
-                    </motion.button>
-                  </div>
+                  {(() => {
+                    const SYSTEM_MSG_CLIENT = 'Select a client above and ask anything about their call data — every answer is grounded in real call records.'
+                    const SYSTEM_MSG_ADMIN  = 'Platform mode — ask cross-client questions like "which client has more successful calls?" or "compare Artel vs MVAA engagement". Every answer comes from real data.'
+                    function onChatClientChange(val) {
+                      setChatClientId(val)
+                      setChatMessages([{ role: 'system', text: val === 'heya_admin' ? SYSTEM_MSG_ADMIN : SYSTEM_MSG_CLIENT }])
+                    }
+                    return (
+                      <div style={{ display:'flex', alignItems:'center', gap:12, marginBottom:16, paddingBottom:14, borderBottom:'1px solid var(--border)' }}>
+                        <span style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted)', letterSpacing:'0.08em' }}>QUERYING</span>
+                        <select value={chatClientId} onChange={e => onChatClientChange(e.target.value)}
+                          style={{ fontFamily:"'DM Mono'", fontSize:12, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'6px 12px', cursor:'pointer' }}>
+                          <option value="">— pick a client —</option>
+                          <option value="heya_admin">Platform Overview (All Clients)</option>
+                          {clients.map(c => <option key={c.client_id} value={c.client_id}>{c.name}</option>)}
+                        </select>
+                        {chatClientId === 'heya_admin' && (
+                          <span style={{ fontFamily:"'DM Mono'", fontSize:9, color:'#c084fc', background:'#c084fc12', border:'1px solid #c084fc30', borderRadius:5, padding:'2px 8px' }}>
+                            CROSS-CLIENT
+                          </span>
+                        )}
+                        <div style={{ flex:1 }} />
+                        <span className="tag tag-purple" style={{ fontSize:9 }}>RAG</span>
+                        <span className="tag tag-green"  style={{ fontSize:9 }}>Live DB</span>
+                        <motion.button onClick={() => setChatMessages([{ role:'system', text: chatClientId === 'heya_admin' ? SYSTEM_MSG_ADMIN : SYSTEM_MSG_CLIENT }])}
+                          className="export-btn" style={{ fontSize:10, padding:'4px 10px' }}
+                          whileHover={{ scale:1.04 }} whileTap={{ scale:0.95 }}>
+                          Clear
+                        </motion.button>
+                      </div>
+                    )
+                  })()}
 
                   {/* Messages */}
                   <div style={{ maxHeight:380, overflowY:'auto', display:'flex', flexDirection:'column', gap:12, marginBottom:14 }}>
@@ -1505,11 +1652,27 @@ export default function AdminApp() {
 
                   {/* Suggestion pills */}
                   <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginBottom:10 }}>
-                    {['How many calls do I have?','What is the success rate?','Which agent is performing worst?','What topics are most common?','Show me the worst calls'].map(p => (
+                    {(chatClientId === 'heya_admin'
+                      ? [
+                          'Which client has a higher success rate?',
+                          'Compare engagement scores across all clients',
+                          'Which client has more silence in calls?',
+                          'How are all agents performing?',
+                          'Which client has better conversation flow?',
+                          'Compare call volumes across clients',
+                        ]
+                      : [
+                          'How many calls do I have?',
+                          'What is the success rate?',
+                          'Which agent is performing worst?',
+                          'What topics are most common?',
+                          'Show me the worst calls',
+                        ]
+                    ).map(p => (
                       <motion.span key={p}
                         onClick={() => sendAdminChat(p)}
                         whileHover={{ scale:1.04, y:-1 }} whileTap={{ scale:0.95 }}
-                        style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--accent2)', background:'#818cf810', border:'1px solid #818cf828', borderRadius:20, padding:'4px 11px', cursor: chatClientId ? 'pointer' : 'not-allowed', opacity: chatClientId ? 1 : 0.4 }}>
+                        style={{ fontFamily:"'DM Mono'", fontSize:10, color: chatClientId === 'heya_admin' ? '#c084fc' : 'var(--accent2)', background: chatClientId === 'heya_admin' ? '#c084fc10' : '#818cf810', border:`1px solid ${chatClientId === 'heya_admin' ? '#c084fc28' : '#818cf828'}`, borderRadius:20, padding:'4px 11px', cursor: chatClientId ? 'pointer' : 'not-allowed', opacity: chatClientId ? 1 : 0.4 }}>
                         {p}
                       </motion.span>
                     ))}
@@ -1521,7 +1684,11 @@ export default function AdminApp() {
                       value={chatInput}
                       onChange={e => setChatInput(e.target.value)}
                       onKeyDown={e => e.key==='Enter' && sendAdminChat()}
-                      placeholder={chatClientId ? `Ask about ${clients.find(c=>c.client_id===chatClientId)?.name||'this client'}…` : 'Select a client first…'}
+                      placeholder={
+                        !chatClientId ? 'Select a client or platform above…' :
+                        chatClientId === 'heya_admin' ? 'Ask a cross-client question — compare clients, rank agents, platform totals…' :
+                        `Ask about ${clients.find(c=>c.client_id===chatClientId)?.name||'this client'}…`
+                      }
                       disabled={chatLoading || !chatClientId}
                       style={{ flex:1, fontFamily:"'DM Mono'", fontSize:12, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:8, padding:'9px 14px', outline:'none' }}
                     />
@@ -1537,103 +1704,262 @@ export default function AdminApp() {
           })()}
 
           {/* ════════════════════ FEED ════════════════════ */}
-          {tab === 'feed' && (
-            <>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
-                <div className="section-label" style={{ marginBottom: 0 }}>PLATFORM LIVE FEED</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <AnimatePresence>
-                    {feedNewIds.size > 0 && (
-                      <motion.span
-                        initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
-                        style={{ fontFamily:"'DM Mono'", fontSize: 11, color: '#22c55e', background: '#22c55e15', border: '1px solid #22c55e40', borderRadius: 6, padding: '4px 12px' }}
-                      >
-                        +{feedNewIds.size} new
-                      </motion.span>
+          {tab === 'feed' && (() => {
+            const hasFilters = feedFilterClient||feedFilterAgent||feedFilterDateFrom||feedFilterDateTo||feedFilterDir||feedFilterFlow||feedFilterTraj||feedFilterSent||feedFilterTopic
+            const selStyle   = { fontFamily:"'DM Mono'", fontSize:11, background:'var(--surface2)', color:'var(--text)', border:'1px solid var(--border2)', borderRadius:6, padding:'5px 10px', cursor:'pointer', outline:'none' }
+            const inpStyle   = { ...selStyle, cursor:'text', width:120 }
+            const lblStyle   = { fontFamily:"'DM Mono'", fontSize:9, color:'var(--muted)', letterSpacing:'0.08em', marginBottom:3 }
+
+            const TRAJ_META  = { improving:{ color:'#22c55e', symbol:'↑' }, stable:{ color:'var(--muted2)', symbol:'→' }, deteriorating:{ color:'#ef4444', symbol:'↓' } }
+            const SENT_META  = { positive:{ color:'#22c55e' }, negative:{ color:'#ef4444' }, neutral:{ color:'var(--muted2)' } }
+            const TOPIC_COLORS_L = { booking:'#6ee7b7', cancellation:'#fb923c', complaint:'#f87171', payment:'#34d399', enquiry:'#818cf8', technical_support:'#22d3ee', emergency:'#ef4444', follow_up:'#a78bfa', general:'#64748b', at_fault:'#fbbf24', welcome_pack:'#c084fc' }
+
+            return (
+              <>
+                {/* ── Header row ── */}
+                <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:14, flexWrap:'wrap', gap:10 }}>
+                  <div style={{ display:'flex', alignItems:'center', gap:12 }}>
+                    <div className="section-label" style={{ marginBottom:0 }}>CALLS &amp; LIVE FEED</div>
+                    <AnimatePresence>
+                      {feedNewIds.size > 0 && (
+                        <motion.span initial={{ opacity:0, scale:0.8 }} animate={{ opacity:1, scale:1 }} exit={{ opacity:0, scale:0.8 }}
+                          style={{ fontFamily:"'DM Mono'", fontSize:11, color:'#22c55e', background:'#22c55e15', border:'1px solid #22c55e40', borderRadius:6, padding:'3px 10px' }}>
+                          +{feedNewIds.size} new
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                    <div style={{ display:'flex', alignItems:'center', gap:7, fontFamily:"'DM Mono'", fontSize:10, letterSpacing:'0.06em' }}>
+                      <span style={{ width:7, height:7, borderRadius:'50%', background:'#22c55e', boxShadow:'0 0 6px #22c55e', display:'inline-block', animation:'pulse-green 2s infinite' }} />
+                      <span style={{ color:'#22c55e' }}>LIVE</span>
+                      <span style={{ color:'var(--muted)', marginLeft:6 }}>refresh in {feedCountdown}s</span>
+                      {feedSync && <span style={{ color:'var(--muted)' }}>· {feedSync.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</span>}
+                    </div>
+                  </div>
+                  <div style={{ display:'flex', alignItems:'center', gap:8 }}>
+                    {feedCalls.length > 0 && (
+                      <span style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted)', background:'var(--surface2)', border:'1px solid var(--border2)', borderRadius:5, padding:'3px 9px' }}>
+                        {feedCalls.length} calls
+                      </span>
                     )}
-                  </AnimatePresence>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontFamily: "'DM Mono'", fontSize: 10, letterSpacing: '0.06em' }}>
-                    <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 6px #22c55e', display: 'inline-block', animation: 'pulse-green 2s infinite' }} />
-                    <span style={{ color: '#22c55e' }}>LIVE</span>
-                    <span style={{ color: 'var(--muted)', marginLeft: 8 }}>refresh in {feedCountdown}s</span>
-                    {feedSync && <span style={{ color: 'var(--muted)' }}>· {feedSync.toLocaleTimeString('en-AU', { hour:'2-digit', minute:'2-digit', second:'2-digit' })}</span>}
+                    <motion.button onClick={exportFeedCSV} disabled={!feedCalls.length}
+                      className="export-btn" style={{ fontSize:11, padding:'5px 14px', opacity: feedCalls.length ? 1 : 0.4 }}
+                      whileHover={{ scale:1.04 }} whileTap={{ scale:0.95 }}>
+                      ↓ Export CSV
+                    </motion.button>
                   </div>
                 </div>
-              </div>
-              {feedLoad && <div className="loading-bar" />}
-              <motion.div
-                className="card"
-                style={{ padding: 0, overflow: 'clip' }}
-                initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: E }}
-              >
-                <div className="table-wrap" style={{ margin: 0 }}>
-                  <table className="god-table">
-                    <thead>
-                      <tr>
-                        <th style={{ width: 16 }}></th>
-                        <th>STATUS</th><th>CLIENT</th><th>CALL ID</th><th>DIRECTION</th>
-                        <th>WHEN</th><th>DURATION</th><th>QUALITY</th><th>EMOTION</th>
-                        <th>FLOW</th><th>OUTCOME</th>
-                      </tr>
-                    </thead>
-                    <motion.tbody variants={rowStagger} initial="hidden" animate="show">
-                      {feedCalls.length === 0 ? (
-                        <tr><td colSpan={11} style={{ textAlign: 'center', padding: 32, color: 'var(--muted)', fontFamily: "'DM Mono'", fontSize: 12 }}>
-                          {feedLoad ? 'Loading…' : 'No calls yet'}
-                        </td></tr>
-                      ) : feedCalls.map(c => {
-                        const isProcessing = c.processing_status === 'pending_audio'
-                        const isFailed     = c.processing_status === 'failed'
-                        const statusColor  = isFailed ? '#ef4444' : isProcessing ? '#fbbf24' : c.quality_score != null ? '#22c55e' : '#818cf8'
-                        const statusLabel  = isFailed ? 'FAILED' : isProcessing ? 'PROCESSING' : c.quality_score != null ? 'COMPLETE' : 'INGESTED'
-                        const isNew        = feedNewIds.has(c.call_id)
-                        const gc           = GRADE_COLORS[c.quality_grade] || '#64748b'
-                        const ec           = EMOTION_COLORS[c.dominant_emotion] || '#64748b'
-                        const diff         = c.start_timestamp ? Date.now() - c.start_timestamp : null
-                        const ago          = !diff ? '—' : diff < 30000 ? 'just now' : diff < 3600000 ? `${Math.floor(diff/60000)}m ago` : diff < 86400000 ? `${Math.floor(diff/3600000)}h ago` : new Date(c.start_timestamp).toLocaleDateString('en-AU',{day:'2-digit',month:'short'})
-                        return (
-                          <motion.tr
-                            key={c.call_id}
-                            className="god-row"
-                            variants={fadeUp}
-                            onClick={() => setCallRow(c)}
-                            style={{ background: isNew ? '#22c55e06' : 'transparent', borderLeft: isNew ? '2px solid #22c55e40' : '2px solid transparent', transition: 'background 1s ease, border-color 1s ease' }}
-                          >
-                            <td style={{ paddingLeft: 12 }}>
-                              <span style={{ display:'inline-block', width:7, height:7, borderRadius:'50%', background:statusColor, boxShadow:`0 0 5px ${statusColor}80`, animation: isProcessing ? 'pulse-green 1.2s infinite' : 'none' }} />
-                            </td>
-                            <td><span style={{ fontFamily:"'DM Mono'", fontSize:10, color:statusColor, letterSpacing:'0.06em' }}>{statusLabel}</span></td>
-                            <td style={{ fontSize:12, fontWeight:700 }}>{c.client_name || c.client_id}</td>
-                            <td style={{ fontFamily:"'DM Mono'", fontSize:11 }}>{c.call_id}</td>
-                            <td>
-                              {c.direction
-                                ? <span className={`tag ${c.direction==='inbound'?'tag-green':'tag-purple'}`} style={{fontSize:10}}>{c.direction}</span>
-                                : <span style={{color:'var(--muted)'}}>—</span>}
-                            </td>
-                            <td style={{ fontFamily:"'DM Mono'", fontSize:11, color:'var(--muted2)', whiteSpace:'nowrap' }}>{ago}</td>
-                            <td style={{ fontFamily:"'DM Mono'", fontSize:11, color:'var(--muted2)' }}>{c.duration_ms ? `${Math.round(c.duration_ms/1000)}s` : '—'}</td>
-                            <td>
-                              {c.quality_score != null
-                                ? <span style={{ fontFamily:"'DM Mono'", fontSize:11, fontWeight:700, color:gc }}>{c.quality_grade} <span style={{opacity:0.6,fontWeight:400}}>{c.quality_score}</span></span>
-                                : <span style={{color:'var(--muted)',fontSize:12}}>—</span>}
-                            </td>
-                            <td>{c.dominant_emotion && EMOTION_COLORS[c.dominant_emotion] ? <span style={{fontFamily:"'DM Mono'",fontSize:11,color:ec}}>{c.dominant_emotion}</span> : <span style={{color:'var(--muted)',fontSize:12}}>—</span>}</td>
-                            <td>{c.conversation_flow ? <span className={`flow-chip chip-${c.conversation_flow}`}>{c.conversation_flow}</span> : <span style={{color:'var(--muted)',fontSize:12}}>—</span>}</td>
-                            <td>
-                              {c.call_successful===true  && <span className="tag tag-success" style={{fontSize:10}}>OK</span>}
-                              {c.call_successful===false && <span className="tag tag-fail"    style={{fontSize:10}}>FAIL</span>}
-                              {c.call_successful==null   && <span style={{color:'var(--muted)',fontSize:12}}>—</span>}
-                            </td>
-                          </motion.tr>
-                        )
-                      })}
-                    </motion.tbody>
-                  </table>
-                </div>
-              </motion.div>
-            </>
-          )}
+
+                {/* ── Filter bar ── */}
+                <motion.div className="card" style={{ padding:'12px 16px', marginBottom:14 }}
+                  initial={{ opacity:0, y:8 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.28, ease:E }}>
+                  <div style={{ display:'flex', flexWrap:'wrap', gap:12, alignItems:'flex-end' }}>
+
+                    {/* Client */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>CLIENT</span>
+                      <select value={feedFilterClient} onChange={e => setFeedFilterClient(e.target.value)} style={selStyle}>
+                        <option value="">All Clients</option>
+                        {clients.map(c => <option key={c.client_id} value={c.client_id}>{c.name}</option>)}
+                      </select>
+                    </div>
+
+                    {/* Agent — enabled only when a client is selected */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={{ ...lblStyle, color: feedFilterClient ? 'var(--muted)' : 'var(--border2)' }}>AGENT</span>
+                      <select value={feedFilterAgent} onChange={e => setFeedFilterAgent(e.target.value)}
+                        disabled={!feedFilterClient}
+                        style={{ ...selStyle, opacity: feedFilterClient ? 1 : 0.45, cursor: feedFilterClient ? 'pointer' : 'not-allowed' }}>
+                        <option value="">{feedFilterClient ? 'All Agents' : 'Select client first'}</option>
+                        {feedAgents.map(a => <option key={a.id} value={a.id}>{a.persona_name}</option>)}
+                      </select>
+                    </div>
+
+                    {/* Date From */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>FROM</span>
+                      <input type="date" value={feedFilterDateFrom} onChange={e => setFeedFilterDateFrom(e.target.value)} style={inpStyle} />
+                    </div>
+
+                    {/* Date To */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>TO</span>
+                      <input type="date" value={feedFilterDateTo} onChange={e => setFeedFilterDateTo(e.target.value)} style={inpStyle} />
+                    </div>
+
+                    {/* Direction */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>DIRECTION</span>
+                      <select value={feedFilterDir} onChange={e => setFeedFilterDir(e.target.value)} style={selStyle}>
+                        <option value="">All</option>
+                        <option value="inbound">Inbound</option>
+                        <option value="outbound">Outbound</option>
+                      </select>
+                    </div>
+
+                    {/* Flow */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>FLOW</span>
+                      <select value={feedFilterFlow} onChange={e => setFeedFilterFlow(e.target.value)} style={selStyle}>
+                        <option value="">All</option>
+                        <option value="smooth">Smooth</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="poor">Poor</option>
+                      </select>
+                    </div>
+
+                    {/* Trajectory */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>TRAJECTORY</span>
+                      <select value={feedFilterTraj} onChange={e => setFeedFilterTraj(e.target.value)} style={selStyle}>
+                        <option value="">All</option>
+                        <option value="improving">↑ Improving</option>
+                        <option value="stable">→ Stable</option>
+                        <option value="deteriorating">↓ Deteriorating</option>
+                      </select>
+                    </div>
+
+                    {/* Sentiment */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>SENTIMENT</span>
+                      <select value={feedFilterSent} onChange={e => setFeedFilterSent(e.target.value)} style={selStyle}>
+                        <option value="">All</option>
+                        <option value="positive">Positive</option>
+                        <option value="neutral">Neutral</option>
+                        <option value="negative">Negative</option>
+                      </select>
+                    </div>
+
+                    {/* Topic */}
+                    <div style={{ display:'flex', flexDirection:'column' }}>
+                      <span style={lblStyle}>TOPIC</span>
+                      <select value={feedFilterTopic} onChange={e => setFeedFilterTopic(e.target.value)} style={selStyle}>
+                        <option value="">All</option>
+                        {['booking','cancellation','complaint','payment','enquiry','technical_support','emergency','follow_up','general'].map(t => (
+                          <option key={t} value={t}>{t.replace(/_/g,' ').replace(/\b\w/g,l=>l.toUpperCase())}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    {/* Clear button */}
+                    {hasFilters && (
+                      <motion.button onClick={clearFeedFilters}
+                        style={{ fontFamily:"'DM Mono'", fontSize:11, padding:'5px 12px', background:'none', border:'1px solid var(--border2)', borderRadius:6, color:'var(--accent3)', cursor:'pointer', alignSelf:'flex-end' }}
+                        whileHover={{ borderColor:'var(--accent3)' }} whileTap={{ scale:0.95 }}>
+                        × Clear
+                      </motion.button>
+                    )}
+                  </div>
+                </motion.div>
+
+                {feedLoad && <div className="loading-bar" />}
+
+                {/* ── Full metrics table ── */}
+                <motion.div className="card" style={{ padding:0, overflow:'clip' }}
+                  initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.4, ease:E }}>
+                  <div className="table-wrap" style={{ margin:0 }}>
+                    <table className="god-table">
+                      <thead>
+                        <tr>
+                          <th style={{ width:14 }}></th>
+                          <th>STATUS</th><th>CLIENT</th><th>CALL ID</th><th>AGENT</th>
+                          <th>DIR</th><th>DATE &amp; TIME</th><th>DUR</th>
+                          <th>QUALITY</th><th>ENG</th><th>SILENCE</th><th>INTS</th>
+                          <th>FLOW</th><th>TRAJECTORY</th><th>SENTIMENT</th>
+                          <th>EMOTION</th><th>TOPIC</th><th>OUTCOME</th>
+                        </tr>
+                      </thead>
+                      <motion.tbody variants={rowStagger} initial="hidden" animate="show">
+                        {feedCalls.length === 0 ? (
+                          <tr><td colSpan={18} style={{ textAlign:'center', padding:40, color:'var(--muted)', fontFamily:"'DM Mono'", fontSize:12 }}>
+                            {feedLoad ? 'Loading…' : hasFilters ? 'No calls match these filters' : 'No calls yet'}
+                          </td></tr>
+                        ) : feedCalls.map(c => {
+                          const isProcessing = c.processing_status === 'pending_audio'
+                          const isFailed     = c.processing_status === 'failed'
+                          const statusColor  = isFailed ? '#ef4444' : isProcessing ? '#fbbf24' : c.quality_score != null ? '#22c55e' : '#818cf8'
+                          const statusLabel  = isFailed ? 'FAILED' : isProcessing ? 'PROCESSING' : c.quality_score != null ? 'COMPLETE' : 'INGESTED'
+                          const isNew        = feedNewIds.has(c.call_id)
+                          const gc           = GRADE_COLORS[c.quality_grade] || '#64748b'
+                          const ec           = EMOTION_COLORS[c.dominant_emotion] || '#64748b'
+                          const dt           = c.start_timestamp ? new Date(c.start_timestamp) : null
+                          const dtStr        = dt ? dt.toLocaleDateString('en-AU',{day:'2-digit',month:'short',year:'numeric'}) + ' ' + dt.toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'}) : '—'
+                          const trajMeta     = TRAJ_META[c.sentiment_trajectory]
+                          const sentMeta     = SENT_META[c.user_sentiment?.toLowerCase()]
+                          const topicColor   = TOPIC_COLORS_L[c.topic] || '#64748b'
+                          const eng          = c.engagement_score != null ? parseFloat(c.engagement_score) : null
+                          return (
+                            <motion.tr key={c.call_id} className="god-row" variants={fadeUp}
+                              onClick={() => setCallRow(c)}
+                              style={{ background: isNew ? '#22c55e06' : 'transparent', borderLeft: isNew ? '2px solid #22c55e40' : '2px solid transparent', transition:'background 1s ease,border-color 1s ease' }}>
+                              <td style={{ paddingLeft:10 }}>
+                                <span style={{ display:'inline-block', width:7, height:7, borderRadius:'50%', background:statusColor, boxShadow:`0 0 5px ${statusColor}80`, animation:isProcessing?'pulse-green 1.2s infinite':'none' }} />
+                              </td>
+                              <td><span style={{ fontFamily:"'DM Mono'", fontSize:9, color:statusColor, letterSpacing:'0.06em' }}>{statusLabel}</span></td>
+                              <td style={{ fontSize:11, fontWeight:700 }}>{c.client_name || c.client_id}</td>
+                              <td style={{ fontFamily:"'DM Mono'", fontSize:10, maxWidth:110, overflow:'hidden', textOverflow:'ellipsis' }}>{c.call_id}</td>
+                              <td style={{ fontSize:11 }}>
+                                {c.agent_name
+                                  ? <span style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--accent2)', background:'#818cf812', border:'1px solid #818cf830', borderRadius:4, padding:'1px 6px' }}>{c.agent_name}</span>
+                                  : <span style={{ color:'var(--muted)' }}>—</span>}
+                              </td>
+                              <td>
+                                {c.direction
+                                  ? <span className={`tag ${c.direction==='inbound'?'tag-green':'tag-purple'}`} style={{fontSize:9}}>{c.direction}</span>
+                                  : <span style={{color:'var(--muted)'}}>—</span>}
+                              </td>
+                              <td style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted2)', whiteSpace:'nowrap' }}>{dtStr}</td>
+                              <td style={{ fontFamily:"'DM Mono'", fontSize:11, color:'var(--muted2)' }}>{c.duration_ms ? `${Math.round(c.duration_ms/1000)}s` : '—'}</td>
+                              <td>
+                                {c.quality_score != null
+                                  ? <span style={{ fontFamily:"'DM Mono'", fontSize:11, fontWeight:700, color:gc }}>{c.quality_grade} <span style={{opacity:0.6,fontWeight:400}}>{c.quality_score}</span></span>
+                                  : <span style={{color:'var(--muted)'}}>—</span>}
+                              </td>
+                              <td>
+                                {eng != null ? (
+                                  <div style={{ display:'flex', alignItems:'center', gap:5 }}>
+                                    <div style={{ width:36, height:3, background:'var(--track-bg)', borderRadius:2, overflow:'hidden' }}>
+                                      <div style={{ width:`${eng}%`, height:'100%', background: eng>=70?'#22c55e':eng>=45?'#818cf8':'#ef4444', borderRadius:2 }} />
+                                    </div>
+                                    <span style={{ fontFamily:"'DM Mono'", fontSize:10 }}>{eng.toFixed(0)}</span>
+                                  </div>
+                                ) : <span style={{color:'var(--muted)'}}>—</span>}
+                              </td>
+                              <td style={{ fontFamily:"'DM Mono'", fontSize:10, color:'var(--muted2)' }}>
+                                {c.silence_ratio != null ? `${(c.silence_ratio*100).toFixed(1)}%` : '—'}
+                              </td>
+                              <td style={{ fontFamily:"'DM Mono'", fontSize:11, color:'var(--muted2)', textAlign:'center' }}>{c.interruption_count ?? '—'}</td>
+                              <td>{c.conversation_flow ? <span className={`flow-chip chip-${c.conversation_flow}`}>{c.conversation_flow}</span> : <span style={{color:'var(--muted)'}}>—</span>}</td>
+                              <td>
+                                {trajMeta
+                                  ? <span style={{ fontFamily:"'DM Mono'", fontSize:10, fontWeight:700, color:trajMeta.color }}>{trajMeta.symbol} {c.sentiment_trajectory}</span>
+                                  : <span style={{color:'var(--muted)'}}>—</span>}
+                              </td>
+                              <td>
+                                {c.user_sentiment
+                                  ? <span style={{ fontFamily:"'DM Mono'", fontSize:10, color: sentMeta?.color || 'var(--muted2)' }}>{c.user_sentiment}</span>
+                                  : <span style={{color:'var(--muted)'}}>—</span>}
+                              </td>
+                              <td>{c.dominant_emotion && EMOTION_COLORS[c.dominant_emotion] ? <span style={{fontFamily:"'DM Mono'",fontSize:10,color:ec}}>{c.dominant_emotion}</span> : <span style={{color:'var(--muted)'}}>—</span>}</td>
+                              <td>
+                                {c.topic
+                                  ? <span style={{ fontFamily:"'DM Mono'", fontSize:9, color:topicColor, background:topicColor+'18', border:`1px solid ${topicColor}40`, borderRadius:4, padding:'1px 6px', textTransform:'capitalize', whiteSpace:'nowrap' }}>{c.topic.replace(/_/g,' ')}</span>
+                                  : <span style={{color:'var(--muted)'}}>—</span>}
+                              </td>
+                              <td>
+                                {c.call_successful===true  && <span className="tag tag-success" style={{fontSize:9}}>OK</span>}
+                                {c.call_successful===false && <span className="tag tag-fail"    style={{fontSize:9}}>FAIL</span>}
+                                {c.call_successful==null   && <span style={{color:'var(--muted)'}}>—</span>}
+                              </td>
+                            </motion.tr>
+                          )
+                        })}
+                      </motion.tbody>
+                    </table>
+                  </div>
+                </motion.div>
+              </>
+            )
+          })()}
 
           {/* ════════════════════ USERS ════════════════════ */}
           {tab === 'users' && (

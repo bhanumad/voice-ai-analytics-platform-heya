@@ -414,7 +414,7 @@ export default function AgentAnalysis() {
           >
             <div style={{
               width: 18, height: 18, borderRadius: '50%',
-              border: '2px solid #ffffff10',
+              border: '2px solid var(--border2)',
               borderTop: `2px solid ${selectedAgent.color}`,
               animation: 'spin 0.75s linear infinite',
               flexShrink: 0,

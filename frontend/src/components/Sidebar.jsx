@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../context/AuthContext'
 import { useClientData } from '../hooks/useClientData'
+import { useTheme } from '../context/ThemeContext'
 import './Sidebar.css'
 
 const NAV = [
@@ -27,6 +28,7 @@ export default function Sidebar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const { lastUpdated, stats } = useClientData()
+  const { theme, toggleTheme } = useTheme()
 
   function handleLogout() { logout(); navigate('/login') }
 
@@ -110,6 +112,19 @@ export default function Sidebar() {
           </motion.div>
         ))}
       </motion.nav>
+
+      {/* Theme toggle */}
+      <motion.button
+        className="sb-theme-btn"
+        onClick={toggleTheme}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.96 }}
+        transition={{ type: 'spring', stiffness: 400, damping: 20 }}
+        title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      >
+        <span className="sb-theme-icon">{theme === 'dark' ? '☀' : '🌙'}</span>
+        <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
+      </motion.button>
 
       {/* Sign out */}
       <motion.button

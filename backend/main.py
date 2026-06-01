@@ -26,6 +26,7 @@ import time
 import threading
 import uuid
 import subprocess
+import sys
 import shutil
 from collections import defaultdict
 from datetime import datetime
@@ -117,7 +118,7 @@ def _process_new_call_folder(folder: Path, client_cfg: dict) -> None:
     ingest_recording_path(call_id, folder)
     print(f"[watcher] ✅ Phase 1 done — call_id: {call_id}")
 
-    # Phase 2 — audio pipeline (subprocess in heya_pipeline env)
+    # Phase 2 — audio pipeline (subprocess, non-blocking)
     audio_path = folder / "audio.wav"
     if not audio_path.exists():
         print(f"[watcher] ⚠  No audio.wav found — skipping Phase 2")
@@ -126,7 +127,7 @@ def _process_new_call_folder(folder: Path, client_cfg: dict) -> None:
     script = Path(__file__).parent / "run_single_pipeline.py"
     subprocess.Popen(
         [
-            os.getenv("PIPELINE_PYTHON", r"C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe"),
+            sys.executable,
             str(script),
             "--call-id", call_id,
             "--audio",   str(audio_path),
@@ -1047,10 +1048,7 @@ def process_call_endpoint(
 # ═══════════════════════════════════════════════════════════════════════════════
 # DEMO CALL UPLOAD  —  upload a WAV and push it through the full pipeline
 # ═══════════════════════════════════════════════════════════════════════════════
-_PIPELINE_PYTHON = os.getenv(
-    "PIPELINE_PYTHON",
-    r"C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe",
-)
+_PIPELINE_PYTHON = sys.executable
 _UPLOADS_DIR = Path(os.getenv("UPLOADS_DIR", r"D:\rmit\semester_4\project\uploads"))
 
 

@@ -90,7 +90,7 @@ export default function AudioPlayer({ callId }) {
           fontFamily: "'DM Mono'", fontSize: 11, color: 'var(--muted)',
         }}>
           <span style={{
-            width: 16, height: 16, border: '2px solid #ffffff18',
+            width: 16, height: 16, border: '2px solid var(--border2)',
             borderTop: '2px solid var(--accent2)', borderRadius: '50%',
             animation: 'spin 0.8s linear infinite', display: 'inline-block', flexShrink: 0,
           }} />

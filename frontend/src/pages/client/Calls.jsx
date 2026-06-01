@@ -398,7 +398,7 @@ export default function Calls() {
                 return (
                 <motion.tr key={r.call_id} onClick={() => setSelected(r)}
                   style={{ cursor: 'pointer' }}
-                  whileHover={{ backgroundColor: '#ffffff06' }}
+                  whileHover={{ backgroundColor: 'var(--hover-bg)' }}
                   transition={{ duration: 0.12 }}>
                   <td style={{ fontFamily: "'DM Mono'", fontSize: 11 }}>{r.call_id}</td>
                   <td>
@@ -530,7 +530,7 @@ export default function Calls() {
                           borderLeft: isNew ? '2px solid #22c55e40' : '2px solid transparent',
                           transition: 'background 1s ease, border-color 1s ease',
                         }}
-                        whileHover={{ backgroundColor: '#ffffff06' }}
+                        whileHover={{ backgroundColor: 'var(--hover-bg)' }}
                         transition={{ duration: 0.12 }}>
                         <td style={{ paddingLeft: 12 }}>
                           <span style={{ display: 'inline-block', width: 8, height: 8, borderRadius: '50%', background: sm.color, boxShadow: `0 0 5px ${sm.color}80`, animation: sm.pulse ? 'pulse-green 1.2s infinite' : 'none' }} />

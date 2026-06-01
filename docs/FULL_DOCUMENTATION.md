@@ -1,9 +1,10 @@
 # Heya AI — Voice Analytics Platform
 ## Full Technical Documentation
 
-**Course:** RMIT COSC2667 / COSC2777, Semester 4, 2026
-**Project Location:** `D:\rmit\semester_4\project`
-**API Version:** 2.0.0
+**Handover document — Heya AI internal team**  
+**Last updated:** 2026-05-31  
+**API Version:** 2.0.0  
+**Project location:** `D:\rmit\semester_4\project`
 
 ---
 
@@ -17,16 +18,17 @@
 6. [Database Schema](#6-database-schema)
 7. [Audio Intelligence Pipeline](#7-audio-intelligence-pipeline)
 8. [RAG Conversational Interface](#8-rag-conversational-interface)
-9. [API Reference](#9-api-reference)
-10. [Frontend Pages & Components](#10-frontend-pages--components)
-11. [Security Model](#11-security-model)
-12. [Quality Scoring System](#12-quality-scoring-system)
-13. [Alert System](#13-alert-system)
-14. [Export & Reports](#14-export--reports)
-15. [Demo Clients & Accounts](#15-demo-clients--accounts)
-16. [Running the Application](#16-running-the-application)
-17. [Known Gotchas](#17-known-gotchas)
-18. [Test Suite](#18-test-suite)
+9. [Agent Analysis — ReAct Engine](#9-agent-analysis--react-engine)
+10. [API Reference](#10-api-reference)
+11. [Frontend Pages & Components](#11-frontend-pages--components)
+12. [Security Model](#12-security-model)
+13. [Quality Scoring System](#13-quality-scoring-system)
+14. [Alert System](#14-alert-system)
+15. [Export & Reports](#15-export--reports)
+16. [Demo Clients & Accounts](#16-demo-clients--accounts)
+17. [Running the Application](#17-running-the-application)
+18. [Known Gotchas](#18-known-gotchas)
+19. [Test Suite](#19-test-suite)
 
 ---
 
@@ -40,15 +42,18 @@ Heya AI is a **multi-tenant SaaS platform** that processes AI voice agent call r
 |---|---|
 | **Audio Intelligence Pipeline** | pyannote speaker diarisation + librosa acoustic features extract engagement scores, sentiment trajectory, silence ratios, interruption counts, and emotion detection from raw `.wav` files |
 | **RAG Conversational Interface** | pgvector embeddings + Cerebras LLM (Qwen3 235B MoE) allow users to ask natural language questions over their call data |
+| **ReAct Agent Analysis** | Multi-step reasoning agent with 4 tools — performs deep per-agent performance analysis with transparent reasoning chain |
 | **Multi-Tenant Dashboard** | Per-client analytics dashboards with full data isolation via JWT + PostgreSQL Row Level Security |
 | **Live Call Feed** | Webhook-based real-time ingestion from Retell AI, with 5-second polling dashboard updates |
-| **Admin God View** | Cross-client oversight panel for the Heya AI team with portfolio-level insights and user management |
+| **Admin God View** | Cross-client oversight panel for the Heya AI team with portfolio-level insights, cross-client RAG, and user management |
+| **Light / Dark Theme** | Full dark/light mode toggle persisted per user in localStorage |
 
 ### What Makes It Different
 
-- **Acoustic-first emotion detection** — emotion is inferred from vocal pitch and energy patterns, not transcript text. This detects emotional state even when words are neutral.
+- **Acoustic-first emotion detection** — emotion is inferred from vocal pitch and energy patterns, not transcript text. Detects emotional state even when words are neutral.
 - **Zero-hallucination RAG** — all numerical answers come from verified SQL stats injected into the LLM context. The model formats; it does not invent.
 - **Three-layer tenant isolation** — JWT claims + application-level checks + PostgreSQL RLS. Cross-tenant data leakage is structurally impossible.
+- **Client-scoped agent intelligence** — the ReAct agent's system prompt is dynamically built from the database; agents only know about their own client's persona names.
 
 ---
 
@@ -66,6 +71,7 @@ Heya AI is a **multi-tenant SaaS platform** that processes AI voice agent call r
 │                                                         │
 │  main.py          — core endpoints                      │
 │  admin_router.py  — /admin/* (heya_admin only)          │
+│  agent_router.py  — /agent/analyze/{id}, /agent/tools   │
 │  export_router.py — /export/csv, /export/report         │
 │  alert_router.py  — /alerts/*                           │
 │  auth_router.py   — POST /auth/login                    │
@@ -101,7 +107,7 @@ Heya AI is a **multi-tenant SaaS platform** that processes AI voice agent call r
   ┌──────────────────────────────────────────────┐
   │  POST /webhook/retell                        │
   │  HMAC-verified, background-queued            │
-  │  → calls webhook_processor.py               │
+  │  → webhook_processor.py                     │
   │  → fires heya_pipeline subprocess            │
   └──────────────────────────────────────────────┘
 ```
@@ -114,6 +120,7 @@ Heya AI is a **multi-tenant SaaS platform** that processes AI voice agent call r
 4. **Embeddings** → `rebuild_rag.py` runs Ollama's `nomic-embed-text` over call summaries; stores 768-dim vectors in `call_embeddings` via pgvector
 5. **Dashboard** → React frontend polls `/feed`, `/stats`, `/insights` and renders analytics
 6. **RAG query** → `/query` runs SQL stats + pgvector similarity search → Cerebras Qwen3 235B LLM → structured JSON answer
+7. **Agent query** → `/agent/analyze/{client_id}` runs ReAct loop with 4 DB tools → returns answer + reasoning chain
 
 ---
 
@@ -141,7 +148,8 @@ Heya AI is a **multi-tenant SaaS platform** that processes AI voice agent call r
 | Emotion detection | emotion2vec (transformers) | per-utterance classification |
 | ML framework | PyTorch (CUDA-enabled) | GPU-accelerated pipeline |
 | Embeddings | Ollama — nomic-embed-text | local, free, 768-dim |
-| LLM | Cerebras API — Qwen3 235B | via openai SDK, 60K TPM |
+| LLM | Cerebras API — Qwen3 235B MoE | via openai SDK, 60K TPM |
+| ReAct agent | LangChain ReAct | client-scoped, 4 tools |
 
 ### Frontend
 
@@ -153,7 +161,6 @@ Heya AI is a **multi-tenant SaaS platform** that processes AI voice agent call r
 | Charts | recharts | 3.x |
 | Animation | framer-motion | 12.x |
 | HTTP client | axios | 1.x |
-| Test framework | Vitest + Testing Library | 4.x |
 
 ### Infrastructure
 
@@ -175,10 +182,12 @@ project/
 │   ├── database.py            # SQLAlchemy models, session factory, CRUD helpers
 │   ├── auth.py                # JWT encode/decode, bcrypt, CurrentUser dataclass
 │   ├── auth_router.py         # POST /auth/login
-│   ├── admin_router.py        # /admin/* (heya_admin only)
+│   ├── admin_router.py        # /admin/* (heya_admin only) — overview, calls, agents, users, feed
+│   ├── agent_router.py        # /agent/analyze/{id}, /agent/tools (ReAct engine)
 │   ├── alert_router.py        # /alerts/*
 │   ├── export_router.py       # GET /export/csv/{id}, GET /export/report/{id}
 │   ├── rag.py                 # RAG handler — SQL stats + pgvector + Cerebras LLM
+│   ├── agent.py               # ReAct engine — 4 tools, client-scoped system prompt
 │   ├── recommendations.py     # generate_recommendations() + generate_client_alerts()
 │   ├── quality.py             # compute_quality_score() + quality_grade()
 │   ├── pipeline.py            # pyannote → acoustic features (heya_pipeline env)
@@ -187,7 +196,8 @@ project/
 │   ├── webhook_processor.py   # Retell webhook → DB ingestion
 │   ├── ingest_dataset.py      # bulk ingest from dataset/ folder
 │   ├── run_pipeline.py        # batch audio pipeline runner
-│   ├── run_single_pipeline.py # single-call pipeline (used by watcher + upload)
+│   ├── run_single_pipeline.py # single-call pipeline (watcher + upload)
+│   ├── rebuild_rag.py         # rebuild pgvector embeddings for all clients
 │   ├── seed_users.py          # create demo users
 │   ├── migrate_db.py          # core schema migrations
 │   ├── migrate_pgvector.py    # call_embeddings table
@@ -201,25 +211,27 @@ project/
 │   └── src/
 │       ├── main.jsx               # entry — all routes, ProtectedRoute, RootRedirect
 │       ├── App.css                # SHARED stylesheet (imported by all pages)
+│       ├── index.css              # CSS variables for dark/light themes
 │       ├── api/apiClient.js       # axios with auto Bearer token
 │       ├── context/
-│       │   ├── AuthContext.jsx    # JWT in localStorage, login(), logout(), ready
-│       │   └── FilterContext.jsx  # global filter state (date, flow, direction, topic)
+│       │   ├── AuthContext.jsx    # JWT in localStorage, login(), logout(), ready flag
+│       │   ├── FilterContext.jsx  # global filter state (date, flow, direction, topic, agent)
+│       │   └── ThemeContext.jsx   # dark/light theme toggle, persists to localStorage
 │       ├── hooks/useClientData.js # fetches /stats + /insights for all client pages
 │       ├── components/
-│       │   ├── Sidebar.jsx        # nav sidebar
-│       │   ├── MotionDrawer.jsx   # sliding call detail panel
+│       │   ├── Sidebar.jsx        # nav sidebar with theme toggle at bottom
+│       │   ├── MotionDrawer.jsx   # sliding call detail panel (framer-motion)
 │       │   └── AudioPlayer.jsx    # in-drawer audio playback
 │       └── pages/
 │           ├── Login.jsx
-│           ├── AdminApp.jsx       # heya_admin god view (4 tabs)
+│           ├── AdminApp.jsx       # heya_admin god view — 4 tabs
 │           └── client/
 │               ├── ClientLayout.jsx
 │               ├── Home.jsx           # KPI cards + 5 charts + alerts + calls
-│               ├── Calls.jsx          # filter bar + table; Analytics/Live toggle
+│               ├── Calls.jsx          # filter bar (incl. agent) + table + drawer
 │               ├── AudioInsights.jsx  # 9 analytics sections
 │               ├── Trends.jsx         # time-series charts
-│               ├── AskYourData.jsx    # RAG chat interface
+│               ├── AskYourData.jsx    # RAG chat + Agent Analysis section
 │               ├── Feed.jsx           # live call feed
 │               ├── Alerts.jsx         # alert log
 │               └── Search.jsx         # full-text search
@@ -233,11 +245,11 @@ project/
 │       ├── agents.csv
 │       └── calls.csv
 │
-├── tests/                     # pytest suite (15 test files)
-├── docs/                      # project proposal + SOW PDFs
-├── CLAUDE.md                  # AI assistant instructions
-├── requirements.txt
-└── README.md
+├── tests/                     # pytest suite — 15 test files
+├── docs/                      # this document + SOW + proposal PDFs
+├── CLAUDE.md                  # AI assistant instructions for this codebase
+├── requirements.txt           # Python dependencies (heya_audio env)
+└── README.md                  # setup and handover guide
 ```
 
 ---
@@ -253,7 +265,7 @@ DATABASE_URL=postgresql://postgres:<password>@localhost:5435/voice_ai
 # App-role connection (RLS enforced — limited heya_app role)
 APP_DATABASE_URL=postgresql://heya_app:<password>@localhost:5435/voice_ai
 
-# Cerebras LLM for RAG answers
+# Cerebras LLM for RAG answers and agent analysis
 CEREBRAS_API_KEY=<your-key>
 # Optional fallback if 235B queue is long:
 # CEREBRAS_MODEL=llama3.1-8b
@@ -264,7 +276,7 @@ HF_TOKEN=<your-token>
 # JWT signing secret
 JWT_SECRET_KEY=heya-ai-voice-analytics-secret-2026-rmit
 
-# Path to GPU conda env Python (for subprocess calls)
+# Path to GPU conda env Python (for subprocess calls from web server)
 PIPELINE_PYTHON=C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe
 ```
 
@@ -272,7 +284,7 @@ PIPELINE_PYTHON=C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe
 
 Two separate environments are required due to Windows GPU DLL conflicts:
 
-**`heya_audio`** — web server + RAG
+**`heya_audio`** — web server + RAG + agent analysis
 ```bash
 conda create -n heya_audio python=3.11
 conda activate heya_audio
@@ -290,7 +302,7 @@ pip install pyannote.audio librosa transformers funasr
 
 ### Ollama Setup (for RAG)
 
-```bash
+```powershell
 # Start Ollama server
 C:\Users\Bhanu\AppData\Local\Programs\Ollama\ollama.exe serve
 
@@ -306,6 +318,8 @@ ollama pull nomic-embed-text
 
 > **Critical:** The column `start_timstamp` has a one-letter typo (one `t`) that was in the original Retell export. It has been in the production schema since ingestion. **Never rename it.**
 
+> **Critical:** `user_sentiment` values in the database are **capitalised**: `'Positive'`, `'Negative'`, `'Neutral'`. Always `.toLowerCase()` in frontend code before comparing against CSS class maps or JavaScript objects.
+
 ### Core Tables
 
 ```sql
@@ -318,7 +332,7 @@ clients
 agents
   id           TEXT  PRIMARY KEY     -- Retell agent ID
   client_id    TEXT  REFERENCES clients
-  name         TEXT
+  name         TEXT                  -- technical name
   version      TEXT
 
 calls
@@ -331,9 +345,9 @@ calls
   start_timstamp       BIGINT               -- epoch ms (typo — one 't')
   end_timestamp        BIGINT               -- epoch ms
   duration_ms          INTEGER
-  processing_status    TEXT                 -- 'pending_audio' | 'completed' | 'processing'
+  processing_status    TEXT                 -- 'pending_audio' | 'completed' | 'processing' | 'skipped_empty'
   call_successful      BOOLEAN
-  user_sentiment       TEXT                 -- 'Positive' | 'Negative' | 'Neutral'
+  user_sentiment       TEXT                 -- 'Positive' | 'Negative' | 'Neutral' (capitalised)
   call_summary         TEXT
   transcript           TEXT
   topic                TEXT                 -- keyword-classified topic
@@ -357,7 +371,7 @@ audio_insights
   agent_avg_pitch_hz       NUMERIC(8,2)
   customer_avg_pitch_hz    NUMERIC(8,2)
   avg_energy               NUMERIC(10,6)
-  dominant_emotion         TEXT
+  dominant_emotion         TEXT           -- mode of customer utterance emotions
   user_sentiment           TEXT
 
 transcript_utterances
@@ -366,7 +380,7 @@ transcript_utterances
   utterness_index  INTEGER
   role             TEXT    -- 'agent' | 'user'
   content          TEXT
-  emotion          TEXT
+  emotion          TEXT    -- per-utterance emotion from emotion2vec
   emotion_score    NUMERIC(5,4)
 
 call_embeddings
@@ -418,25 +432,28 @@ The pipeline runs in the `heya_pipeline` conda environment using PyTorch/CUDA. E
 | Average energy | RMS energy per frame | numeric |
 | Conversation flow | Pause frequency + duration analysis | smooth / moderate / poor |
 | Sentiment trajectory | Engagement trend across call thirds | improving / stable / deteriorating |
-| Dominant emotion | emotion2vec model — per-utterance, aggregated | text label |
+| Dominant emotion | emotion2vec model per-utterance, aggregated to call level | text label |
 
 ### Engagement Score Formula
 
 The engagement score is a composite (0–100) of:
-- **Pitch variation** — higher variation = more engaged speaker
+- **Pitch variation** — higher variation signals a more engaged speaker
 - **RMS energy** — vocal intensity relative to silence floor
 - **Speech rate** — words per minute, penalised at extremes
 - **Pause frequency** — fewer unnatural pauses = higher score
 
 ### Emotion Detection
 
-Emotion labels come from **acoustic features** (pitch, energy, temporal patterns), not transcript text. The `emotion2vec` model classifies each utterance independently. Labels: `happy`, `sad`, `angry`, `fearful`, `disgusted`, `surprised`, `neutral`.
+Emotion labels come from **acoustic features** (pitch, energy, temporal patterns), not transcript text. The `emotion2vec` model classifies each utterance independently via word-timing data from the transcript. Labels: `happy`, `sad`, `angry`, `fearful`, `disgusted`, `surprised`, `neutral`.
 
-The dominant emotion per call is the mode of all customer utterance emotions. This is stored in `audio_insights.dominant_emotion`.
+The dominant emotion per call is the mode of all customer utterance emotions and is stored in `audio_insights.dominant_emotion`. The per-utterance emotions are stored in `transcript_utterances.emotion` + `emotion_score`.
 
 ### Running the Pipeline
 
-```bash
+```powershell
+# Always set this on Windows before running any pipeline script
+$env:PYTHONIOENCODING = "utf-8"
+
 # Batch — all calls with processing_status = 'pending_audio'
 conda activate heya_pipeline
 cd backend
@@ -445,10 +462,26 @@ python run_pipeline.py
 # Single call
 python run_single_pipeline.py --call-id <call_id> --audio path/to/audio.wav
 
-# Emotion post-processor (if dominant_emotion is missing)
-python emotion_processor.py --client client_heya_001
-python emotion_processor.py --client client_heya_002
-# Use --limit 50 --offset N for chunked processing (~3-4 hours GPU total)
+# Emotion post-processor (fills missing dominant_emotion for processed calls)
+C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe emotion_processor.py --client client_heya_001
+C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe emotion_processor.py --client client_heya_002
+
+# Chunked processing (use --limit / --offset for partial runs)
+python emotion_processor.py --client client_heya_001 --limit 50 --offset 0
+```
+
+### pyannote Authentication
+
+1. Create a Hugging Face account and accept the terms for `pyannote/speaker-diarization-3.0`
+2. Generate an access token and set `HF_TOKEN=<token>` in `backend/.env`
+
+### Automated Folder Watcher
+
+The web server watches two directories. Drop a new `call_xxx/` folder containing `metadata.json` + `audio.wav` and it automatically runs Phase 1 ingestion then launches the GPU pipeline subprocess.
+
+```
+D:\rmit\semester_4\project\dataset\artel_apartments\recordings\
+D:\rmit\semester_4\project\dataset\mvaa_legal\recordings\
 ```
 
 ---
@@ -461,9 +494,9 @@ Every query passes through three layers in order:
 
 | Layer | Route Name | What It Does |
 |---|---|---|
-| **SQL Fast-Path** | `EXACT_MATCH` | Direct SQL query — used for "last call", "most recent", exact counts. No LLM. |
-| **VERIFIED** | `STATS` | SQL aggregates injected into LLM context as verified facts. LLM formats the answer. |
-| **SEMANTIC** | `SEMANTIC` | pgvector similarity search retrieves relevant call summaries. LLM synthesises. |
+| **SQL Fast-Path** | `EXACT_MATCH` | Direct SQL for exact lookups — no LLM involved |
+| **VERIFIED** | `STATS` | SQL aggregates injected into LLM context as verified facts |
+| **SEMANTIC** | `SEMANTIC` | pgvector cosine similarity retrieves relevant call summaries |
 
 ### Zero-Hallucination Design
 
@@ -477,31 +510,44 @@ Avg engagement: 55.6 / 100.0
 ...
 ```
 
-The system prompt instructs the model not to invent numbers. If the answer isn't in the stats block, it says so.
+The system prompt instructs the model not to invent numbers outside this block. If the answer is not in the stats, it says so.
+
+### Admin Cross-Client Mode
+
+When `client_id = "heya_admin"` is passed to the RAG endpoint, `rag.py` switches to platform-wide mode:
+
+- `_build_admin_stats_context()` — aggregates totals + per-client breakdown + all agents across all clients
+- `_build_admin_system_prompt()` — enables cross-client comparison questions
+- `_secure_semantic_search()` — searches ALL clients' embeddings (no `client_id` filter)
+- The query skips `text_to_sql` and `_direct_sql_answer` paths, using the `admin_platform` route label
+
+The Admin Intelligence tab sends `client_id: "heya_admin"` when "Platform Overview (All Clients)" is selected from the dropdown. Answers are badged with a CROSS-CLIENT indicator.
 
 ### pgvector Semantic Search
 
 - **Model:** `nomic-embed-text` via Ollama — 768-dimensional dense vectors
 - **Storage:** `call_embeddings` table in PostgreSQL
 - **Query:** cosine similarity (`<=>` operator in pgvector)
-- **Tenant isolation:** all queries include `WHERE client_id = :cid` at SQL level
+- **Tenant isolation:** all queries include `WHERE client_id = :cid` at SQL level; a secondary post-retrieval filter in `rag.py` discards any documents that don't match the requesting client
 
 ### LLM Details
 
 - **Primary model:** `qwen-3-235b-a22b-instruct-2507` (235B Mixture-of-Experts)
 - **Fallback model:** `llama3.1-8b` — set `CEREBRAS_MODEL=llama3.1-8b` in `.env`
-- **Rate limit:** 60,000 tokens/minute (vs Groq's 6,000 TPM that was previously used)
+- **Rate limit:** 60,000 tokens/minute
 - **SDK:** `openai` Python package with `base_url="https://api.cerebras.ai/v1"`
 
-> **Note:** Do NOT use LangChain LLM wrapper classes. A bug in `langchain-core 0.3.86` causes `AttributeError: module 'langchain' has no attribute 'verbose'` when any LangChain LLM is instantiated in `heya_audio`. Use `_call_llm(prompt)` in `rag.py` which calls Cerebras directly.
+> **Critical:** Do NOT use LangChain LLM wrapper classes in `heya_audio`. A bug in `langchain-core 0.3.86` causes `AttributeError: module 'langchain' has no attribute 'verbose'` when any LangChain LLM is instantiated. The `_call_llm(prompt)` function in `rag.py` calls Cerebras directly via the openai SDK.
 
 ### Building the Vector Store
+
+This is an explicit offline step. Never inline it in the web server.
 
 ```bash
 # Ollama must be running first
 C:\Users\Bhanu\AppData\Local\Programs\Ollama\ollama.exe serve
 
-# Build embeddings via API
+# Build via API
 POST /embed/client_heya_001
 Authorization: Bearer <admin-token>
 
@@ -513,16 +559,76 @@ python rebuild_rag.py
 
 ---
 
-## 9. API Reference
+## 9. Agent Analysis — ReAct Engine
+
+### Overview
+
+`agent.py` implements a LangChain ReAct (Reasoning + Acting) loop that performs deep per-agent performance analysis. It uses 4 database tools and returns a structured answer with a full reasoning chain exposed to the user.
+
+The system prompt is **dynamically built** from the database for each request. `_client_agent_options(client_id)` queries which `persona_name` values belong to the requesting client — only those are listed in the prompt. This is a critical security constraint: hardcoding all agent names would allow cross-tenant information leakage.
+
+### Tools (4)
+
+| Tool | Description |
+|---|---|
+| `get_call_stats` | Aggregate statistics for a specific agent: volume, success rate, avg engagement, avg duration, top topic |
+| `get_engagement_trend` | Engagement score trend over time (weekly buckets) |
+| `get_sentiment_breakdown` | Sentiment distribution (Positive / Negative / Neutral counts and percentages) |
+| `get_sample_calls` | Retrieve sample calls filtered by outcome or quality grade |
+
+All tools include a `client_id` parameter enforced at the SQL level.
+
+### Endpoints
+
+```
+POST /agent/analyze/{client_id}
+Authorization: Bearer <jwt-token>
+Body: {
+  "query": "How is Sasha performing this month?",
+  "agent_name": "Sasha"   // optional — scopes tools to this agent
+}
+
+Response: {
+  "answer": "Based on analysis...",
+  "tools_used": ["get_call_stats", "get_engagement_trend"],
+  "steps": [
+    { "thought": "...", "action": "get_call_stats", "observation": "..." }
+  ],
+  "confidence": "HIGH",
+  "step_count": 3,
+  "latency_ms": 4200
+}
+
+GET /agent/tools
+Authorization: Bearer <jwt-token>
+Response: { "tools": [{ "name": "...", "description": "..." }] }
+```
+
+### Frontend Integration
+
+Agent Analysis is the second section in `AskYourData.jsx` (below the RAG chat):
+
+- Client-scoped agent cards are rendered — Artel sees only Sasha; MVAA sees Justine, Sarah, Julia
+- Preset analysis pills trigger canned prompts per selected agent
+- Answers are rendered in the chat history with:
+  - Confidence badge (HIGH / MEDIUM / LOW)
+  - Tools used chips
+  - Step count + latency
+  - Collapsible reasoning chain (toggle to show/hide thought/action/observation steps)
+
+---
+
+## 10. API Reference
 
 ### Authentication
 
 All endpoints except `POST /auth/login` require `Authorization: Bearer <jwt-token>`.
-JWT payload: `{ sub: user_id, client_id, role, exp }` — HS256 signed, 24-hour expiry.
+
+JWT payload: `{ sub: user_id, client_id, role, name, exp }` — HS256-signed, 24-hour expiry.
 
 ```
 POST /auth/login
-Body: { "email": "...", "password": "..." }
+Body:    { "email": "...", "password": "..." }
 Returns: { "access_token": "eyJ...", "token_type": "bearer" }
 ```
 
@@ -530,16 +636,50 @@ Returns: { "access_token": "eyJ...", "token_type": "bearer" }
 
 | Method | Path | Auth | Description |
 |---|---|---|---|
-| GET | `/insights/{client_id}` | client / admin | All call rows joined with audio insights |
+| GET | `/insights/{client_id}` | client / admin | All call rows joined with audio insights; includes `agent_id`, `agent_name` (persona_name) |
 | GET | `/stats/{client_id}` | client / admin | Aggregate KPIs, benchmark, hourly breakdown, topics |
-| GET | `/call/{call_id}` | client / admin | Single call detail + full transcript with emotions |
+| GET | `/call/{call_id}` | client / admin | Single call detail + full transcript with per-utterance emotions |
 | GET | `/audio/{call_id}` | client / admin | Stream the `.wav` audio file |
-| GET | `/feed/{client_id}` | client / admin | 30–50 most recent calls (live feed), poll every 5s |
+| GET | `/feed/{client_id}` | client / admin | 30–50 most recent calls (live feed, poll every 5s) |
 | GET | `/search?q=<term>` | client / admin | Full-text transcript search, highlighted snippets |
-| GET | `/recommendations/{client_id}` | admin | Portfolio-level recommendations |
-| GET | `/client-alerts/{client_id}` | client / admin | Call-level alert flags |
+| GET | `/client-alerts/{client_id}` | client / admin | Call-level alert flags for Home page |
 | GET | `/emotions/{client_id}` | client / admin | Emotion distribution + weekly trend |
 | GET | `/topics/{client_id}` | client / admin | Topic breakdown with percentages |
+| GET | `/recommendations/{client_id}` | admin | Portfolio-level recommendations |
+
+### `/stats/{client_id}` — Full Response Shape
+
+```json
+{
+  "client_id": "client_heya_001",
+  "total_calls": 314,
+  "successful_calls": 243,
+  "success_rate": 77.4,
+  "avg_duration_sec": 94.2,
+  "audio_processed": 314,
+  "pending_audio": 0,
+  "engagement_benchmark": {
+    "client_score": 55.6,
+    "benchmark_score": 62.0,
+    "benchmark_label": "Voice AI industry baseline",
+    "delta": -6.4,
+    "label": "6.4 points below benchmark"
+  },
+  "silence_success_correlation": {
+    "high_silence_success_rate": 79.5,
+    "low_silence_success_rate": 73.5,
+    "insight": "Calls with high silence have 1.08x higher success rates..."
+  },
+  "calls_by_hour": [
+    { "hour": 9, "count": 18, "avg_engagement": 57.2 }
+  ],
+  "top_topics": [],
+  "sentiment": { "Positive": 120, "Negative": 95, "Neutral": 99 },
+  "flow_breakdown": { "smooth": 45, "moderate": 180, "poor": 89 },
+  "emotion_breakdown": { "neutral": 120, "happy": 45 },
+  "sentiment_breakdown": { "improving": 89, "stable": 150, "deteriorating": 75 }
+}
+```
 
 ### RAG Endpoints
 
@@ -559,13 +699,17 @@ Returns: { "access_token": "eyJ...", "token_type": "bearer" }
 }
 ```
 
-### Pipeline / Upload Endpoints
+**Cross-Client Admin Query:**
+```json
+{ "question": "Which client has better engagement?", "client_id": "heya_admin", "history": [] }
+```
+
+### Agent Analysis Endpoints
 
 | Method | Path | Description |
 |---|---|---|
-| POST | `/process-call` | Run pipeline on existing audio file |
-| POST | `/upload-call` | Upload a WAV file; runs pipeline in background |
-| POST | `/webhook/retell` | Retell AI webhook — HMAC-verified, background-queued |
+| POST | `/agent/analyze/{client_id}` | ReAct agent analysis |
+| GET | `/agent/tools` | List available tool names and descriptions |
 
 ### Admin Endpoints (heya_admin only)
 
@@ -575,13 +719,38 @@ Returns: { "access_token": "eyJ...", "token_type": "bearer" }
 | POST | `/admin/users` | Create a user |
 | DELETE | `/admin/users/{user_id}` | Delete a user |
 | GET | `/admin/clients/overview` | All clients with KPIs, silence ratio, queue depth |
-| GET | `/admin/feed` | Real-time calls across ALL clients |
+| GET | `/admin/feed` | Real-time calls across ALL clients (limit=1–100) |
+| GET | `/admin/calls` | All calls across all clients — full filter support, 24 fields |
+| GET | `/admin/agents?client_id=<id>` | Agents for a specific client (for dropdown population) |
+
+#### `/admin/calls` — Filter Parameters
+
+| Param | Type | Default | Description |
+|---|---|---|---|
+| `client_id` | string | — | Filter by client |
+| `agent_id` | string | — | Filter by agent |
+| `date_from` | string | — | ISO date lower bound |
+| `date_to` | string | — | ISO date upper bound |
+| `direction` | string | — | `inbound` or `outbound` |
+| `flow` | string | — | `smooth`, `moderate`, or `poor` |
+| `trajectory` | string | — | `improving`, `stable`, or `deteriorating` |
+| `sentiment` | string | — | `Positive`, `Negative`, or `Neutral` |
+| `topic` | string | — | keyword topic label |
+| `limit` | integer | 500 | max rows returned |
+
+### Pipeline / Upload Endpoints
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/process-call` | Run pipeline on existing audio file |
+| POST | `/upload-call` | Upload a WAV file; runs pipeline in background |
+| POST | `/webhook/retell` | Retell AI webhook — HMAC-SHA256 verified, background-queued |
 
 ### Export Endpoints
 
 | Method | Path | Description |
 |---|---|---|
-| GET | `/export/csv/{client_id}` | Download all calls + insights as CSV |
+| GET | `/export/csv/{client_id}` | Download all calls + insights as CSV (UTF-8 BOM) |
 | GET | `/export/report/{client_id}` | Printable HTML summary report |
 
 ### Health Endpoints
@@ -592,85 +761,128 @@ Returns: { "access_token": "eyJ...", "token_type": "bearer" }
 | GET | `/health/db` | PostgreSQL connection check |
 | GET | `/health/queue` | Processing queue status per client |
 
-### `/stats/{client_id}` — Full Response Shape
-
-```json
-{
-  "client_id": "client_heya_001",
-  "total_calls": 371,
-  "successful_calls": 287,
-  "success_rate": 77.4,
-  "avg_duration_sec": 94.2,
-  "audio_processed": 371,
-  "pending_audio": 0,
-  "engagement_benchmark": {
-    "client_score": 55.6,
-    "benchmark_score": 62.0,
-    "benchmark_label": "Voice AI industry baseline",
-    "delta": -6.4,
-    "label": "6.4 points below benchmark"
-  },
-  "silence_success_correlation": {
-    "high_silence_success_rate": 79.5,
-    "low_silence_success_rate": 73.5,
-    "insight": "Calls with high silence have 1.08x higher success rates..."
-  },
-  "calls_by_hour": [
-    { "hour": 9, "count": 18, "avg_engagement": 57.2 }
-  ],
-  "top_topics": [],
-  "sentiment": { "Positive": 120, "Negative": 95, "Neutral": 156 }
-}
-```
-
 ---
 
-## 10. Frontend Pages & Components
+## 11. Frontend Pages & Components
 
 ### State Architecture
 
-Pages never call the API directly. All data flows through two shared mechanisms:
+Pages never call the API directly. All data flows through three shared mechanisms:
 
-- **`useClientData` hook** (`hooks/useClientData.js`) — fetches `/stats` and `/insights` once; returns `{ stats, insights, loading, lastUpdated, refresh }`
-- **`FilterContext`** — global filter state (date range, flow, direction, topic) persists across page navigation
+| Mechanism | File | Purpose |
+|---|---|---|
+| `useClientData` hook | `hooks/useClientData.js` | Fetches `/stats` + `/insights` once; returns `{ stats, insights, loading, lastUpdated, refresh }` |
+| `FilterContext` | `context/FilterContext.jsx` | Global filter state: date range, flow, direction, topic, **agent**. Persists across page navigation. Includes `clearFilters()`, `hasActiveFilters`, `applyTo()`. |
+| `ThemeContext` | `context/ThemeContext.jsx` | Dark/light theme. Provides `theme` / `toggleTheme`. Sets `data-theme` on `<html>`. Persists to `localStorage` as `heya_theme`. |
+
+### Theme System
+
+`index.css` defines two complete theme layers using CSS variables:
+
+- `:root` — dark theme (default)
+- `[data-theme="light"]` — light theme overrides
+
+Key variables: `--bg`, `--surface`, `--surface2`, `--text`, `--border`, `--muted`, `--accent`, `--danger`, `--tooltip-bg`, `--track-bg`, `--hover-bg`, `--line-faint`, `--inset-bg`.
+
+Never hardcode colour values in component CSS. Always use the variable tokens so both themes work.
+
+Toggle buttons:
+- Client sidebar: `☀ / 🌙` button at the bottom of `Sidebar.jsx`
+- Admin: toggle button in the `AdminApp.jsx` header bar
 
 ### Client Pages
 
 | Page | Route | What It Shows |
 |---|---|---|
 | **Home** | `/dashboard/home` | KPI story cards, 5 embedded charts, call alerts panel, recent calls table |
-| **Calls** | `/dashboard/calls` | Filter bar, call table, Analytics/Live tab toggle, call detail drawer with audio player |
-| **Audio Insights** | `/dashboard/audio-insights` | 9 analytics sections with charts and explanatory text |
+| **Calls** | `/dashboard/calls` | Filter bar (date, flow, direction, topic, agent), call table with agent column, Analytics/Live toggle, call detail drawer with audio player |
+| **Audio Insights** | `/dashboard/audio-insights` | 9 analytics sections with charts |
 | **Trends** | `/dashboard/trends` | Time-series charts over selectable date ranges |
-| **Ask Your Data** | `/dashboard/ask` | RAG chat interface with multi-turn conversation history |
+| **Ask Your Data** | `/dashboard/ask` | RAG multi-turn chat + Agent Analysis section |
 | **Feed** | `/dashboard/feed` | Real-time call stream, 5s auto-poll |
-| **Alerts** | `/dashboard/alerts` | Alert log and alert configuration |
+| **Alerts** | `/dashboard/alerts` | Alert log and configuration |
 | **Search** | `/dashboard/search` | Full-text search with highlighted snippets and call detail drawer |
 
-### Audio Insights — 9 Sections
+#### Calls Page — Agent Filter
+
+`filterAgent` / `setFilterAgent` live in `FilterContext` with a default of `'all'`. The agent dropdown in `Calls.jsx` is built dynamically from `insights` data via `useMemo` — only agents present in the current client's calls are shown. Selecting an agent filters the call table. The Agent column shows `persona_name` as an indigo badge (`—` if no agent). `filterAgent` is included in `clearFilters()` and `hasActiveFilters`.
+
+#### Audio Insights — 9 Sections
 
 1. **Emotion Detection** — pie/bar chart of customer emotion distribution; tooltip explains acoustic (not text) source
 2. **Engagement Scoring** — histogram 0–100, mean line, benchmark overlay
-3. **Talk Time Distribution** — agent vs customer % split per call
+3. **Talk Time Distribution** — agent vs customer % split
 4. **Conversation Flow** — smooth / moderate / poor breakdown
-5. **Silence Analysis** — silence ratio distribution + success correlation callout box
-6. **Sentiment Trajectory** — horizontal bars (improving / stable / deteriorating) + volume chart + insight line
+5. **Silence Analysis** — silence ratio distribution + success correlation callout
+6. **Sentiment Trajectory** — horizontal bars + volume chart + insight line
 7. **Speaking Rate** — words per minute histogram
-8. **Acoustic Stress** — elevated pitch counts, avg speaking rate, pitch delta (customer vs agent Hz gap); framed as coaching opportunities
-9. **Quality Grades** — A–F distribution across all processed calls
+8. **Acoustic Stress** — elevated pitch counts, avg speaking rate, pitch delta; framed as coaching opportunities
+9. **Quality Grades** — A–F distribution
 
-### Admin App (4 Tabs)
+#### Ask Your Data — Two Sections
+
+**Section 1 — RAG Chat:**
+- Suggestion pills (general questions)
+- Multi-turn conversation via `POST /query`
+- Answers show confidence badge + source call IDs
+
+**Section 2 — Agent Analysis:**
+- Client-scoped agent cards (Artel: Sasha only; MVAA: Justine, Sarah, Julia)
+- Preset analysis pills per selected agent
+- Chat answers rendered with: confidence badge, tools_used chips, step count, latency, collapsible reasoning chain
+- Calls `POST /agent/analyze/{clientId}`
+
+### Admin App — 4 Tabs
 
 Accessible only to `role = heya_admin` at `/admin`.
 
 | Tab | What It Shows |
 |---|---|
 | **Overview** | Client matrix — all KPIs; click any row to open drill-down panel |
-| **Feed** | Real-time call stream across ALL clients |
+| **Feed** | Cross-client call feed — 18 columns, 9 filters, CSV export, 5s live refresh |
+| **Intelligence** | RAG chat with "Platform Overview (All Clients)" dropdown → sends `client_id: "heya_admin"`. Cross-client suggestion pills. CROSS-CLIENT badge on answers. |
 | **Users** | Create / delete platform users, assign to clients |
-| **Alerts** | Alert config + history per client |
 
 **Drill-down panel** (click any client row): 7 analytics bar metrics (Engagement avg, Dominant Emotion mode, Trajectory % improving, Silence Ratio, Avg Interrupts, Avg Hesitations, Agent Consistency Score), call table with Trajectory and Emotion columns, portfolio-level recommendations, cross-client insight callout.
+
+#### Admin Feed — Live Refresh Pattern (`feedFiltersRef`)
+
+The live refresh timer in `AdminApp.jsx` must always use the latest filter values, not stale state from the timer's closure. This is solved with a ref:
+
+```jsx
+const feedFiltersRef = useRef(feedFilters);
+useEffect(() => { feedFiltersRef.current = feedFilters; }, [feedFilters]);
+
+// Timer callback uses ref, not state:
+const timer = setInterval(() => {
+  fetchFeedData(feedFiltersRef.current);
+}, 5000);
+```
+
+This ensures the 5-second timer always fires with the currently selected filters even without re-mounting.
+
+#### Admin Feed — 18 Columns
+
+| # | Column |
+|---|---|
+| 1 | Status indicator |
+| 2 | Client |
+| 3 | Call ID |
+| 4 | Agent (persona_name) |
+| 5 | Direction |
+| 6 | Date / Time |
+| 7 | Duration |
+| 8 | Quality grade + score |
+| 9 | Engagement mini-bar |
+| 10 | Silence % |
+| 11 | Interruptions |
+| 12 | Flow chip |
+| 13 | Trajectory ↑→↓ |
+| 14 | Sentiment |
+| 15 | Dominant Emotion |
+| 16 | Topic badge |
+| 17 | Outcome |
+| 18 | Export row (CSV includes all 23 fields) |
 
 ### Key Components
 
@@ -678,20 +890,21 @@ Accessible only to `role = heya_admin` at `/admin`.
 |---|---|---|
 | `MotionDrawer` | `components/MotionDrawer.jsx` | Framer-motion sliding panel for call detail |
 | `AudioPlayer` | `components/AudioPlayer.jsx` | In-drawer audio playback via `GET /audio/{call_id}` |
-| `Sidebar` | `components/Sidebar.jsx` | Navigation sidebar |
+| `Sidebar` | `components/Sidebar.jsx` | Navigation sidebar with theme toggle |
 | `AuthContext` | `context/AuthContext.jsx` | JWT in localStorage, `login()`, `logout()`, `ready` flag |
-| `FilterContext` | `context/FilterContext.jsx` | Global filter state |
+| `FilterContext` | `context/FilterContext.jsx` | Global filter state including `filterAgent` |
+| `ThemeContext` | `context/ThemeContext.jsx` | Theme state and toggle |
 | `apiClient` | `api/apiClient.js` | Axios instance, auto Bearer token, base URL `:8000` |
 
 ---
 
-## 11. Security Model
+## 12. Security Model
 
 ### Authentication
 
 - All endpoints (except `/auth/login`) require a `Bearer` JWT
 - HS256-signed using `JWT_SECRET_KEY` from `.env`
-- Token payload: `{ sub: user_id, client_id, role, exp }`
+- Token payload: `{ sub: user_id, client_id, role, name, exp }`
 - 24-hour expiry
 - Passwords bcrypt-hashed directly (no passlib — breaks with bcrypt 4.x)
 
@@ -700,21 +913,25 @@ Accessible only to `role = heya_admin` at `/admin`.
 | Layer | Mechanism | Where |
 |---|---|---|
 | 1. JWT Claims | `client_id` embedded in signed token; cannot be forged | `auth.py` |
-| 2. App-level check | `_require_client_access(user, client_id)` called manually at each endpoint | `main.py` |
+| 2. App-level check | `_require_client_access(user, client_id)` plain function, called manually at each endpoint | `main.py` |
 | 3. PostgreSQL RLS | `heya_app` role has RLS policies; row access blocked at DB level | `migrate_rls.py` |
 
 ### Roles
 
 | Role | Access |
 |---|---|
-| `heya_admin` | All clients, admin panel, user management, cross-client feed |
-| `client` | Only their own `client_id` — enforced in JWT + application check + RLS |
+| `heya_admin` | All clients, admin panel, user management, cross-client feed, cross-client RAG |
+| `client` | Only their own `client_id` — enforced in JWT, application check, and RLS |
+
+### Agent Analysis Isolation
+
+`agent.py` builds the system prompt dynamically using `_client_agent_options(client_id)`, which queries the `agents` table for `persona_name` values belonging to the requesting client. Only those names are listed in the prompt. A MVAA user cannot see Sasha's name in an agent response; an Artel user cannot see Justine, Sarah, or Julia.
 
 ### Rate Limiting
 
-In-memory per-IP rate limiter (would use Redis in production):
+In-memory per-user rate limiter using `threading.Lock()`:
 - RAG `/query` endpoint: 25 requests per 60 seconds per user
-- Rate limit store uses `threading.Lock()` for thread safety
+- (Would use Redis in production)
 
 ### Webhook Security
 
@@ -722,11 +939,11 @@ Retell webhooks are verified using HMAC-SHA256 signature against `RETELL_API_KEY
 
 ### Cross-Tenant RAG Protection
 
-All pgvector similarity searches include `WHERE client_id = :cid` at the SQL level. A secondary post-retrieval filter in `rag.py` discards any documents that don't match the requesting client. Double protection.
+All pgvector similarity searches include `WHERE client_id = :cid` at the SQL level. A secondary post-retrieval filter in `rag.py` discards documents that don't match the requesting client. Double protection. Admin mode explicitly disables this filter and is gated behind `role = heya_admin`.
 
 ---
 
-## 12. Quality Scoring System
+## 13. Quality Scoring System
 
 Each processed call receives a quality score (0–100) and letter grade (A–F) from `quality.py`.
 
@@ -755,15 +972,15 @@ The Voice AI industry baseline is fixed at **62.0**. The delta (e.g., "6.4 point
 
 ---
 
-## 13. Alert System
+## 14. Alert System
 
 ### Call-Level Alerts (`generate_client_alerts`)
 
-Shown on the client Home page. Generated by `recommendations.py`.
+Shown on the client Home page. Generated from `audio_insights` + `calls` data by `recommendations.py`.
 
 | Alert Type | Trigger |
 |---|---|
-| Early Disconnect | `duration_ms < 20,000` ms |
+| Early Disconnect | `duration_ms < 20,000` |
 | Very Poor Engagement | `engagement_score < 25` |
 | Abusive / Escalatory Language | Transcript contains flagged keywords: profanity, "sue", "refund", "cancel", "manager", etc. |
 | Extreme Silence | `silence_ratio > 0.65` |
@@ -771,7 +988,7 @@ Shown on the client Home page. Generated by `recommendations.py`.
 
 ### Portfolio Recommendations (`generate_recommendations`)
 
-Shown in admin drill-down panel. Benchmark thresholds:
+Shown in the admin drill-down panel. Benchmark thresholds:
 
 | Benchmark | Threshold |
 |---|---|
@@ -787,11 +1004,11 @@ Shown in admin drill-down panel. Benchmark thresholds:
 
 ---
 
-## 14. Export & Reports
+## 15. Export & Reports
 
 ### CSV Export
 
-`GET /export/csv/{client_id}` — streams a `.csv` with one row per call. Includes all call metadata, audio insight metrics, quality score, and quality grade. Columns match the dashboard exactly.
+`GET /export/csv/{client_id}` — streams a `.csv` with one row per call. Includes all call metadata, audio insight metrics, quality score, and quality grade. UTF-8 BOM encoded so it opens correctly in Excel on Windows.
 
 ### HTML Report
 
@@ -807,7 +1024,7 @@ To export as PDF: open in browser → File → Print → Save as PDF.
 
 ---
 
-## 15. Demo Clients & Accounts
+## 16. Demo Clients & Accounts
 
 ### Login Credentials
 
@@ -823,44 +1040,56 @@ To export as PDF: open in browser → File → Print → Save as PDF.
 
 Property management company in Brunswick, Melbourne.
 
-- **AI Agent:** Sasha — handles all inbound calls 24/7
+- **AI Agent:** Sasha — all inbound calls 24/7
 - **Capabilities:** check-in instructions (access codes, key safes, parking), booking inquiries, property FAQs, amenity questions, guest identity verification, secure SMS forms, human escalation
-- **Data:** ~385 calls, **fully processed** through the audio pipeline
+- **Data:** 314 calls, **fully processed** through audio pipeline + emotion labelling
 
 #### MVAA Legal (`client_heya_002`)
 
 Motor vehicle accident law firm in Melbourne.
 
-| Agent | Direction | Role |
-|---|---|---|
-| **Justine** | Inbound | Front desk — inquiries, case updates, routing |
-| **Sarah** | Outbound | Calls at-fault drivers to collect insurance details |
-| **At Fault Driver** | Inbound | Handles return calls from at-fault drivers |
-| **Julia** | Outbound | Checks whether clients have signed Welcome Pack |
-| **Follow-up Emailer** | Inbound | Handles return calls from Welcome Pack follow-up |
+| Agent | persona_name | Direction | Role |
+|---|---|---|---|
+| Sasha equivalent | Justine | Inbound | Front desk — inquiries, case updates, call routing |
+| At-fault collector | Sarah | Outbound | Calls at-fault drivers to collect insurance details |
+| At-fault return | Sarah | Inbound | Handles return calls from at-fault drivers |
+| Welcome pack | Julia | Outbound | Checks whether clients have signed Welcome Pack |
+| Welcome pack return | Julia | Inbound | Handles return calls from Welcome Pack follow-up |
 
-- **Data:** ~433 calls, **partially processed**
+- **Data:** ~421 calls, **fully processed** through audio pipeline + emotion labelling (419 pipeline-processed; 2 immediate hangups marked `skipped_empty`)
+
+### Agent → Client Mapping
+
+| persona_name | client_id | direction | role |
+|---|---|---|---|
+| Sasha | client_heya_001 | inbound | concierge |
+| Justine | client_heya_002 | inbound | receptionist |
+| Sarah | client_heya_002 | inbound + outbound | at_fault_collector |
+| Julia | client_heya_002 | inbound + outbound | follow_up_emailer |
 
 ---
 
-## 16. Running the Application
+## 17. Running the Application
 
 ### Terminal 1 — Backend
 
 ```powershell
+$env:PYTHONIOENCODING = "utf-8"
 conda activate heya_audio
 cd D:\rmit\semester_4\project\backend
 python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-On startup: creates tables if missing, checks Ollama health, starts folder watcher daemon.
+On startup: creates tables if missing, checks Ollama health and prints a warning if unreachable, starts folder watcher daemon.
+
+> Sign out and sign in once after any backend restart to refresh the JWT with the `name` field.
 
 ### Terminal 2 — Frontend
 
 ```powershell
 cd D:\rmit\semester_4\project\frontend
 npm run dev
-# Opens at http://localhost:5173
+# → http://localhost:5173
 ```
 
 ### Terminal 3 — Ollama (for RAG only)
@@ -869,66 +1098,61 @@ npm run dev
 C:\Users\Bhanu\AppData\Local\Programs\Ollama\ollama.exe serve
 ```
 
-Required only for "Ask Your Data" queries and embedding rebuilds.
-
-### Automated Ingestion (Folder Watcher)
-
-The server watches two dataset directories. Drop a new `call_xxx/` folder (containing `metadata.json` + `audio.wav`) into either directory and it will automatically:
-
-1. Ingest metadata + transcript (Phase 1, immediate)
-2. Launch the GPU pipeline subprocess (Phase 2, background)
-
-```
-D:\rmit\semester_4\project\dataset\artel_apartments\recordings\
-D:\rmit\semester_4\project\dataset\mvaa_legal\recordings\
-```
+Required only when using "Ask Your Data" or rebuilding vector store embeddings. All other dashboard features work without Ollama.
 
 ---
 
-## 17. Known Gotchas
+## 18. Known Gotchas
 
-These are non-obvious facts that have caused bugs. Read before making changes.
+Read before making any changes. Every item here has caused a real bug.
 
 ### Database
 
 | Gotcha | Detail |
 |---|---|
-| **Port is 5435** | Not the default 5432. All connection strings must use 5435. |
-| **`start_timstamp` has one `t`** | Typo from original Retell export. Aliased to `start_timestamp` in Python. Never rename. |
-| **RLS uses `heya_app` role** | `APP_DATABASE_URL` connects as `heya_app`. The `postgres` superuser bypasses RLS. |
+| **Port is 5435** | Not the default 5432. All connection strings and pgvector calls must use 5435. |
+| **`start_timstamp` has one `t`** | Typo from original Retell export. Aliased to `start_timestamp` in SQLAlchemy and SQL aliases. **Never rename the physical column.** |
+| **RLS uses `heya_app` role** | `APP_DATABASE_URL` must connect as `heya_app`. The `postgres` superuser bypasses RLS — use only for migrations. |
+| **`user_sentiment` is capitalised** | DB stores `'Positive'`, `'Negative'`, `'Neutral'`. Always `.toLowerCase()` before comparing in frontend JS/CSS lookups. |
 
 ### Backend
 
 | Gotcha | Detail |
 |---|---|
-| **`_require_client_access()` is not `Depends()`** | It's a plain function — must be called manually at each endpoint. |
+| **`_require_client_access()` is not `Depends()`** | Plain function — must be called manually at the top of each endpoint. Intentional for explicit control. |
 | **No passlib** | `import bcrypt` directly. passlib breaks with bcrypt 4.x hash format. |
-| **No LangChain LLM wrappers** | `langchain-core 0.3.86` bug causes crash on LLM instantiation in `heya_audio`. Use `openai` SDK directly. |
-| **`safe_json_float()` for numerics** | Pipeline can produce `NaN`/`Inf`. Always use this helper before returning numeric values. |
+| **No LangChain LLM wrappers** | `langchain-core 0.3.86` crashes on LLM instantiation in `heya_audio`. Use `openai` SDK with Cerebras `base_url` directly in `_call_llm()`. |
+| **`safe_json_float()` for all numerics** | Pipeline produces `NaN`/`Inf`. Always pass numeric fields through this helper before returning in API responses. |
+| **`PYTHONIOENCODING=utf-8` on Windows** | Emoji in `database.py` causes `UnicodeEncodeError` with cp1252. Set this env var before starting uvicorn or any pipeline script. |
+| **Agent prompt is dynamic** | `agent.py` builds `persona_name` options from DB. Never hardcode all agent names — that's a cross-tenant data leak. |
+| **Rebuild RAG explicitly** | `python rebuild_rag.py` is an explicit offline step. Never inline vector store rebuilding in the web server or it'll block requests. |
 
 ### Frontend
 
 | Gotcha | Detail |
 |---|---|
-| **No Redux** | State = `AuthContext` + `useClientData` hook. Pages don't call API directly. |
+| **No Redux** | State = `AuthContext` + `useClientData` hook + `FilterContext`. Pages do not call the API directly. |
 | **`App.jsx` was deleted** | Entry point is `main.jsx`. Do not recreate `App.jsx`. |
-| **`App.css` is shared** | Imported by every page. CSS changes affect the entire application. |
-| **`FilterContext` persists across pages** | Filters set on Calls page are active on Home, and vice versa. |
+| **`App.css` is shared** | Imported by every page component. CSS changes affect the entire application. |
+| **`FilterContext` persists across pages** | Filters set on Calls page are active on Home and vice versa. `filterAgent` is included in `clearFilters()` and `hasActiveFilters`. |
+| **`feedFiltersRef` in Admin Feed** | Timer callbacks capture filter values via a ref, not state, to avoid stale closure bugs. Update the ref in a `useEffect` whenever `feedFilters` changes. |
+| **Theme via CSS variables only** | `index.css` defines `:root` (dark) + `[data-theme="light"]` overrides. Never hardcode colour values in component CSS — use `var(--token)` tokens. |
+| **`AgentAnalysis.jsx` was deleted** | The standalone `/dashboard/agent` route no longer exists. Agent analysis is embedded in `AskYourData.jsx`. Do not recreate the standalone page. |
 
 ### Infrastructure
 
 | Gotcha | Detail |
 |---|---|
-| **Two conda envs, never merged** | `heya_audio` (web) and `heya_pipeline` (GPU) have conflicting CUDA DLLs on Windows. |
-| **Groq is replaced by Cerebras** | Any `GROQ_API_KEY` references in old code are stale. |
+| **Two conda envs, never merged** | `heya_audio` (web) and `heya_pipeline` (GPU) have conflicting CUDA DLL requirements on Windows. Merging them breaks both. |
+| **Groq was replaced by Cerebras** | Any `GROQ_API_KEY` references in old code are stale. Use `CEREBRAS_API_KEY`. |
 | **Ollama must be running for RAG** | Server prints a startup warning if unreachable. All other features work without it. |
 
 ---
 
-## 18. Test Suite
+## 19. Test Suite
 
-**Location:** `tests/` directory, 15 test files
-**Framework:** pytest
+**Location:** `tests/` — 15 test files  
+**Framework:** pytest  
 **Config:** `pytest.ini` at project root
 
 ```bash
@@ -941,20 +1165,83 @@ pytest tests/ -v
 |---|---|
 | `test_auth.py` | Login, token generation, invalid credentials |
 | `test_health.py` | Health endpoints |
-| `test_stats.py` | Stats endpoint, KPI fields |
-| `test_insights.py` | Insights endpoint |
-| `test_calls.py` | Call detail, transcript |
-| `test_admin.py` | Admin endpoints, role enforcement |
-| `test_alerts.py` | Alert detection logic |
-| `test_recommendations.py` | Recommendation thresholds |
-| `test_quality.py` | Quality scoring + grade assignment |
-| `test_export.py` | CSV and HTML report endpoints |
-| `test_search.py` | Full-text search |
-| `test_security.py` | Tenant isolation, 403 enforcement |
-| `test_database_helpers.py` | DB CRUD helpers, JSON serialisation |
+| `test_stats.py` | Stats endpoint, all KPI fields, benchmark shape |
+| `test_insights.py` | Insights endpoint, agent_name field |
+| `test_calls.py` | Call detail, full transcript, per-utterance emotions |
+| `test_admin.py` | Admin endpoints, role enforcement, 403 for non-admin |
+| `test_alerts.py` | Alert detection logic, all 5 trigger conditions |
+| `test_recommendations.py` | Recommendation thresholds, benchmark constants |
+| `test_quality.py` | Quality score formula, grade thresholds |
+| `test_export.py` | CSV columns, HTML report fields |
+| `test_search.py` | Full-text search, highlight snippets |
+| `test_security.py` | Tenant isolation — cross-client 403 enforcement |
+| `test_database_helpers.py` | CRUD helpers, `safe_json_float()`, NaN/Inf handling |
 | `conftest.py` | Shared fixtures, test DB setup |
 
 ---
 
-*Documentation generated: 2026-05-26*
+## 20. EC2 Production Deployment Notes
+
+> These are planning notes for when the platform is deployed to Heya's AWS EC2 environment where the live call data is stored. No code changes have been made yet — this section documents what needs to happen.
+
+### EC2 Instance Recommendation
+
+- **Web server + RAG:** `t3.large` or `t3.xlarge` (CPU-bound, needs ~8–16 GB RAM for Ollama + Cerebras calls)
+- **Audio pipeline:** `g4dn.xlarge` — GPU required (NVIDIA T4, 16 GB VRAM) for pyannote diarisation and emotion2vec
+- **Simplest option:** one `g4dn.xlarge` running everything (~$0.53/hr on-demand)
+- **OS:** Ubuntu 22.04 LTS — no Windows CUDA DLL conflict, no cp1252 encoding issue
+- **Storage:** minimum 100 GB EBS — WAV files for 700+ calls are large
+
+### Software to Install on EC2
+
+- Python 3.11 via Miniconda (Linux installer, not the Windows `.exe`)
+- PostgreSQL 15 with pgvector extension
+- Node.js 18+ for frontend build
+- Ollama via Linux install script (`curl -fsSL https://ollama.com/install.sh | sh`) — **not** `OllamaSetup.exe`
+- CUDA 11.8 toolkit (GPU instance only — follow NVIDIA Ubuntu 22.04 guide)
+- nginx to serve the frontend and proxy API requests
+- Same two conda environments (`heya_audio`, `heya_pipeline`) with identical packages
+
+### Code Changes Required Before Deploying
+
+- **`frontend/src/api/apiClient.js`** — `baseURL` is currently hardcoded to `http://localhost:8000`. Must be changed to read from an environment variable (e.g. `import.meta.env.VITE_API_URL`) so the production build points at the EC2 server's public IP or domain.
+- **`backend/.env`** — all paths must be updated to Linux paths. Specifically `PIPELINE_PYTHON` currently points to `C:\Users\Bhanu\miniconda3\envs\heya_pipeline\python.exe` — on EC2 this will be `/home/ubuntu/miniconda3/envs/heya_pipeline/bin/python`.
+- **Hardcoded Windows paths** — grep the backend for any `D:\\rmit` or `C:\\Users\\Bhanu` references before deploying; these will break on Linux.
+- **JWT secret** — `JWT_SECRET_KEY` should be changed to a strong random value for production (the current value is a dev placeholder).
+
+### Deployment Steps in Order
+
+1. Provision EC2 instance (Ubuntu 22.04 — open ports 22, 80, 443, 8000 in security group)
+2. Install system packages: git, nginx, postgresql-15, nodejs, npm, Miniconda, CUDA
+3. Install Ollama (Linux) and pull `nomic-embed-text`
+4. Clone / upload the project to the EC2 instance
+5. Transfer call data (`dataset/` folder with WAV files) via `scp` or S3 — **confirm with Heya where live recordings are stored**
+6. Create both conda environments and install packages
+7. Create `voice_ai` database, enable pgvector extension
+8. Run migrations in order: `migrate_db.py` → `migrate_pgvector.py` → `migrate_emotion.py` → `migrate_search.py` → `migrate_topics.py` → `migrate_rls.py`
+9. Seed demo users: `python seed_users.py`
+10. Ingest dataset Phase 1 (metadata + transcripts): `python ingest_dataset.py --phase 1`
+11. Run audio pipeline (heya_pipeline env): `python run_pipeline.py`
+12. Run emotion processor for both clients
+13. Build frontend with production API URL: `VITE_API_URL=http://<ec2-ip>:8000 npm run build`
+14. Configure nginx — serve `frontend/dist/` as static files, proxy `/api` and `/auth` to `localhost:8000`
+15. Start Ollama as a systemd service
+16. Start FastAPI as a systemd service (heya_audio env, uvicorn, port 8000)
+17. Rebuild RAG vector store: `python rebuild_rag.py`
+
+### Key Open Question
+
+**Where does the live call data live on EC2?** If Heya already stores WAV files and Retell metadata on that server, step 5 (data transfer) is replaced by pointing `ingest_dataset.py` at the existing file paths. If data lives in S3, a small sync script is needed to pull files down before ingestion.
+
+### What Is NOT Needed on EC2
+
+- `OllamaSetup.exe` — Windows-only installer, already moved to `nn/`
+- `backend/venv/` — old Windows virtualenv, already moved to `nn/`
+- `backend/chroma_store/` — old Chroma vector DB, replaced by pgvector, already moved to `nn/`
+- `backend/heya_sample_calls/` — early test WAV files, not needed if real calls are in `dataset/`
+- The `nn/` folder itself
+
+---
+
+*Last updated: 2026-05-31*  
 *RMIT COSC2667/COSC2777, Semester 4*

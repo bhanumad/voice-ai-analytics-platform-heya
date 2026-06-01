@@ -12,7 +12,7 @@ Endpoints:
 import uuid
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy import func
 
@@ -20,6 +20,7 @@ from sqlalchemy import text as sa_text
 
 from auth import CurrentUser, get_current_user, hash_password
 from database import Client, User, Call, AudioInsight, RAGQueryHistory, get_db
+from typing import Optional
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -359,4 +360,153 @@ def query_analytics(
             }
             for r in per_client
         ],
+    }
+
+
+# ── Platform calls — filterable, full metrics ─────────────────────────────────
+
+@router.get("/calls")
+def admin_calls(
+    client_id:  Optional[str] = None,
+    agent_id:   Optional[str] = None,
+    date_from:  Optional[int] = None,   # ms epoch
+    date_to:    Optional[int] = None,   # ms epoch
+    direction:  Optional[str] = None,
+    flow:       Optional[str] = None,
+    trajectory: Optional[str] = None,
+    sentiment:  Optional[str] = None,
+    topic:      Optional[str] = None,
+    limit:      int           = 500,
+    user:       CurrentUser   = Depends(get_current_user),
+):
+    """All calls across all clients with full audio metrics + filters."""
+    _require_admin(user)
+    limit = max(1, min(limit, 2000))
+
+    clauses, params = [], {"limit": limit}
+
+    if client_id:
+        clauses.append("c.client_id = :client_id");   params["client_id"]  = client_id
+    if agent_id:
+        clauses.append("c.agent_id = :agent_id");     params["agent_id"]   = agent_id
+    if date_from:
+        clauses.append("c.start_timstamp >= :dfrom"); params["dfrom"]      = date_from
+    if date_to:
+        clauses.append("c.start_timstamp <= :dto");   params["dto"]        = date_to
+    if direction:
+        clauses.append("c.direction = :direction");   params["direction"]  = direction
+    if flow:
+        clauses.append("ai.conversation_flow = :flow"); params["flow"]     = flow
+    if trajectory:
+        clauses.append("ai.sentiment_trajectory = :traj"); params["traj"]  = trajectory
+    if sentiment:
+        clauses.append("c.user_sentiment = :sentiment"); params["sentiment"] = sentiment
+    if topic:
+        clauses.append("c.topic = :topic");           params["topic"]      = topic
+
+    where = ("WHERE " + " AND ".join(clauses)) if clauses else ""
+
+    sql = f"""
+        SELECT
+            c.id                      AS call_id,
+            c.client_id,
+            cl.name                   AS client_name,
+            c.direction,
+            c.start_timstamp          AS start_timestamp,
+            c.duration_ms,
+            c.processing_status,
+            c.call_successful,
+            c.user_sentiment,
+            c.topic,
+            ag.id                     AS agent_id,
+            ag.persona_name           AS agent_name,
+            ag.agent_role,
+            ai.engagement_score,
+            ai.conversation_flow,
+            ai.sentiment_trajectory,
+            ai.silence_ratio,
+            ai.interruption_count,
+            ai.hesitation_count,
+            ai.dominant_emotion,
+            ai.agent_talk_time_sec,
+            ai.customer_talk_time_sec
+        FROM calls c
+        LEFT JOIN audio_insights ai ON ai.call_id = c.id
+        LEFT JOIN clients cl         ON cl.id       = c.client_id
+        LEFT JOIN agents ag          ON ag.id       = c.agent_id
+        {where}
+        ORDER BY c.start_timstamp DESC NULLS LAST, c.id DESC
+        LIMIT :limit
+    """
+
+    with get_db() as db:
+        rows = db.execute(sa_text(sql), params).fetchall()
+
+    from quality import compute_quality_score, quality_grade as qg_fn
+
+    result = []
+    for r in rows:
+        qs = qgrade = None
+        if r.engagement_score is not None:
+            qs     = compute_quality_score(float(r.engagement_score), r.conversation_flow, r.call_successful, r.dominant_emotion)
+            qgrade = qg_fn(qs)
+        result.append({
+            "call_id":               r.call_id,
+            "client_id":             r.client_id,
+            "client_name":           r.client_name,
+            "direction":             r.direction,
+            "start_timestamp":       r.start_timestamp,
+            "duration_ms":           r.duration_ms,
+            "processing_status":     r.processing_status,
+            "call_successful":       r.call_successful,
+            "user_sentiment":        r.user_sentiment,
+            "topic":                 r.topic,
+            "agent_id":              r.agent_id,
+            "agent_name":            r.agent_name,
+            "agent_role":            r.agent_role,
+            "engagement_score":      float(r.engagement_score)      if r.engagement_score      is not None else None,
+            "conversation_flow":     r.conversation_flow,
+            "sentiment_trajectory":  r.sentiment_trajectory,
+            "silence_ratio":         float(r.silence_ratio)         if r.silence_ratio         is not None else None,
+            "interruption_count":    r.interruption_count,
+            "hesitation_count":      r.hesitation_count,
+            "dominant_emotion":      r.dominant_emotion,
+            "agent_talk_time_sec":   float(r.agent_talk_time_sec)   if r.agent_talk_time_sec   is not None else None,
+            "customer_talk_time_sec":float(r.customer_talk_time_sec)if r.customer_talk_time_sec is not None else None,
+            "quality_score":         qs,
+            "quality_grade":         qgrade,
+        })
+
+    return {"count": len(result), "calls": result}
+
+
+# ── Agents list — for admin feed agent-filter dropdown ────────────────────────
+
+@router.get("/agents")
+def admin_agents(
+    client_id: Optional[str] = None,
+    user:      CurrentUser   = Depends(get_current_user),
+):
+    """Return agents (non-test, named) optionally scoped to a client."""
+    _require_admin(user)
+    sql = """
+        SELECT id, persona_name, agent_role, direction, client_id
+        FROM agents
+        WHERE agent_role != 'test' AND persona_name IS NOT NULL
+    """
+    params = {}
+    if client_id:
+        sql += " AND client_id = :cid"
+        params["cid"] = client_id
+    sql += " ORDER BY client_id, persona_name"
+
+    with get_db() as db:
+        rows = db.execute(sa_text(sql), params).fetchall()
+
+    return {
+        "agents": [
+            {"id": r.id, "persona_name": r.persona_name,
+             "agent_role": r.agent_role, "direction": r.direction, "client_id": r.client_id}
+            for r in rows
+        ]
     }

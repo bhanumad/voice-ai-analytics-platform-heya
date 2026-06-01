@@ -14,10 +14,10 @@ import {
 import '../../App.css'
 
 const TT = {
-  contentStyle: { background: '#1a1a24', border: '1px solid #ffffff18', borderRadius: 8, fontSize: 12 },
-  labelStyle:   { color: '#f1f5f9' },
-  itemStyle:    { color: '#94a3b8' },
-  cursor:       { fill: '#ffffff08' },
+  contentStyle: { background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 8, fontSize: 12 },
+  labelStyle:   { color: 'var(--tooltip-text)' },
+  itemStyle:    { color: 'var(--tooltip-item)' },
+  cursor:       { fill: 'var(--hover-bg)' },
 }
 
 function buildHistogram(insights) {
@@ -175,7 +175,7 @@ function AgentPerformanceChart({ insights }) {
               cursor: 'pointer',
               fontFamily: "'DM Mono', monospace",
               transition: 'all 0.15s ease',
-              borderColor: selected === name ? 'var(--accent2)' : '#ffffff20',
+              borderColor: selected === name ? 'var(--accent2)' : 'var(--border2)',
               background:  selected === name ? 'rgba(129,140,248,0.15)' : 'transparent',
               color:       selected === name ? 'var(--accent2)' : 'var(--muted)',
             }}
@@ -221,7 +221,7 @@ function AgentPerformanceChart({ insights }) {
       {selected !== 'all' && selectedStat && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {/* Mini KPI strip */}
-          <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap', paddingBottom: 16, borderBottom: '1px solid #ffffff0a' }}>
+          <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap', paddingBottom: 16, borderBottom: '1px solid var(--line-faint)' }}>
             {[
               { val: selectedStat.total_calls,     label: 'total calls',  color: '#f1f5f9' },
               { val: `${selectedStat.success_rate}%`, label: 'success rate',
@@ -246,7 +246,7 @@ function AgentPerformanceChart({ insights }) {
                     {m.value}{m.unit}
                   </span>
                 </div>
-                <div style={{ height: 6, background: '#ffffff10', borderRadius: 3, overflow: 'hidden' }}>
+                <div style={{ height: 6, background: 'var(--track-bg)', borderRadius: 3, overflow: 'hidden' }}>
                   <motion.div
                     style={{ height: '100%', borderRadius: 3, background: m.color }}
                     initial={{ width: 0 }}
@@ -739,7 +739,7 @@ export default function Home() {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.05, duration: 0.25, ease: 'easeOut' }}
-                  whileHover={{ backgroundColor: '#ffffff06' }}>
+                  whileHover={{ backgroundColor: 'var(--hover-bg)' }}>
                   <td style={{ fontFamily: "'DM Mono'", fontSize: 11 }}>{r.call_id}</td>
                   <td style={{ fontFamily: "'DM Mono'", fontSize: 11, whiteSpace: 'nowrap' }}>
                     {r.start_timestamp

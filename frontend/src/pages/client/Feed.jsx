@@ -204,7 +204,7 @@ export default function Feed() {
                       borderLeft: isNew ? '2px solid #22c55e40' : '2px solid transparent',
                       transition: 'background 1s ease, border-color 1s ease',
                     }}
-                    whileHover={{ backgroundColor: '#ffffff06' }}
+                    whileHover={{ backgroundColor: 'var(--hover-bg)' }}
                     transition={{ duration: 0.12 }}
                   >
                     <td style={{ paddingLeft:12 }}>

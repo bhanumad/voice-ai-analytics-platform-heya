@@ -22,9 +22,9 @@ import {
 import '../../App.css'
 
 const TT = {
-  contentStyle: { background: '#1a1a24', border: '1px solid #ffffff18', borderRadius: 8 },
-  labelStyle:   { color: '#f1f5f9' },
-  itemStyle:    { color: '#94a3b8' },
+  contentStyle: { background: 'var(--surface2)', border: '1px solid var(--border2)', borderRadius: 8 },
+  labelStyle:   { color: 'var(--tooltip-text)' },
+  itemStyle:    { color: 'var(--tooltip-item)' },
 }
 
 function mean(arr, key) {

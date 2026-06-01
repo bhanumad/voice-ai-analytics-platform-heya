@@ -1,16 +1,41 @@
 :root {
-  --bg:       #0a0a0f;
-  --surface:  #111118;
-  --surface2: #1a1a24;
-  --border:   #ffffff0f;
-  --border2:  #ffffff18;
-  --accent:   #6ee7b7;
-  --accent2:  #818cf8;
-  --accent3:  #fb923c;
-  --warn:     #f87171;
-  --text:     #f1f5f9;
-  --muted:    #64748b;
-  --muted2:   #94a3b8;
+  --bg:         #0a0a0f;
+  --surface:    #111118;
+  --surface2:   #1a1a24;
+  --border:     #ffffff0f;
+  --border2:    #ffffff18;
+  --accent:     #6ee7b7;
+  --accent2:    #818cf8;
+  --accent3:    #fb923c;
+  --warn:       #f87171;
+  --text:       #f1f5f9;
+  --muted:      #64748b;
+  --muted2:     #94a3b8;
+  --tooltip-bg:   #0d0d14;
+  --tooltip-text: #f1f5f9;
+  --tooltip-item: #94a3b8;
+  --inset-bg:   rgba(13, 15, 20, 0.5);
+  --track-bg:   rgba(255, 255, 255, 0.06);
+  --hover-bg:   rgba(255, 255, 255, 0.024);
+  --line-faint: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="light"] {
+  --bg:         #f0f2f7;
+  --surface:    #ffffff;
+  --surface2:   #e8ecf5;
+  --border:     rgba(15, 23, 42, 0.07);
+  --border2:    rgba(15, 23, 42, 0.12);
+  --text:       #0f172a;
+  --muted:      #64748b;
+  --muted2:     #475569;
+  --tooltip-bg:   #ffffff;
+  --tooltip-text: #0f172a;
+  --tooltip-item: #475569;
+  --inset-bg:   rgba(241, 245, 249, 0.85);
+  --track-bg:   rgba(15, 23, 42, 0.07);
+  --hover-bg:   rgba(15, 23, 42, 0.04);
+  --line-faint: rgba(15, 23, 42, 0.05);
 }
 
 *, *::before, *::after {
@@ -44,4 +69,59 @@ body::before {
 #root {
   position: relative;
   z-index: 1;
+}
+
+/* ── Light mode overrides ──────────────────────────────────────────────── */
+
+[data-theme="light"] body::before {
+  opacity: 0.35;
+}
+
+/* Recharts tooltips */
+[data-theme="light"] .recharts-default-tooltip {
+  background: var(--surface) !important;
+  border-color: var(--border2) !important;
+}
+[data-theme="light"] .recharts-tooltip-label {
+  color: var(--text) !important;
+}
+[data-theme="light"] .recharts-tooltip-item {
+  color: var(--muted2) !important;
+}
+
+/* Recharts grid lines */
+[data-theme="light"] .recharts-cartesian-grid-horizontal line,
+[data-theme="light"] .recharts-cartesian-grid-vertical line,
+[data-theme="light"] .recharts-cartesian-grid line {
+  stroke: rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Recharts polar grid (radar chart) */
+[data-theme="light"] .recharts-polar-grid-concentric path,
+[data-theme="light"] .recharts-polar-grid-angle line {
+  stroke: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Recharts chart cursor (hover column highlight) */
+[data-theme="light"] .recharts-rectangle.recharts-cursor {
+  fill: rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Recharts axis lines */
+[data-theme="light"] .recharts-cartesian-axis-line,
+[data-theme="light"] .recharts-cartesian-axis-tick-line {
+  stroke: rgba(15, 23, 42, 0.15) !important;
+}
+
+/* Gauge track arc */
+[data-theme="light"] .gauge-track {
+  stroke: rgba(15, 23, 42, 0.1) !important;
+}
+
+/* Native select — ensure dropdown arrow is visible */
+[data-theme="light"] select {
+  color-scheme: light;
+}
+[data-theme="dark"] select {
+  color-scheme: dark;
 }

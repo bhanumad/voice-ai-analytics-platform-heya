@@ -97,9 +97,134 @@ def _call_llm(prompt: str) -> str:
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# ADMIN STATS CONTEXT  (cross-client platform view for heya_admin)
+# ═══════════════════════════════════════════════════════════════════════════════
+def _build_admin_stats_context() -> str:
+    """Platform-wide stats across ALL clients — used when client_id == 'heya_admin'."""
+    with get_db() as db:
+        total_calls      = db.query(func.count(Call.id)).scalar() or 0
+        total_processed  = db.query(func.count(AudioInsight.id)).scalar() or 0
+        total_successful = db.query(func.count(Call.id)).filter(Call.call_successful == True).scalar() or 0
+        success_pct      = round(total_successful / (total_calls or 1) * 100, 1)
+
+        client_rows = []
+        for cid, cname in CLIENT_NAMES.items():
+            def ai_q_c():
+                return (db.query(AudioInsight)
+                        .join(Call, AudioInsight.call_id == Call.id)
+                        .filter(Call.client_id == cid))
+            def c_q_c():
+                return db.query(Call).filter(Call.client_id == cid)
+
+            c_total   = c_q_c().count()
+            c_proc    = ai_q_c().count()
+            c_suc     = c_q_c().filter(Call.call_successful == True).count()
+            c_suc_pct = round(c_suc / (c_total or 1) * 100, 1)
+            avg_eng   = db.query(func.avg(AudioInsight.engagement_score)).join(Call, AudioInsight.call_id == Call.id).filter(Call.client_id == cid).scalar()
+            avg_sil   = db.query(func.avg(AudioInsight.silence_ratio)).join(Call, AudioInsight.call_id == Call.id).filter(Call.client_id == cid).scalar()
+            avg_int   = db.query(func.avg(AudioInsight.interruption_count)).join(Call, AudioInsight.call_id == Call.id).filter(Call.client_id == cid).scalar()
+            avg_hes   = db.query(func.avg(AudioInsight.hesitation_count)).join(Call, AudioInsight.call_id == Call.id).filter(Call.client_id == cid).scalar()
+            avg_dur   = c_q_c().with_entities(func.avg(Call.duration_ms)).scalar()
+
+            flow_counts = dict(db.query(AudioInsight.conversation_flow, func.count()).join(Call, AudioInsight.call_id == Call.id).filter(Call.client_id == cid).group_by(AudioInsight.conversation_flow).all())
+            traj_counts = dict(db.query(AudioInsight.sentiment_trajectory, func.count()).join(Call, AudioInsight.call_id == Call.id).filter(Call.client_id == cid).group_by(AudioInsight.sentiment_trajectory).all())
+            sent_counts = dict(c_q_c().with_entities(Call.user_sentiment, func.count(Call.id)).group_by(Call.user_sentiment).all())
+            dir_counts  = dict(c_q_c().with_entities(Call.direction, func.count(Call.id)).group_by(Call.direction).all())
+
+            client_rows.append({
+                "cid": cid, "cname": cname,
+                "total": c_total, "processed": c_proc,
+                "successful": c_suc, "success_pct": c_suc_pct,
+                "avg_eng":   float(avg_eng or 0),
+                "avg_sil":   float(avg_sil or 0),
+                "avg_int":   float(avg_int or 0),
+                "avg_hes":   float(avg_hes or 0),
+                "avg_dur_s": round(float(avg_dur or 0) / 1000, 1),
+                "flow":      flow_counts,
+                "traj":      traj_counts,
+                "sentiment": sent_counts,
+                "direction": dir_counts,
+            })
+
+        # All agents across all clients
+        agent_rows = db.execute(sql_text("""
+            SELECT
+                a.persona_name, a.agent_role, a.direction, a.client_id,
+                COUNT(c.id)                                           AS total_calls,
+                ROUND(AVG(ai.engagement_score)::numeric, 1)           AS avg_eng,
+                ROUND(AVG(ai.hesitation_count)::numeric, 1)           AS avg_hes,
+                COUNT(CASE WHEN c.call_successful = TRUE  THEN 1 END) AS successful,
+                COUNT(CASE WHEN c.call_successful = FALSE THEN 1 END) AS failed
+            FROM agents a
+            JOIN calls c ON c.agent_id = a.id
+            LEFT JOIN audio_insights ai ON ai.call_id = c.id
+            WHERE a.agent_role != 'test' AND a.persona_name IS NOT NULL
+            GROUP BY a.persona_name, a.agent_role, a.direction, a.client_id
+            ORDER BY a.client_id, a.persona_name
+        """)).fetchall()
+
+    lines = [
+        "DATA BOUNDARY: The following data covers ALL clients on the Heya AI platform.",
+        "You are the Heya AI platform administrator with full cross-client visibility.",
+        "",
+        f"=== PLATFORM-WIDE TOTALS ===",
+        f"Total calls (all clients): {total_calls}",
+        f"Calls with audio insights: {total_processed}",
+        f"Successful calls (all clients): {total_successful} ({success_pct}% platform success rate)",
+        f"Number of clients: {len(CLIENT_NAMES)}",
+        "",
+        "=== PER-CLIENT BREAKDOWN ===",
+    ]
+
+    for cs in client_rows:
+        proc = cs["processed"] or 1
+        lines += [
+            "",
+            f"--- {cs['cname']} ({cs['cid']}) ---",
+            f"  Total calls:            {cs['total']}",
+            f"  Calls with insights:    {cs['processed']}",
+            f"  Successful calls:       {cs['successful']} ({cs['success_pct']}% success rate)",
+            f"  Avg engagement score:   {cs['avg_eng']:.1f}/100",
+            f"  Avg silence ratio:      {cs['avg_sil']*100:.1f}% of call",
+            f"  Avg interruptions/call: {cs['avg_int']:.1f}",
+            f"  Avg hesitations/call:   {cs['avg_hes']:.1f}",
+            f"  Avg call duration:      {cs['avg_dur_s']}s ({round(cs['avg_dur_s']/60,1)} min)",
+        ]
+        lines.append("  Conversation flow:")
+        for flow in ["smooth", "moderate", "poor"]:
+            cnt = cs["flow"].get(flow, 0)
+            lines.append(f"    {flow.capitalize()}: {cnt} ({round(cnt/(proc)*100,1)}%)")
+        lines.append("  Sentiment trajectory:")
+        for t in ["improving", "stable", "deteriorating"]:
+            cnt = cs["traj"].get(t, 0)
+            if cnt:
+                lines.append(f"    {t.capitalize()}: {cnt} ({round(cnt/proc*100,1)}%)")
+        dir_parts = [f"{d.capitalize()}: {n}" for d, n in cs["direction"].items() if d]
+        if dir_parts:
+            lines.append(f"  Call direction: {', '.join(dir_parts)}")
+
+    if agent_rows:
+        lines += ["", "=== ALL AGENTS ACROSS ALL CLIENTS ==="]
+        for r in agent_rows:
+            cname   = CLIENT_NAMES.get(r.client_id, r.client_id)
+            sp      = round((r.successful or 0) / (r.total_calls or 1) * 100, 1)
+            role_lbl = (r.agent_role or "").replace("_", " ").title()
+            lines.append(
+                f"  {r.persona_name} [{cname}] ({role_lbl}, {r.direction}): "
+                f"{r.total_calls} calls | {sp}% success | engagement avg {r.avg_eng or 0} | "
+                f"hesitations avg {r.avg_hes or 0}/call"
+            )
+
+    lines += ["", "=== END OF PLATFORM DATA ==="]
+    return "\n".join(lines)
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # STATS CONTEXT  (authoritative SQL → text block fed to LLM)
 # ═══════════════════════════════════════════════════════════════════════════════
 def build_stats_context(client_id: str) -> str:
+    if client_id == "heya_admin":
+        return _build_admin_stats_context()
     client_name = CLIENT_NAMES.get(client_id, client_id)
     days_map    = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
 
@@ -1229,18 +1354,31 @@ def _secure_semantic_search(question: str, client_id: str, **_kwargs) -> tuple[s
 
         seen: dict[str, str] = {}   # call_id → content
 
+        is_admin = (client_id == "heya_admin")
+
         for q in queries:
             vec = embeddings.embed_query(q)
-            cur.execute(
-                """
-                SELECT call_id, content
-                FROM   call_embeddings
-                WHERE  client_id = %s
-                ORDER  BY embedding <=> %s::vector
-                LIMIT  8
-                """,
-                (client_id, vec),
-            )
+            if is_admin:
+                cur.execute(
+                    """
+                    SELECT call_id, content
+                    FROM   call_embeddings
+                    ORDER  BY embedding <=> %s::vector
+                    LIMIT  8
+                    """,
+                    (vec,),
+                )
+            else:
+                cur.execute(
+                    """
+                    SELECT call_id, content
+                    FROM   call_embeddings
+                    WHERE  client_id = %s
+                    ORDER  BY embedding <=> %s::vector
+                    LIMIT  8
+                    """,
+                    (client_id, vec),
+                )
             for call_id, content in cur.fetchall():
                 if call_id and call_id not in seen:
                     seen[call_id] = content
@@ -1251,16 +1389,27 @@ def _secure_semantic_search(question: str, client_id: str, **_kwargs) -> tuple[s
         # One pass with the raw question is enough — agent profiles are few and distinct.
         try:
             vec_q = embeddings.embed_query(question)
-            cur.execute(
-                """
-                SELECT 'agent:' || agent_id AS doc_id, content
-                FROM   agent_embeddings
-                WHERE  client_id = %s
-                ORDER  BY embedding <=> %s::vector
-                LIMIT  3
-                """,
-                (client_id, vec_q),
-            )
+            if is_admin:
+                cur.execute(
+                    """
+                    SELECT 'agent:' || agent_id AS doc_id, content
+                    FROM   agent_embeddings
+                    ORDER  BY embedding <=> %s::vector
+                    LIMIT  6
+                    """,
+                    (vec_q,),
+                )
+            else:
+                cur.execute(
+                    """
+                    SELECT 'agent:' || agent_id AS doc_id, content
+                    FROM   agent_embeddings
+                    WHERE  client_id = %s
+                    ORDER  BY embedding <=> %s::vector
+                    LIMIT  3
+                    """,
+                    (client_id, vec_q),
+                )
             for doc_id, content in cur.fetchall():
                 if doc_id and doc_id not in seen:
                     seen[doc_id] = content
@@ -1316,7 +1465,35 @@ def _build_search_query(question: str, history: list[dict] | None) -> str:
 # ═══════════════════════════════════════════════════════════════════════════════
 # SYSTEM PROMPT  (anti-hallucination + conversation memory rules)
 # ═══════════════════════════════════════════════════════════════════════════════
+def _build_admin_system_prompt() -> str:
+    client_list = ", ".join(f"{name} ({cid})" for cid, name in CLIENT_NAMES.items())
+    return f"""You are a precise platform analytics assistant for the Heya AI administrator.
+You have full visibility across ALL clients on the platform: {client_list}.
+
+You can compare clients, rank them, and answer questions about the platform as a whole.
+
+STRICT RULES — MUST FOLLOW WITHOUT EXCEPTION:
+1. Answer ONLY using numbers and facts from [VERIFIED STATISTICS].
+2. NEVER write a number not present in the provided data.
+3. When comparing clients, always cite specific numbers for each.
+4. NEVER invent metrics or fabricate client-specific data.
+5. If a question asks about a specific client, answer with that client's data from the stats.
+6. Only say "I don't have enough data" if the metric genuinely doesn't exist in the schema.
+
+CONVERSATION MEMORY RULES:
+7. [CONVERSATION HISTORY] contains the full chat — use it to answer follow-up questions.
+8. Resolve references like "the better client", "that agent" from prior context.
+
+FORMAT RULES:
+- Use clear labels (e.g., "Artel Apartments:", "MVAA Legal:") when comparing clients.
+- Include specific numbers when answering.
+- Use bullet points for lists of more than 3 items.
+- Do NOT add disclaimers about being an AI."""
+
+
 def _build_system_prompt(client_name: str, client_id: str) -> str:
+    if client_id == "heya_admin":
+        return _build_admin_system_prompt()
     return f"""You are a precise call analytics assistant for {client_name} with full memory of this conversation.
 
 DATA BOUNDARY: You only have access to data for {client_name} ({client_id}).
@@ -1377,8 +1554,10 @@ def query(question: str, client_id: str,
 
     is_followup = bool(history) and _is_followup(question)
 
+    is_admin = (client_id == "heya_admin")
+
     # ── 1. Text-to-SQL — primary path for all structured/analytical questions ──
-    # Skipped for follow-ups (need conversation context) and qualitative questions.
+    # Skipped for follow-ups, qualitative questions, and admin (cross-client SQL needs different schema).
     _QUALITATIVE_SIGNALS = [
         "why", "explain", "reason", "what happened", "tell me about",
         "describe", "what went wrong", "how did", "what caused",
@@ -1386,7 +1565,7 @@ def query(question: str, client_id: str,
     ]
     _wants_qualitative = any(k in question.lower() for k in _QUALITATIVE_SIGNALS)
 
-    if not is_followup and not _wants_qualitative:
+    if not is_followup and not _wants_qualitative and not is_admin:
         try:
             import text_to_sql
             t2s = text_to_sql.answer(question, client_id)
@@ -1397,7 +1576,8 @@ def query(question: str, client_id: str,
             print(f"[RAG] Text-to-SQL error, falling through: {_e}")
 
     # ── 2. SQL fast-path — simple keyword-matched queries (fast, no LLM) ─────
-    if not is_followup:
+    # Skipped for admin — cross-client questions always go to LLM with platform stats.
+    if not is_followup and not is_admin:
         direct = _direct_sql_answer(question, client_id)
         if direct:
             print(f"[RAG] SQL fast-path hit")
@@ -1417,7 +1597,10 @@ def query(question: str, client_id: str,
     call_ctx, sources = _secure_semantic_search(search_q, client_id)
 
     confidence = "MEDIUM" if call_ctx else "HIGH"
-    route      = "llm_stats+semantic" if call_ctx else "llm_stats"
+    if is_admin:
+        route = "admin_platform+semantic" if call_ctx else "admin_platform"
+    else:
+        route = "llm_stats+semantic" if call_ctx else "llm_stats"
     if is_followup:
         route = f"followup+{route}"
 
@@ -1432,7 +1615,7 @@ def query(question: str, client_id: str,
         }
 
     # ── 5. Build the prompt ───────────────────────────────────────────────────
-    client_name   = CLIENT_NAMES.get(client_id, client_id)
+    client_name   = "Heya AI Platform" if is_admin else CLIENT_NAMES.get(client_id, client_id)
     system_prompt = _build_system_prompt(client_name, client_id)
 
     prompt_parts = [system_prompt, ""]

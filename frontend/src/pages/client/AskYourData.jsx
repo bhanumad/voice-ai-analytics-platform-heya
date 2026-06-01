@@ -170,7 +170,7 @@ function ReasoningToggle({ steps }) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 8 }}>
               {steps.map((step, i) => (
                 <div key={i} style={{
-                  background: '#0d0f1480', border: '1px solid var(--border2)',
+                  background: 'var(--inset-bg)', border: '1px solid var(--border2)',
                   borderRadius: 7, padding: '8px 12px',
                   display: 'flex', flexDirection: 'column', gap: 5,
                 }}>
