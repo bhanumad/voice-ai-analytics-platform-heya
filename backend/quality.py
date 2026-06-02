@@ -31,10 +31,10 @@ def compute_quality_score(
     call_successful:   bool  | None,
     dominant_emotion:  str   | None,
 ) -> int:
-    eng     = float(engagement_score or 50)
-    flow    = _FLOW_SCORES.get(conversation_flow or "", 50)
+    eng     = float(engagement_score if engagement_score is not None else 50)
+    flow    = _FLOW_SCORES.get(conversation_flow if conversation_flow is not None else "", 50)
     outcome = 100 if call_successful is True else (0 if call_successful is False else 50)
-    emotion = _EMOTION_SCORES.get(dominant_emotion or "", 50)
+    emotion = _EMOTION_SCORES.get(dominant_emotion if dominant_emotion is not None else "", 50)
     return round(eng * 0.35 + flow * 0.25 + outcome * 0.25 + emotion * 0.15)
 
 

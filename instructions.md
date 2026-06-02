@@ -21,8 +21,8 @@ Quick-start guide for running the full platform from a single conda environment.
 Install PyTorch first so CUDA version is pinned before everything else resolves against it.
 
 ```bash
-conda create -n heya python=3.11
-conda activate heya
+conda create -n heya_v2 python=3.10
+conda activate heya_v2
 
 # PyTorch + CUDA (must be first)
 conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia
@@ -33,13 +33,16 @@ pip install pyannote.audio librosa transformers funasr
 # Web server + RAG packages
 pip install fastapi uvicorn sqlalchemy psycopg2-binary python-jose bcrypt ^
             python-dotenv pydantic langchain-core langchain-community ^
-            openai requests pgvector
+            openai requests pgvector python-multipart
+
+# funasr upgrades torchaudio and numpy — pin them back for pyannote compatibility
+pip install "numpy<2" torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121
 
 # Verify no conflicts
 pip check
 ```
 
-> If `pip check` reports conflicts, the most likely cause is `transformers` version pinning between `funasr` and `langchain-community`. Fix: `pip install transformers==4.40.0` (or whichever version satisfies both) then re-run `pip check`.
+> `pip check` may still report minor warnings about `async-timeout`, `packaging`, and `protobuf` versions — these are safe to ignore. The app runs fine with them.
 
 ---
 
@@ -128,7 +131,7 @@ Open three terminals.
 
 ```powershell
 $env:PYTHONIOENCODING = "utf-8"
-conda activate heya
+conda activate heya_v2
 cd D:\rmit\semester_4\project\backend
 python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
@@ -162,10 +165,10 @@ Only needed when using the RAG chat or rebuilding embeddings. All other features
 
 ---
 
-## Pipeline Scripts (all use the same `heya` env)
+## Pipeline Scripts (all use the same `heya_v2` env)
 
 ```powershell
-conda activate heya
+conda activate heya_v2
 $env:PYTHONIOENCODING = "utf-8"
 cd D:\rmit\semester_4\project\backend
 

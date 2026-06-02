@@ -97,8 +97,10 @@ def create_user(
             client_id       = req.client_id or None,
         )
         db.add(new_user)
+        created_id    = new_user.id
+        created_email = new_user.email
 
-    return {"status": "created", "user_id": new_user.id, "email": new_user.email}
+    return {"status": "created", "user_id": created_id, "email": created_email}
 
 
 @router.delete("/users/{user_id}")
@@ -400,7 +402,7 @@ def admin_calls(
     if trajectory:
         clauses.append("ai.sentiment_trajectory = :traj"); params["traj"]  = trajectory
     if sentiment:
-        clauses.append("c.user_sentiment = :sentiment"); params["sentiment"] = sentiment
+        clauses.append("c.user_sentiment = :sentiment"); params["sentiment"] = sentiment.capitalize()
     if topic:
         clauses.append("c.topic = :topic");           params["topic"]      = topic
 

@@ -335,11 +335,22 @@ def check_and_send_alerts(client_id: str) -> dict:
     from recommendations import generate_recommendations
 
     with get_db() as db:
-        configs = (
+        cfg_rows = (
             db.query(AlertConfig)
             .filter(AlertConfig.client_id == client_id, AlertConfig.enabled == True)
             .all()
         )
+        # Convert to plain dicts before session closes to avoid DetachedInstanceError
+        configs = [
+            {
+                "id":             c.id,
+                "alert_type":     c.alert_type,
+                "min_priority":   c.min_priority,
+                "last_triggered": c.last_triggered,
+                "email":          c.email,
+            }
+            for c in cfg_rows
+        ]
 
     if not configs:
         return {"sent": 0, "skipped": 0, "failed": 0}
@@ -348,26 +359,26 @@ def check_and_send_alerts(client_id: str) -> dict:
     results = {"sent": 0, "skipped": 0, "failed": 0}
 
     for cfg in configs:
-        if cfg.alert_type == "weekly_digest":
+        if cfg["alert_type"] == "weekly_digest":
             continue  # handled separately by send_weekly_digest()
 
-        rec = recs.get(cfg.alert_type)
+        rec = recs.get(cfg["alert_type"])
         if not rec:
             results["skipped"] += 1
             continue  # metric is healthy — nothing to alert
 
         # Priority filter
-        if cfg.min_priority == "critical" and rec["priority"] != "critical":
+        if cfg["min_priority"] == "critical" and rec["priority"] != "critical":
             results["skipped"] += 1
             continue
 
         # Cooldown check
-        if cfg.last_triggered:
-            elapsed_h = (datetime.utcnow() - cfg.last_triggered).total_seconds() / 3600
+        if cfg["last_triggered"]:
+            elapsed_h = (datetime.utcnow() - cfg["last_triggered"]).total_seconds() / 3600
             if elapsed_h < ALERT_COOLDOWN_HOURS:
                 results["skipped"] += 1
-                _log_alert(client_id, cfg.alert_type,
-                           f"[cooldown] {cfg.alert_type}", "cooldown")
+                _log_alert(client_id, cfg["alert_type"],
+                           f"[cooldown] {cfg['alert_type']}", "cooldown")
                 continue
 
         client_name = CLIENT_NAMES.get(client_id, client_id)
@@ -380,13 +391,13 @@ def check_and_send_alerts(client_id: str) -> dict:
             priority    = rec["priority"],
         )
 
-        ok = _send_email(cfg.email, subject, html)
-        _log_alert(client_id, cfg.alert_type, subject, "sent" if ok else "failed")
+        ok = _send_email(cfg["email"], subject, html)
+        _log_alert(client_id, cfg["alert_type"], subject, "sent" if ok else "failed")
 
         if ok:
             results["sent"] += 1
             with get_db() as db:
-                c = db.query(AlertConfig).filter(AlertConfig.id == cfg.id).first()
+                c = db.query(AlertConfig).filter(AlertConfig.id == cfg["id"]).first()
                 if c:
                     c.last_triggered = datetime.utcnow()
         else:
@@ -402,7 +413,7 @@ def send_weekly_digest(client_id: str) -> bool:
     from recommendations import generate_recommendations
 
     with get_db() as db:
-        cfg = (
+        _cfg = (
             db.query(AlertConfig)
             .filter(
                 AlertConfig.client_id == client_id,
@@ -411,12 +422,14 @@ def send_weekly_digest(client_id: str) -> bool:
             )
             .first()
         )
+        cfg = {"id": _cfg.id, "email": _cfg.email, "last_triggered": _cfg.last_triggered} if _cfg else None
+
     if not cfg:
         return False
 
     # Cooldown — 6 days (don't send twice in one week)
-    if cfg.last_triggered:
-        elapsed_days = (datetime.utcnow() - cfg.last_triggered).days
+    if cfg["last_triggered"]:
+        elapsed_days = (datetime.utcnow() - cfg["last_triggered"]).days
         if elapsed_days < 6:
             return False
 
@@ -456,12 +469,12 @@ def send_weekly_digest(client_id: str) -> bool:
     client_name = CLIENT_NAMES.get(client_id, client_id)
     subject, html = _build_digest_html(client_name, stats, recs)
 
-    ok = _send_email(cfg.email, subject, html)
+    ok = _send_email(cfg["email"], subject, html)
     _log_alert(client_id, "weekly_digest", subject, "sent" if ok else "failed")
 
     if ok:
         with get_db() as db:
-            c = db.query(AlertConfig).filter(AlertConfig.id == cfg.id).first()
+            c = db.query(AlertConfig).filter(AlertConfig.id == cfg["id"]).first()
             if c:
                 c.last_triggered = datetime.utcnow()
 

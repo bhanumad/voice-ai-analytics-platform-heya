@@ -51,8 +51,9 @@ class TestComputeQualityScore:
     def test_successful_call_bonus_vs_failed(self):
         s_ok   = compute_quality_score(50, "moderate", True,  "neutral")
         s_fail = compute_quality_score(50, "moderate", False, "neutral")
-        # Outcome delta: (100-0)*0.25 = 25
-        assert (s_ok - s_fail) == round((100 - 0) * 0.25)
+        # Verify each score against formula directly (avoids banker's rounding edge case)
+        assert s_ok   == round(50 * 0.35 + 60 * 0.25 + 100 * 0.25 + 60 * 0.15)
+        assert s_fail == round(50 * 0.35 + 60 * 0.25 +   0 * 0.25 + 60 * 0.15)
 
     def test_none_outcome_uses_50_midpoint(self):
         s_none = compute_quality_score(50, "moderate", None, "neutral")

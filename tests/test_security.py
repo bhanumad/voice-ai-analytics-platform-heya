@@ -56,11 +56,11 @@ class TestJWTSecurity:
         assert r.status_code == 401
 
     def test_expired_token_returns_401(self, client):
-        import jwt as pyjwt
+        from jose import jwt as jose_jwt
         import os
         from datetime import datetime, timedelta
-        secret = os.getenv("JWT_SECRET", "heya_secret_key_2026")
-        expired_token = pyjwt.encode(
+        secret = os.getenv("JWT_SECRET_KEY", "heya-ai-voice-analytics-secret-2026-rmit")
+        expired_token = jose_jwt.encode(
             {
                 "sub":       "user_fake_id",
                 "email":     "fake@test.com",
@@ -76,9 +76,9 @@ class TestJWTSecurity:
         assert r.status_code == 401
 
     def test_wrong_secret_returns_401(self, client):
-        import jwt as pyjwt
+        from jose import jwt as jose_jwt
         from datetime import datetime, timedelta
-        forged_token = pyjwt.encode(
+        forged_token = jose_jwt.encode(
             {
                 "sub":       "user_fake_id",
                 "email":     "attacker@evil.com",
@@ -96,7 +96,7 @@ class TestJWTSecurity:
     def test_role_escalation_attempt_returns_401(self, client, artel_token):
         # Take a real token, manually decode its payload, change role to heya_admin,
         # and re-sign with the wrong secret — must be rejected
-        import jwt as pyjwt
+        from jose import jwt as jose_jwt
         from datetime import datetime, timedelta
         parts = artel_token.split(".")
         padding = "=" * (-len(parts[1]) % 4)
@@ -104,7 +104,7 @@ class TestJWTSecurity:
         payload["role"]      = "heya_admin"
         payload["client_id"] = None
         payload["exp"]       = int((datetime.utcnow() + timedelta(hours=8)).timestamp())
-        forged = pyjwt.encode(payload, "forged_secret", algorithm="HS256")
+        forged = jose_jwt.encode(payload, "forged_secret", algorithm="HS256")
         r = client.get("/admin/clients/overview",
                        headers={"Authorization": f"Bearer {forged}"})
         assert r.status_code == 401

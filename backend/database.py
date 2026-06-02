@@ -28,9 +28,11 @@ from sqlalchemy.orm import DeclarativeBase, Session, relationship, sessionmaker
 import math
 
 def safe_json_float(val, default=0.0):
-    """Convert float to JSON-safe value — replaces NaN/Inf with default."""
+    """Convert float to JSON-safe value — replaces None/NaN/Inf with default."""
+    if val is None:
+        return default
     try:
-        f = float(val or 0)
+        f = float(val)
         if math.isnan(f) or math.isinf(f):
             return default
         return f
