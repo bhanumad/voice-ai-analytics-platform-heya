@@ -63,7 +63,10 @@
 - Go to Ask Your Data tab
 - Type a live RAG question: *"Which calls had the lowest engagement this month?"*
 - Show the answer + click a suggestion pill
+- Scroll to the **Agent Analysis section** — show the client-scoped agent cards (Artel sees only Sasha)
 - Click the Sasha agent card → run an agent analysis
+- Point out: confidence badge, tools_used chips, step count, collapsible reasoning chain
+- Explain: *"The agent knows it's Sasha — it can only answer about Sasha. MVAA can't see this."*
 
 **Step 3 — Admin view**
 - Log in as `admin@heya.au` / `heya_admin_2026`
@@ -152,12 +155,27 @@
 
 ---
 
+### SLIDE 10 — Last Sprint: What We Shipped
+
+**Week of 27 May – 2 June 2026**
+
+| What | Where you see it |
+|---|---|
+| **Agent Analysis** — ReAct engine, client-scoped agent cards, confidence + reasoning chain visible | Ask Your Data → Agent Analysis section |
+| **Agent isolation fix** — system prompt built from DB per client, no hardcoded agent names | Security layer (invisible, but enforced) |
+| **Call quality scoring** — 0–100 score + A–F grade (engagement 35%, flow 25%, outcome 25%, emotion 15%) | Calls table + Admin Feed |
+| **Email alert engine** — SMTP alerts, 24h cooldown per alert type per client | Backend (alerts.py) |
+| **Light / dark theme** — full CSS variable system, persists per user | Toggle in sidebar / admin header |
+| **Test suite** — 6 backend modules covering quality, security, RAG, admin, pipeline, filters | tests/ |
+
+---
+
 ## ── NOW WHAT ──
 *"Here's where this goes."*
 
 ---
 
-### SLIDE 10 — Roadmap
+### SLIDE 11 — Roadmap
 
 **What's next for Heya AI:**
 
@@ -171,7 +189,7 @@
 
 ---
 
-### SLIDE 11 — Closing
+### SLIDE 12 — Closing
 
 **Heya AI in one line:**
 
@@ -194,8 +212,9 @@
 |---|---|---|
 | WHAT (intro) | 1–3 | 2 min |
 | WHAT (demo) | 4 | 8–10 min |
-| SO WHAT | 5–9 | 5–6 min |
-| NOW WHAT | 10–11 | 2 min |
+| SO WHAT | 5–9 | 4–5 min |
+| Sprint update | 10 | 1–2 min |
+| NOW WHAT | 11–12 | 2 min |
 | **Total** | | **~17–20 min** |
 
 ### Demo Day Checklist
@@ -212,3 +231,9 @@
 - *"Which calls had the lowest engagement this month?"*
 - *"What is the most common call topic for inbound calls?"*
 - *"Which agent has the best quality scores?"* (admin cross-client)
+
+### Live Agent Analysis Questions to Use (in Agent Analysis section)
+- *"How is Sasha performing this week?"* (Artel — Sasha)
+- *"What percentage of Sasha's calls were smooth flow?"*
+- *"Which of Justine's calls had the lowest sentiment?"* (MVAA — Justine)
+- *"Compare Sarah and Julia's engagement scores"* (MVAA — multi-agent)
