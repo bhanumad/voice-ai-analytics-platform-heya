@@ -1,0 +1,125 @@
+/* ── Admin badges & controls ───────────────────────────────────────────────── */
+
+.admin-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid rgba(99,102,241,0.28);
+  padding: 5px 12px; border-radius: var(--radius-sm);
+}
+
+.logout-btn {
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: var(--text-2); background: var(--surface2);
+  border: 1px solid var(--border2); padding: 7px 14px;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all 0.14s;
+}
+.logout-btn:hover { border-color: var(--negative); color: var(--negative); background: var(--negative-soft); }
+
+/* ── Mosaic-style tab bar ──────────────────────────────────────────────────── */
+
+.admin-tabs {
+  display: flex; gap: 2px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  padding: 3px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+
+.admin-tab {
+  font-family: 'DM Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em;
+  color: var(--text-2); background: none; border: none;
+  padding: 6px 15px; border-radius: 7px; cursor: pointer;
+  transition: all 0.14s; white-space: nowrap; text-transform: capitalize;
+}
+.admin-tab:hover { color: var(--text); background: var(--hover-bg); }
+.admin-tab-active {
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--border2);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── System status bar ─────────────────────────────────────────────────────── */
+.sys-bar {
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px 0 14px; border-bottom: 1px solid var(--border2);
+  margin-bottom: 24px; flex-wrap: wrap;
+}
+.sys-indicator {
+  display: flex; align-items: center; gap: 7px;
+  font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.09em;
+}
+.sys-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+.sys-online   { color: var(--positive); }
+.sys-online   .sys-dot { background: var(--positive); box-shadow: 0 0 5px var(--positive); animation: pulse 2.2s infinite; }
+.sys-warning  { color: var(--warning); }
+.sys-warning  .sys-dot { background: var(--warning); box-shadow: 0 0 5px var(--warning); }
+.sys-critical { color: var(--negative); }
+.sys-critical .sys-dot { background: var(--negative); box-shadow: 0 0 5px var(--negative); animation: pulse-red 1s infinite; }
+
+@keyframes pulse-red { 0%, 100% { opacity: 1; } 50% { opacity: 0.28; } }
+.sys-meta { font-family: 'DM Mono', monospace; font-size: 9.5px; letter-spacing: 0.06em; color: var(--text-3); }
+
+/* ── God-view KPI grid ─────────────────────────────────────────────────────── */
+.god-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+  gap: 12px; margin-bottom: 22px;
+}
+
+.god-kpi {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--radius-lg); padding: 18px 18px 14px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+}
+.god-kpi:hover { border-color: var(--border3); box-shadow: var(--shadow); transform: translateY(-1px); }
+.god-kpi::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0; transition: opacity 0.18s;
+}
+.god-kpi:hover::before { opacity: 0.5; }
+
+.god-kpi-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em; color: var(--text-3); margin-bottom: 10px; text-transform: uppercase; }
+.god-kpi-value { font-size: 28px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-bottom: 6px; }
+.god-kpi-sub   { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--text-3); letter-spacing: 0.03em; }
+
+/* ── Client matrix table ───────────────────────────────────────────────────── */
+.god-table { width: 100%; border-collapse: collapse; }
+.god-table thead tr { background: var(--surface2); border-bottom: 1px solid var(--border2); }
+.god-table th {
+  font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.12em;
+  color: var(--text-3); text-align: left; padding: 11px 16px;
+  text-transform: uppercase; white-space: nowrap;
+}
+.god-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+
+.god-row { cursor: pointer; transition: background 0.10s; }
+.god-row:hover  { background: var(--hover-bg); }
+.god-row-active { background: var(--accent-soft) !important; }
+.god-row:last-child td { border-bottom: none; }
+
+/* ── Health dot ─────────────────────────────────────────────────────────────── */
+.health-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+
+/* ── Drill-down panel ───────────────────────────────────────────────────────── */
+.god-drill {
+  margin-top: 12px; padding: 24px;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-xl);
+  margin-bottom: 36px;
+  box-shadow: var(--shadow);
+}
+
+/* ── Helper ─────────────────────────────────────────────────────────────────── */
+.clear-btn {
+  margin-left: 12px; font-family: 'DM Mono', monospace; font-size: 9.5px;
+  color: var(--text-3); background: none; border: 1px solid var(--border2);
+  padding: 3px 10px; border-radius: 4px; cursor: pointer; transition: all 0.14s;
+}
+.clear-btn:hover { color: var(--negative); border-color: rgba(239,68,68,0.3); }

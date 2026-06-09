@@ -1,0 +1,158 @@
+/* Sidebar stays dark in BOTH themes — Mosaic convention */
+.sidebar {
+  position: fixed;
+  left: 0; top: 0;
+  width: 236px;
+  height: 100vh;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar::-webkit-scrollbar { width: 0; }
+
+/* ── Logo block ────────────────────────────────────────────────────────────── */
+.sb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 18px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  flex-shrink: 0;
+}
+
+.sb-logo-mark {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(99,102,241,0.35);
+}
+
+.sb-logo-text { font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em; color: #e8e8ec; }
+.sb-logo-sub  { font-family: 'DM Mono', monospace; font-size: 8.5px; color: #4c4c58; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 1px; }
+
+/* ── Client badge ──────────────────────────────────────────────────────────── */
+.sb-client {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 18px 10px;
+}
+.sb-client-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--positive);
+  box-shadow: 0 0 6px var(--positive);
+  flex-shrink: 0;
+  animation: pulse 2.5s infinite;
+}
+.sb-client-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 10.5px; font-weight: 600; color: #7070808;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: #707080;
+}
+
+/* ── Live indicator ────────────────────────────────────────────────────────── */
+.sb-live {
+  display: flex; align-items: center; gap: 5px;
+  padding: 0 18px 10px;
+}
+.sb-live-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--positive);
+  box-shadow: 0 0 4px var(--positive);
+  animation: pulse 2s infinite; flex-shrink: 0;
+}
+.sb-live-text { font-family: 'DM Mono', monospace; font-size: 9px; color: #454555; letter-spacing: 0.04em; }
+
+/* ── Pending badge ─────────────────────────────────────────────────────────── */
+.sb-pending {
+  display: flex; align-items: center; gap: 6px;
+  margin: 0 10px 8px;
+  padding: 6px 10px;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.18);
+  border-radius: 7px;
+}
+.sb-pending-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--warning); animation: pulse 1.4s infinite; flex-shrink: 0; }
+.sb-pending-text { font-family: 'DM Mono', monospace; font-size: 9.5px; color: var(--warning); letter-spacing: 0.03em; }
+
+/* ── Section group label (Mosaic style) ────────────────────────────────────── */
+.sb-group-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3a3a48;
+  padding: 16px 18px 6px;
+  flex-shrink: 0;
+}
+
+/* ── Nav ───────────────────────────────────────────────────────────────────── */
+.sb-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+  flex: 1;
+}
+
+.sb-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #5e5e72;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: color 0.15s, background 0.15s;
+  border: 1px solid transparent;
+  cursor: pointer;
+  letter-spacing: -0.005em;
+  margin-bottom: 1px;
+}
+
+.sb-link:hover {
+  background: var(--sidebar-hover);
+  color: #c0c0d0;
+}
+
+.sb-link.active {
+  background: var(--sidebar-active);
+  color: #e0e0ec;
+  border-color: rgba(255,255,255,0.06);
+}
+
+.sb-icon  { display: flex; align-items: center; width: 16px; flex-shrink: 0; opacity: 0.75; }
+.sb-link.active .sb-icon { opacity: 1; color: #a5b4fc; }
+.sb-label { font-size: 12.5px; }
+
+/* ── Bottom controls ───────────────────────────────────────────────────────── */
+.sb-bottom {
+  padding: 10px 8px 16px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sb-theme-btn,
+.sb-signout {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px; border-radius: 8px;
+  background: none; border: none; cursor: pointer;
+  font-family: 'DM Mono', monospace; font-size: 11px;
+  color: #4a4a5a; transition: color 0.15s, background 0.15s;
+  width: 100%; text-align: left;
+}
+.sb-theme-btn:hover { background: var(--sidebar-hover); color: #909098; }
+.sb-signout:hover   { background: rgba(239,68,68,0.08); color: #f87171; }
+.sb-theme-icon { display: flex; align-items: center; width: 16px; flex-shrink: 0; }

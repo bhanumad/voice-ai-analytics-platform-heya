@@ -1,0 +1,219 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   HEYA AI — Design System v2  (Mosaic × Apple)
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Google Fonts ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── Dark tokens (default) ─────────────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg:          #0c0c0e;
+  --surface:     #131316;
+  --surface2:    #19191d;
+  --surface3:    #202026;
+  --surface-hover: #1e1e23;
+
+  /* Borders */
+  --border:      rgba(255, 255, 255, 0.05);
+  --border2:     rgba(255, 255, 255, 0.08);
+  --border3:     rgba(255, 255, 255, 0.12);
+
+  /* Always-dark sidebar (like Mosaic) */
+  --sidebar-bg:     #0e0e11;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-hover:  rgba(255, 255, 255, 0.05);
+  --sidebar-active: rgba(255, 255, 255, 0.08);
+
+  /* Typography */
+  --text:   #e4e4e8;
+  --text-2: #909098;
+  --text-3: #55555f;
+  --text-4: #3a3a42;
+
+  /* Accent — used sparingly */
+  --accent:      #6366f1;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-glow: rgba(99, 102, 241, 0.20);
+
+  /* Semantic */
+  --positive:      #22c55e;
+  --positive-soft: rgba(34, 197, 94, 0.12);
+  --negative:      #ef4444;
+  --negative-soft: rgba(239, 68, 68, 0.12);
+  --warning:       #f59e0b;
+  --warning-soft:  rgba(245, 158, 11, 0.12);
+  --info:          #38bdf8;
+  --info-soft:     rgba(56, 189, 248, 0.12);
+
+  /* Chart palette */
+  --chart-1: #6366f1;
+  --chart-2: #22d3ee;
+  --chart-3: #a78bfa;
+  --chart-4: #34d399;
+  --chart-5: #fb923c;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.40);
+  --shadow:    0 1px 4px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.50), 0 16px 48px rgba(0, 0, 0, 0.35);
+
+  /* Shared */
+  --radius-sm: 8px;
+  --radius:    12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Legacy compat */
+  --accent2:   #22d3ee;
+  --accent3:   #fb923c;
+  --warn:      #ef4444;
+  --muted:     #909098;
+  --muted2:    #c0c0c8;
+  --track-bg:  rgba(255, 255, 255, 0.06);
+  --hover-bg:  rgba(255, 255, 255, 0.04);
+  --line-faint:rgba(255, 255, 255, 0.04);
+  --inset-bg:  rgba(0, 0, 0, 0.40);
+  --tooltip-bg:   #1a1a1f;
+  --tooltip-text: #e4e4e8;
+  --tooltip-item: #909098;
+  --glass-bg:     rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur:   12px;
+  --surface-solid:#131316;
+  --success:      #22c55e;
+}
+
+/* ── Light tokens ──────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg:          #f4f4f6;
+  --surface:     #ffffff;
+  --surface2:    #f8f8fa;
+  --surface3:    #efefef;
+  --surface-hover: #f2f2f5;
+
+  --border:      rgba(0, 0, 0, 0.06);
+  --border2:     rgba(0, 0, 0, 0.09);
+  --border3:     rgba(0, 0, 0, 0.14);
+
+  /* Sidebar always dark */
+  --sidebar-bg:     #111116;
+  --sidebar-border: rgba(255, 255, 255, 0.06);
+  --sidebar-hover:  rgba(255, 255, 255, 0.05);
+  --sidebar-active: rgba(255, 255, 255, 0.08);
+
+  --text:   #111114;
+  --text-2: #5f5f6a;
+  --text-3: #9999a8;
+  --text-4: #c0c0cc;
+
+  --accent:      #5254cc;
+  --accent-soft: rgba(82, 84, 204, 0.10);
+  --accent-glow: rgba(82, 84, 204, 0.18);
+
+  --positive:      #16a34a;
+  --positive-soft: rgba(22, 163, 74, 0.10);
+  --negative:      #dc2626;
+  --negative-soft: rgba(220, 38, 38, 0.10);
+  --warning:       #d97706;
+  --warning-soft:  rgba(217, 119, 6, 0.10);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow:    0 1px 4px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.10), 0 16px 40px rgba(0, 0, 0, 0.08);
+
+  /* Legacy compat */
+  --accent2:      #0891b2;
+  --accent3:      #ea580c;
+  --warn:         #dc2626;
+  --muted:        #5f5f6a;
+  --muted2:       #8888a0;
+  --track-bg:     rgba(0, 0, 0, 0.07);
+  --hover-bg:     rgba(0, 0, 0, 0.04);
+  --line-faint:   rgba(0, 0, 0, 0.05);
+  --inset-bg:     rgba(244, 244, 246, 0.92);
+  --tooltip-bg:   #ffffff;
+  --tooltip-text: #111114;
+  --tooltip-item: #5f5f6a;
+  --glass-bg:     rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.09);
+  --surface-solid:#ffffff;
+  --success:      #16a34a;
+  --glow-accent:  rgba(82, 84, 204, 0.14);
+  --glow-accent2: rgba(8, 145, 178, 0.14);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body ──────────────────────────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle noise texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(99,102,241,0.06) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 30% at 90% 90%, rgba(34,211,238,0.04) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(82,84,204,0.04) 0%, transparent 65%);
+}
+
+#root { position: relative; z-index: 1; }
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: var(--border3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+/* ── Recharts ──────────────────────────────────────────────────────────────── */
+.recharts-default-tooltip {
+  background: var(--tooltip-bg) !important;
+  border: 1px solid var(--border2) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow) !important;
+  font-family: 'DM Mono', monospace !important;
+  font-size: 12px !important;
+}
+
+[data-theme="light"] .recharts-tooltip-label   { color: var(--text)   !important; }
+[data-theme="light"] .recharts-tooltip-item    { color: var(--text-2) !important; }
+
+[data-theme="light"] .recharts-cartesian-grid-horizontal line,
+[data-theme="light"] .recharts-cartesian-grid-vertical line { stroke: rgba(0,0,0,0.06) !important; }
+
+[data-theme="dark"]  .recharts-cartesian-grid-horizontal line,
+[data-theme="dark"]  .recharts-cartesian-grid-vertical line { stroke: rgba(255,255,255,0.04) !important; }
+
+[data-theme="light"] .recharts-cartesian-axis-line,
+[data-theme="light"] .recharts-cartesian-axis-tick-line { stroke: rgba(0,0,0,0.10) !important; }
+
+[data-theme="light"] select { color-scheme: light; }
+[data-theme="dark"]  select { color-scheme: dark; }
+
+/* ── Reduced motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
